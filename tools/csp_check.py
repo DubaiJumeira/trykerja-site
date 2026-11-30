@@ -33,7 +33,15 @@ Fails (exit 1) when a page:
   value that isn't a short lowercase word (no data a visitor types or owns);
 - (Our promise, EN and ID) hasn't exactly one visitor opt-out line (data-optout-line) with its two
   hidden <button type="button">s, or has data-count or data-umami-event on that line, on any element
-  around it or in it (the opt-out must send nothing, decision 5412); or has one on another page.
+  around it or in it (the opt-out must send nothing, decision 5412); or has one on another page;
+- (the session link page, s/ and id/s/, SESSION_LINK, decision 5503, and since 1.6 the invite link page, i/
+  and id/i/, its twin: TTTTTTTTTTTTT 2) has any <script> (site.js included:
+  no Umami there), data-count or data-umami-event, or a menu or menu button: nothing runs and nothing is
+  counted on it;
+- (the short link page, app/, APP_LINK: https://trykerja.com/app for Instagram's bio, AAAAAAAAAAAAAAA 2) breaks
+  any of the session link page's rules, or hasn't exactly one refresh meta, exactly APP_REFRESH (to Kerja's
+  App Store page), or a robots meta other than exactly noindex, or is listed in sitemap.xml; and any other page
+  with a refresh meta fails.
 And when assets/umami.js isn't byte for byte the pinned Umami release (its SHA-256, UMAMI_SHA256: the
 copy may not be edited; README.md, "Website statistics", says how to update it). And when assets/site.js,
 which alone loads the tracker:
@@ -173,6 +181,15 @@ LINK_EVENTS = {"get-kerja", "lang-switch", "instagram"}  # data-count, counted b
 COUNT_DATA = {"data-count-at", "data-count-lang"}
 WORD = re.compile(r"^[a-z][a-z0-9_-]{0,23}$")
 PROMISE = {"promise/index.html", "id/promise/index.html"}  # where the visitors' opt-out lives (decision 5412)
+# The session link page (decisions 5501 to 5503): what a browser shows for https://trykerja.com/s/#<code>. It loads
+# no script at all, so its CSP is the base policy with no style hash (it has no inline <style>), as for any page.
+# Since 1.6, the invite link page, https://trykerja.com/i/#<code>, is its twin (TTTTTTTTTTTTT 2), with the same rules.
+SESSION_LINK = {"s/index.html", "id/s/index.html", "i/index.html", "id/i/index.html"}
+# The short link page (AAAAAAAAAAAAAAA 2): https://trykerja.com/app, for Instagram's bio, sends the browser to Kerja's
+# App Store page (eas.json's ascAppId) with a refresh meta, no script; a visible link for browsers that ignore it.
+# The session link page's rules, plus: that one refresh, noindex, and not in sitemap.xml. No other page refreshes.
+APP_LINK = {"app/index.html"}
+APP_REFRESH = "0; url=https://apps.apple.com/app/id6819042558"
 
 
 def expected_csp(page, style_hashes):
@@ -386,8 +403,34 @@ for page in [f for f in FILES if f.lower().endswith(PAGE_TYPES)]:
         for j in p.parents[i] + [i] + inside:
             if {"data-count", "data-umami-event"} & set(p.tags[j][1]):
                 fail(page, f"the opt-out would send: <{p.tags[j][0]}> on, around or in it carries data-count or data-umami-event")
+    # The session link page (decision 5503): nothing runs and nothing is counted there. No <script> at all
+    # (not even site.js, so no Umami), no data-count or data-umami-event, and no menu (its button needs site.js).
+    if page in SESSION_LINK | APP_LINK:
+        for t, a in p.tags:
+            if t == "script":
+                fail(page, f"a <script> ({(a.get('src') or 'inline').split('?')[0]}): the session link page loads no script")
+            if {"data-count", "data-umami-event"} & set(a):
+                fail(page, f"<{t}> carries data-count or data-umami-event: the session link page counts nothing")
+            if t == "dialog" or {"menu", "menu-btn"} & set((a.get("class") or "").split()):
+                fail(page, f"a menu (<{t}>): the session link page has none")
+    # The short link page (AAAAAAAAAAAAAAA 2): one refresh, to Kerja's App Store page; noindex; never in the sitemap.
+    refreshes = [a for _, a in metas if (a.get("http-equiv") or "").lower() == "refresh"]
+    if page in APP_LINK:
+        if [a.get("content") for a in refreshes] != [APP_REFRESH]:
+            fail(page, f"refresh meta(s) {[a.get('content') for a in refreshes]}, not exactly one {APP_REFRESH!r}")
+        robots = [(a.get("content") or "").strip().lower() for _, a in metas if (a.get("name") or "").lower() == "robots"]
+        if robots != ["noindex"]:
+            fail(page, f"robots meta(s) {robots}, not exactly one 'noindex'")
+        if "/" + page[: -len("index.html")] in open(os.path.join(ROOT, "sitemap.xml"), encoding="utf-8").read():
+            fail(page, "listed in sitemap.xml")
+    elif refreshes:
+        fail(page, "a refresh meta: only the short link page (app/) refreshes")
     if not any(m.startswith(f"FAIL  {page}:") for m in problems):
-        print(f"ok    {page}: CSP exactly as allowed, referrer {REFERRER}, {len(blocks)} inline style block(s) hashed, {attrs} style attribute(s), no static tracker tag, {events} click event(s)")
+        print(f"ok    {page}: CSP exactly as allowed, referrer {REFERRER}, {len(blocks)} inline style block(s) hashed, {attrs} style attribute(s), no static tracker tag, {events} click event(s)"
+              + (", no script, no menu (the session link page)" if page in SESSION_LINK else "")
+              + (", no script, no menu, one refresh to Kerja's App Store page, noindex, not in sitemap.xml (the short link page)" if page in APP_LINK else ""))
+for page in sorted(APP_LINK - set(FILES)):
+    fail(page, "missing: https://trykerja.com/app would answer 404")
 
 # kerja-dev in any published text file; stylesheets load nothing from elsewhere.
 for f in FILES:
