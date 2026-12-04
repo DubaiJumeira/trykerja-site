@@ -1,0 +1,22 @@
+GSAP 3.15.1 on trykerja.com
+
+The two files in this folder are GSAP 3.15.1, unchanged, as published on npm:
+
+  gsap.min.js            73,357 bytes  SHA-256 3d1bea374ab1b703cc5c4105358eec63c4465efdc573931dc116e34a0a190c1b
+  ScrollTrigger.min.js   44,683 bytes  SHA-256 b5bb360661f478f0ff6ffa11500d8ce5e2b6aaf6f7288237cdca3aac9548035a
+
+  Source: https://registry.npmjs.org/gsap/-/gsap-3.15.1.tgz (package/dist/)
+  npm integrity: sha512-63yjWRFWj3QRP1UOuD8kcidCcy3nxb1mMRpwHr/xJRvPfm9GtWOXFAYUiL0ro1fgPq2nY53LR+98pAgy9BumBg==
+
+Copyright 2026, GreenSock. All rights reserved. GreenSock is part of Webflow, Inc.
+GSAP is used here under GreenSock's Standard "No Charge" License, which is GSAP's
+own licence. Its terms are at:
+
+  https://gsap.com/standard-license
+
+The npm package ships no separate licence file. Each file above keeps its own
+licence header, unchanged ("@license Copyright 2026, GreenSock. All rights reserved.
+Subject to the terms at https://gsap.com/standard-license.").
+
+GSAP is free to use, including commercially, but it is not open-source software.
+Kerja uses it only to animate the story on its Welcome page (assets/story.js).

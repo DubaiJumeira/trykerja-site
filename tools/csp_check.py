@@ -64,9 +64,21 @@ when any published file that is neither a page nor a script (SVG, XML, JSON, TXT
 anything else, read as bytes) contains <script (any case, with or without a namespace prefix), an on…=
 attribute in a tag, javascript:, <foreignObject, <iframe, <embed, <object or <?xml-stylesheet (NO_SCRIPT,
 decision 5442).
-And when a published script (site.js, apply.js, umami.js) isn't byte for byte its pin in JS_PINS (any change
-updates its pin in the same reviewed commit; stamp.py never touches the pins), when Pages would publish any
-other .js, .mjs or .cjs file, or when a page loads a script other than site.js and apply.js (decision 5440).
+And when a published script (site.js, apply.js, umami.js, story.js and the two vendor files) isn't byte for
+byte its pin in JS_PINS (any change updates its pin in the same reviewed commit; stamp.py never touches the
+pins), when Pages would publish any other .js, .mjs or .cjs file, or when a page loads a script other than
+site.js and apply.js (decision 5440), except Welcome (index.html, id/index.html), which may also load the
+vendor files and story.js (WELCOME_SCRIPTS, the rework's A3).
+The vendor files (the rework's A3): GSAP 3.15.1's gsap.min.js and ScrollTrigger.min.js, in assets/vendor/
+only, each byte for byte the release from npm (VENDOR_PINS, which JS_PINS uses), never edited. Like umami.js,
+they are exempt from FORBIDDEN_JS (any vendor library trips it); nothing else is. assets/vendor/ holds those
+two files and their licence notice (VENDOR_NOTICE) and nothing else; the notice must be there.
+And when a page has an inline <script> other than structured data (the rework's A7): only
+<script type="application/ld+json"> with no other attribute, whose text holds no "<", parses as JSON, uses only
+the types Organization, MobileApplication and FAQPage (with Offer, Question and Answer inside them), has no
+rating, review or other count, no JSON number at all, an Offer price of exactly "0" and operatingSystem "iOS",
+and whose every text value (names, descriptions, questions, answers) is shown on the page, word for word.
+URLs and schema terms are the only values exempt (LD_FREE_KEYS).
 And when any published text file (HTML, JS, CSS, SVG, XML, JSON, TXT) names kerja-dev's project ref,
 in any case, or a published stylesheet loads from another site (url()) or uses @import.
 And when Apple's app-site-association (.well-known/apple-app-site-association, decision 5500) is missing,
@@ -100,10 +112,23 @@ UMAMI_SHA256 = "654f12c7548be726eba5b71d5ef8bffc2a41a39a0053e2a49a847869ccd7ac3f
 # and Pages may publish no other script. Any change to one of these files updates its pin here, in the same
 # reviewed commit. tools/stamp.py never touches these pins. (Updating the tracker changes umami.js and,
 # through TRACKER.src's stamp, site.js: both pins change in that commit.)
+# The vendor files (the rework's A3): GSAP 3.15.1 from npm (registry.npmjs.org/gsap/-/gsap-3.15.1.tgz, integrity
+# sha512-63yjWRFWj3QRP1UOuD8kcidCcy3nxb1mMRpwHr/xJRvPfm9GtWOXFAYUiL0ro1fgPq2nY53LR+98pAgy9BumBg==), dist/ files
+# byte for byte. tools/vendor_fetch.py gets them again and compares. Never edited; exempt from FORBIDDEN_JS.
+VENDOR_DIR = "assets/vendor/"
+GSAP_VERSION = "3.15.1"
+VENDOR_PINS = {
+    "assets/vendor/gsap.min.js": "3d1bea374ab1b703cc5c4105358eec63c4465efdc573931dc116e34a0a190c1b",
+    "assets/vendor/ScrollTrigger.min.js": "b5bb360661f478f0ff6ffa11500d8ce5e2b6aaf6f7288237cdca3aac9548035a",
+}
+VENDOR_NOTICE = "assets/vendor/GSAP-LICENSE.txt"
+STORY_JS = "assets/story.js"  # Welcome's story (ours): pinned, and scanned by FORBIDDEN_JS like every script of ours
 JS_PINS = {
-    "assets/site.js": "cd7b44de46de94880931c6f549d17c91f9c45eb37c909f819c13c968e405abde",
+    "assets/site.js": "cc63808ecb2c01f7196236c469e301cda1cf479702981db99e94a75cbef9fc35",
     "assets/apply.js": "7fd353e331df5b4693bf92c1f1e9bfc4e1f60a61f08c55c0471c95a1a3588079",
     "assets/umami.js": UMAMI_SHA256,
+    STORY_JS: "20a6b873149b739f214d74713ebfc48a592c8aa208e097e6832db273aec19301",
+    **VENDOR_PINS,
 }
 SCRIPT_TYPES = (".js", ".mjs", ".cjs")
 # Apple's app-site-association (decision 5500): a session link, https://trykerja.com/s/#<13 characters>, and, since
@@ -126,6 +151,17 @@ NO_SCRIPT = [
     (re.compile(r"<\?\s*xml-stylesheet", re.I), "an <?xml-stylesheet instruction (XSLT could add a script)"),
 ]
 PAGE_SCRIPTS = {"assets/site.js", "assets/apply.js"}  # the only scripts a page may load; site.js adds umami.js
+WELCOME_SCRIPTS = PAGE_SCRIPTS | set(VENDOR_PINS) | {STORY_JS}  # Welcome alone (EN and ID) may also load these (A3)
+# Structured data (the rework's A7): <script type="application/ld+json"> only, these types only, no numbers, no
+# ratings or reviews, every text value shown on the page. LD_FREE_KEYS are the only values not checked against
+# the page's words: URLs and schema terms.
+LD_TYPE = "application/ld+json"
+LD_TOP_TYPES = {"Organization", "MobileApplication", "FAQPage"}
+LD_INNER_TYPES = {"Offer", "Question", "Answer"}
+LD_FORBIDDEN_KEYS = {"aggregaterating", "review", "reviews", "ratingvalue", "ratingcount", "reviewcount", "bestrating",
+                     "worstrating", "interactionstatistic", "numberofemployees", "award", "contentrating"}
+LD_FREE_KEYS = {"@context", "@type", "@id", "url", "sameAs", "logo", "image", "priceCurrency", "applicationCategory",
+                "operatingSystem", "price", "inLanguage", "availability", "installUrl", "downloadUrl"}
 COLLECTOR = "https://gateway.umami.is"  # Umami Cloud's collector origin: the tracker's data-host-url
 COLLECTOR_URL = COLLECTOR + "/api/send"  # the one address it posts to: connect-src allows exactly this (Q534, 5409)
 UMAMI_WEBSITE_ID = "b33e8625-5183-4fd3-973d-9e1feb90f868"  # trykerja.com in Zayd's Umami Cloud account (5421); public, not a secret
@@ -291,6 +327,92 @@ class Page(HTMLParser):
                 break
 
 
+class Words(HTMLParser):
+    """The page's words as a reader sees them: every text outside <script>, <style> and <head>."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.skip, self.parts = 0, []
+
+    def handle_starttag(self, tag, attrs):
+        if tag in ("script", "style", "head", "template"):
+            self.skip += 1
+
+    def handle_endtag(self, tag):
+        if tag in ("script", "style", "head", "template") and self.skip:
+            self.skip -= 1
+
+    def handle_data(self, data):
+        if not self.skip:
+            self.parts.append(data)
+
+
+def squash(text):
+    return " ".join(text.split())
+
+
+LD_BLOCK = re.compile(r"<script\b([^>]*)>(.*?)</script\s*>", re.S | re.I)
+
+
+def check_ld(page, src):
+    """Structured data (A7): what's wrong with this page's <script type="application/ld+json"> blocks."""
+    out = []
+    blocks = [(attrs, body) for attrs, body in LD_BLOCK.findall(src) if "src=" not in attrs.replace(" ", "")]
+    if not blocks:
+        return out
+    w = Words()
+    w.feed(src)
+    shown = squash("".join(w.parts))
+    for attrs, body in blocks:
+        if squash(attrs) != f'type="{LD_TYPE}"':
+            continue  # an inline script of another kind: the page loop fails it
+        if "<" in body:
+            out.append("structured data holds a \"<\"")
+            continue
+        try:
+            data = json.loads(body)
+        except ValueError as e:
+            out.append(f"structured data isn't JSON ({e})")
+            continue
+        nodes = data.get("@graph") if isinstance(data, dict) and "@graph" in data else data
+        nodes = nodes if isinstance(nodes, list) else [nodes]
+        for node in nodes:
+            if not isinstance(node, dict) or node.get("@type") not in LD_TOP_TYPES:
+                out.append(f"structured data type {node.get('@type') if isinstance(node, dict) else node!r} isn't Organization, MobileApplication or FAQPage")
+            elif node.get("@type") == "MobileApplication":
+                offers = node.get("offers")
+                if node.get("operatingSystem") != "iOS":
+                    out.append("MobileApplication's operatingSystem isn't \"iOS\"")
+                if not isinstance(offers, dict) or offers.get("@type") != "Offer" or offers.get("price") != "0":
+                    out.append("MobileApplication needs one Offer with price exactly \"0\"")
+
+        def walk_ld(v, key, depth):
+            if isinstance(v, bool) or v is None:
+                return
+            if isinstance(v, (int, float)):
+                out.append(f"structured data holds a number ({key}: {v}): no number may be in it")
+            elif isinstance(v, list):
+                for x in v:
+                    walk_ld(x, key, depth)
+            elif isinstance(v, dict):
+                t = v.get("@type")
+                if t is not None and not (t in LD_TOP_TYPES and depth == 0 or t in LD_INNER_TYPES):
+                    out.append(f"structured data type {t!r} isn't allowed here")
+                for k, x in v.items():
+                    if k.lower() in LD_FORBIDDEN_KEYS:
+                        out.append(f"structured data has {k!r}: no rating, review or count")
+                    walk_ld(x, k, depth + 1)
+            elif isinstance(v, str):
+                if key in LD_FREE_KEYS:
+                    if key in ("url", "sameAs", "logo", "image", "installUrl", "downloadUrl", "@id") and not v.startswith("https://"):
+                        out.append(f"structured data's {key} isn't an https:// URL: {v!r}")
+                elif squash(v) not in shown:
+                    out.append(f"structured data's {key} isn't shown on the page word for word: {v[:60]!r}")
+
+        for node in nodes:
+            walk_ld(node, "", 0)
+    return out
+
+
 problems = []
 notes = set()
 
@@ -327,10 +449,10 @@ for page in [f for f in FILES if f.lower().endswith(PAGE_TYPES)]:
         missing = [d for d in want if d not in got]
         detail = (f"; not allowed: {extra}" if extra else "") + (f"; expected: {missing}" if missing else "")
         fail(page, "the CSP isn't exactly the allowed one" + (detail or "; directives out of order"))
-    # Scripts and handlers.
+    # Scripts and handlers. The one inline script allowed is structured data (A7), checked below.
     for t, a in p.tags:
-        if t == "script" and "src" not in a:
-            fail(page, "an inline <script>")
+        if t == "script" and "src" not in a and a != {"type": LD_TYPE}:
+            fail(page, "an inline <script> (only <script type=\"application/ld+json\"> with no other attribute is allowed)")
         for k, v in a.items():
             if k.startswith("on"):
                 fail(page, f"an inline handler {k}= on <{t}>")
@@ -367,8 +489,12 @@ for page in [f for f in FILES if f.lower().endswith(PAGE_TYPES)]:
         target = os.path.normpath(os.path.join(os.path.dirname(page), a["src"].split("?")[0].split("#")[0])).replace(os.sep, "/").lstrip("/")
         if a["src"].startswith("/"):
             target = a["src"].split("?")[0].lstrip("/")
-        if target not in PAGE_SCRIPTS:
-            fail(page, f"loads a script other than site.js and apply.js: {a['src'].split('?')[0]}")
+        allowed = WELCOME_SCRIPTS if page in WELCOME else PAGE_SCRIPTS
+        if target not in allowed:
+            fail(page, f"loads a script it may not load: {a['src'].split('?')[0]} (Welcome alone may load the vendor files and story.js; every page site.js and apply.js)")
+    # Structured data (A7): JSON, the allowed types, no numbers or ratings, every text value shown on the page.
+    for problem in check_ld(page, src):
+        fail(page, problem)
     events = 0
     # The click events: Umami's attribute on buttons only (it holds links), data-count on links; known
     # names, and only short lowercase words as their data.
@@ -426,7 +552,9 @@ for page in [f for f in FILES if f.lower().endswith(PAGE_TYPES)]:
     elif refreshes:
         fail(page, "a refresh meta: only the short link page (app/) refreshes")
     if not any(m.startswith(f"FAIL  {page}:") for m in problems):
+        lds = sum(1 for t, a in p.tags if t == "script" and a == {"type": LD_TYPE})
         print(f"ok    {page}: CSP exactly as allowed, referrer {REFERRER}, {len(blocks)} inline style block(s) hashed, {attrs} style attribute(s), no static tracker tag, {events} click event(s)"
+              + (f", {lds} structured data block(s), each shown on the page" if lds else "")
               + (", no script, no menu (the session link page)" if page in SESSION_LINK else "")
               + (", no script, no menu, one refresh to Kerja's App Store page, noindex, not in sitemap.xml (the short link page)" if page in APP_LINK else ""))
 for page in sorted(APP_LINK - set(FILES)):
@@ -536,9 +664,18 @@ for f, want in JS_PINS.items():
     elif f != UMAMI_FILE:
         print(f"ok    {f}: SHA-256 {got}, as pinned")
 for f in FILES:
-    if f.endswith((".js", ".mjs")) and f not in (SITE_JS, UMAMI_FILE):
+    if f.endswith((".js", ".mjs")) and f not in (SITE_JS, UMAMI_FILE) and f not in VENDOR_PINS:
         for what in forbidden(open(os.path.join(ROOT, f), encoding="utf-8", errors="replace").read()):
             fail(f, f"{what}: only site.js's pinned loader may add a script")
+
+# The vendor folder (A3): exactly the pinned GSAP files and their licence notice; nothing else, nowhere else.
+for f in FILES:
+    if f.startswith(VENDOR_DIR) and f not in VENDOR_PINS and f != VENDOR_NOTICE:
+        fail(f, f"published under {VENDOR_DIR}, where only the pinned GSAP {GSAP_VERSION} files and {VENDOR_NOTICE} may be")
+if VENDOR_NOTICE not in FILES:
+    fail(VENDOR_NOTICE, "missing: the vendor files' licence notice must be published beside them")
+elif not any(m.startswith(f"FAIL  {VENDOR_DIR}") for m in problems):
+    print(f"ok    {VENDOR_DIR}: GSAP {GSAP_VERSION}'s {len(VENDOR_PINS)} files, byte for byte, and their licence notice; nothing else")
 
 # Apple's app-site-association: published through _config.yml's include:, JSON, byte for byte its pin, and
 # the only published file under .well-known (decision 5500).
