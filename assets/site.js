@@ -162,14 +162,15 @@
   }
 
   // The header's clock (YH Digital's design): the time in Canggu now, Bali time (Asia/Makassar, UTC+8). It shows
-  // only once the script has set it, so a page never shows a wrong time; no dot, no "live" sign.
+  // only once the script has set it, so a page never shows a wrong time; its room is kept from the start, so
+  // nothing in the bar moves when it appears. No dot, no "live" sign.
   var clocks = document.querySelectorAll(".bali-t");
   if (clocks.length && window.Intl && Intl.DateTimeFormat) {
     var fmt;
     try { fmt = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Makassar", hour: "numeric", minute: "2-digit", hourCycle: "h23" }); } catch (e) { fmt = null; }
     var tick = function () {
       var t = fmt.format(new Date());
-      Array.prototype.forEach.call(clocks, function (c) { c.textContent = t; c.parentNode.hidden = false; });
+      Array.prototype.forEach.call(clocks, function (c) { c.textContent = t; c.parentNode.classList.add("is-set"); });
     };
     if (fmt) { tick(); window.setInterval(tick, 20000); }
   }
