@@ -185,7 +185,7 @@
 }
 .m-plan ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
 .m-plan li { display: flex; align-items: center; gap: 14px; font: 600 16px/1.3 var(--font-body); color: var(--ink-2); }
-.m-plan li span { flex: none; min-width: 68px; padding: 3px 8px; border-radius: 6px; font: 700 18px/1.3 var(--font-title); color: var(--ink); text-align: center; font-variant-numeric: tabular-nums; box-shadow: inset 0 0 0 1px var(--hairline); }
+.m-plan li > span:first-child { flex: none; min-width: 68px; padding: 3px 8px; border-radius: 6px; font: 700 18px/1.3 var(--font-title); color: var(--ink); text-align: center; font-variant-numeric: tabular-nums; box-shadow: inset 0 0 0 1px var(--hairline); }
 .m-plan .cap { margin-top: 12px; font: 500 12px/1.4 var(--font-body); color: var(--ink-soft); }
 /* Without the script, every moment shows, one under the other (no sticky stage). */
 .morning:not(.live) { height: auto; }
@@ -195,7 +195,7 @@
 .morning:not(.live) .m-clock, .morning:not(.live) .m-rail { display: none; }
 .morning.live .m-text { opacity: 0; transform: translateY(14px); pointer-events: none; }
 .morning.live .m-text.on { opacity: 1; transform: none; pointer-events: auto; }
-.morning.live .m-plan li.on span { background: var(--lemon); box-shadow: none; }
+.morning.live .m-plan li.on > span:first-child { background: var(--lemon); box-shadow: none; }
 .morning.live .m-plan, .morning.live .m-shot { transition: opacity .45s; }
 .morning.live:not(.with-phone) .m-shot { opacity: 0; visibility: hidden; }
 .morning.live.with-phone .m-plan { opacity: 0; visibility: hidden; }
