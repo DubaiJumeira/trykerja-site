@@ -37,6 +37,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://trykerja.com/support/"/>
   </url>
   <url>
+    <loc>https://trykerja.com/questions/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://trykerja.com/questions/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://trykerja.com/id/questions/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trykerja.com/questions/"/>
+  </url>
+  <url>
     <loc>https://trykerja.com/id/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://trykerja.com/"/>
     <xhtml:link rel="alternate" hreflang="id" href="https://trykerja.com/id/"/>
@@ -71,5 +77,11 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://trykerja.com/support/"/>
     <xhtml:link rel="alternate" hreflang="id" href="https://trykerja.com/id/support/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://trykerja.com/support/"/>
+  </url>
+  <url>
+    <loc>https://trykerja.com/id/questions/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://trykerja.com/questions/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://trykerja.com/id/questions/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trykerja.com/questions/"/>
   </url>
 </urlset>

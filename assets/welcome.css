@@ -1,6 +1,9 @@
 /* Welcome (frames 47a). Loaded after site.css; every colour comes from site.css's :root. */
 
-.hero { padding-top: 48px; }
+.hero { padding-top: 40px; }
+/* "Kerja is a professional networking app…" (the approved App Store line): what Kerja is, in one sentence
+   a search engine or an AI assistant can quote, above the headline. */
+.hero-is { margin-bottom: 14px; font: 600 15px/22px var(--font-body); color: var(--ink-2); text-wrap: pretty; max-width: 34em; }
 .hl {
   background-image: linear-gradient(var(--lemon), var(--lemon));
   background-repeat: no-repeat; background-size: 100% 100%;
@@ -11,22 +14,9 @@
 .hero-cta { margin-top: 28px; }
 /* The trust line sits right under the hero button (5201 item 9). */
 .hero-small { margin-top: 14px; text-align: center; font: 500 13px/18px var(--font-body); color: var(--ink-soft); }
-.hero-more { display: flex; justify-content: center; margin-top: 4px; }
-.hero-card { margin-top: 26px; }
-.hero-card .caption { text-align: left; }
-.hero-phone { display: none; }
-
-.card {
-  padding: 18px; border-radius: 24px; background: var(--white); box-shadow: inset 0 0 0 1px var(--hairline);
-  display: flex; flex-direction: column; gap: 16px;
-}
-.card-top { display: flex; gap: 14px; align-items: center; }
-.icon-tile { flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--sand); display: flex; align-items: center; justify-content: center; color: var(--ink); }
-.card-title { font: 700 20px/24px var(--font-title); letter-spacing: -.01em; color: var(--ink); }
-.card-meta { margin-top: 3px; font: 500 15px/20px var(--font-body); color: var(--ink-2); font-variant-numeric: tabular-nums; }
-.card-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.faces { width: 120px; height: 52px; margin: -2px 0 -2px -2px; }
-.seats { display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 999px; background: var(--sand); font: 700 13px/1 var(--font-body); color: var(--ink); white-space: nowrap; }
+.hero-more { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 20px; margin-top: 4px; }
+/* The real app screen, captioned, at every width (the rework's Z7: the drawn "1 seat left" card is gone). */
+.hero-phone { margin-top: 32px; }
 
 .morning { margin-top: 60px; }
 .steps { margin-top: 28px; display: flex; flex-direction: column; gap: 48px; }
@@ -40,7 +30,8 @@
 .morning-cta { margin-top: 48px; }
 
 .who { margin-top: 88px; }
-/* Three groups, each with one need (5201 item 11). Not tappable: sand, never orange or lemon. */
+/* Four groups, each with one need (5201 item 11; remote workers since the rework's Z4). Not tappable: sand,
+   never orange or lemon. */
 .groups { margin-top: 20px; display: flex; flex-direction: column; gap: 10px; }
 .groups li { padding: 18px 20px; border-radius: 20px; background: var(--sand); }
 .group-t { font: 700 22px/26px var(--font-title); letter-spacing: -.02em; color: var(--ink); }
@@ -50,7 +41,7 @@
 .no-block { margin-top: 88px; border-top: 3px solid var(--ink); padding-top: 24px; }
 .no-block .h2 { font-size: 40px; line-height: 44px; letter-spacing: -.035em; }
 .nos { margin-top: 18px; }
-.nos li { font: 700 32px/40px var(--font-head); letter-spacing: -.025em; color: var(--ink); }
+.nos li { font: 800 32px/40px var(--font-head); letter-spacing: -.025em; color: var(--ink); }
 .no-block .after { margin-top: 22px; font: 600 18px/27px var(--font-body); color: var(--ink); text-wrap: pretty; }
 
 .promise3 { margin-top: 88px; }
@@ -59,18 +50,36 @@
 .zayd .body { margin-top: 14px; }
 .zayd .contact { margin-top: 6px; }
 
+/* Work sessions (the rework): what a session is, the five kinds as the app's chips (not tappable here:
+   sand with an ink outline, never orange), and the free line. */
+.sessions { margin-top: 88px; }
+.sessions .lede { margin-top: 14px; }
+.kinds { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px; }
+.kinds li {
+  display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px;
+  background: var(--sand); box-shadow: inset 0 0 0 1px var(--hairline); font: 600 15px/20px var(--font-body); color: var(--ink);
+}
+.sessions .body { margin-top: 20px; }
+.sessions .more { display: flex; margin: 6px 0 -10px; }
+
+/* Three questions (the rework): each a question and its answer, then the link to /questions/. */
+.qs { margin-top: 88px; }
+.qs-list { margin-top: 20px; display: flex; flex-direction: column; gap: 22px; }
+.q-t { font: 700 21px/26px var(--font-title); letter-spacing: -.015em; color: var(--ink); text-wrap: balance; }
+.q-a { margin-top: 6px; font: 400 17px/26px var(--font-body); color: var(--ink-2); text-wrap: pretty; }
+.qs .more { display: flex; margin: 10px 0 -10px; }
+
 /* Tablet */
 @media (min-width: 600px) and (max-width: 1079px) {
   /* The hero is one screen (5201 item 8): the words and the button beside the map picture, so both
      show without scrolling, in portrait and landscape. The picture's height follows the screen's;
-     the headline shrinks on short screens. The session card is the phone's stand-in, so it goes. */
+     the headline shrinks on short screens. */
   .hero {
     min-height: calc(100svh - var(--bar-h)); padding: 24px 0 32px;
     display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: clamp(24px, 4vw, 40px); align-items: center;
   }
   .hero .h1 { font-size: clamp(36px, min(6.4vw, 7.2svh), 58px); line-height: 1.06; }
-  .hero-card { display: none; }
-  .hero-phone { display: flex; }
+  .hero-phone { margin-top: 0; }
   /* The site's phone size, unless the screen is too short for it: then the phone (2.27 times as
      tall as its screen is wide) shrinks to fit under the bar with its caption. */
   .hero-phone .device { --screen: clamp(110px, (100svh - var(--bar-h) - 86px) * .44, 252px); }
@@ -86,8 +95,8 @@
   .hero-cta { grid-area: 1 / 1; margin-top: 0; }
   .hero-more { grid-area: 1 / 2; margin-top: 0; }
   .hero-small { grid-area: 2 / 1; margin-top: 16px; font-size: 15px; line-height: 20px; }
-  .hero-card { display: none; }
-  .hero-phone { display: flex; }
+  .hero-is { margin-bottom: 22px; font-size: 18px; line-height: 27px; }
+  .hero-phone { margin-top: 0; }
 
   .morning { margin-top: 100px; }
   .steps { margin-top: 56px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; }
@@ -116,6 +125,19 @@
   .zayd { margin-top: 150px; }
   .zayd .body { margin-top: 22px; max-width: 600px; font-size: 22px; line-height: 34px; }
   .zayd .contact { margin-top: 14px; }
+
+  .sessions { margin-top: 150px; display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: 32px 96px; align-items: start; }
+  .sessions .h2 { grid-row: 1 / span 3; }
+  .sessions .lede { margin-top: 0; }
+  .kinds { margin-top: 0; gap: 10px; }
+  .kinds li { min-height: 48px; padding: 0 20px; font-size: 17px; }
+  .sessions .body { margin-top: 0; }
+
+  .qs { margin-top: 150px; display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: 0 96px; align-items: start; }
+  .qs-list { margin-top: 0; gap: 28px; }
+  .qs .more { grid-column: 2; }
+  .q-t { font-size: 26px; line-height: 32px; }
+  .q-a { margin-top: 8px; font-size: 19px; line-height: 29px; }
 }
 
 /* Welcome: the bar's small pill shows only once the page's own pill has scrolled under the bar,
@@ -159,170 +181,217 @@
   }
 }
 
-/* ---------- The map story (decisions 5226 to 5234, 5246 to 5256) ----------
-   Desktop only (1024 px and up), and only when the visitor allows motion: below 1024 px or with
-   reduced motion it isn't shown at all, so the page is exactly as before. Our own flat map of
-   Canggu at the app's opening zoom (assets/story/canggu-map.svg, drawn from OpenStreetMap data by
-   tools/draw_map.py) sticks beside four short lines, in normal scrolling. Step a's café pins (people
-   checked in at cafés of the app's list, drawn as the app's map draws them, 1 px = 1 pt), a session
-   card and a chat are laid over it; the cards are sized to the map (cqw: 1cqw is 6.4 px on the full
-   640 px map). As each line passes 60% of the screen's height, site.js adds s1 to s4 to the section
-   and a part comes in, by opacity and transform only. Without JavaScript (no "live"), every part
-   simply shows. Lemon only on the card's chosen chips (a highlight). The map is flat; the pins keep
-   the app's drop shadow (5249). */
-.story { display: none; }
-@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+/* ---------- The map story (decisions 5226 to 5234, 5246 to 5256; the rework: every width) ----------
+   Our own flat map of Canggu at the app's opening zoom (assets/story/canggu-map.svg, drawn from
+   OpenStreetMap data by tools/draw_map.py), held still on screen (position: sticky, never a script) beside
+   or above five short lines, in normal scrolling. Café pins with sample faces (no café names: the rework's
+   Z5), a session card and a chat are laid over it. assets/story.js (GSAP 3.15.1 and ScrollTrigger, Welcome
+   only) ties each part to its line's scroll: transform and opacity only, nothing that moves the layout. With
+   reduced motion, without JavaScript, or before the script runs, every part simply shows. The cards are sized
+   to the map through --u (1cqw on a computer, larger on a phone's narrower map). The map is flat; the pins
+   keep the app's drop shadow (5249). */
+.story {
+  /* The map's width: the column's, but short enough to leave room for the lines under it on a phone. */
+  --map-w: min(100vw - 40px - env(safe-area-inset-left) - env(safe-area-inset-right), 640px, (100svh - var(--bar-h) - 290px) * 1.0323);
+  --u: 1.6cqw;
+  margin-top: 72px; display: grid; grid-template-columns: minmax(0, 1fr);
+}
+.story .h2 { grid-row: 1; }
+.story-map { grid-row: 2; grid-column: 1; width: var(--map-w); margin: 20px auto 0; container-type: inline-size; }
+.story-text { grid-row: 3; grid-column: 1; }
+.story-steps { margin-top: 24px; }
+.story-step + .story-step { margin-top: 24px; }
+.story-line { font: 700 22px/28px var(--font-title); letter-spacing: -.015em; color: var(--ink); text-wrap: balance; }
+.story-cta { margin-top: 24px; }
+/* On a phone tall enough (most), the map stays under the bar while the lines scroll up beneath it. */
+@media (max-width: 1023px) and (min-height: 640px) {
+  .story-map {
+    position: sticky; top: calc(var(--bar-h) + 10px); z-index: 2; align-self: start; margin-top: 16px;
+  }
+  /* A cream band around the held map, so the lines pass under it cleanly. */
+  .story-map::before {
+    content: ""; position: absolute; z-index: -1; left: -24px; right: -24px; top: -12px; bottom: -28px;
+    background: linear-gradient(var(--cream) calc(100% - 28px), color-mix(in srgb, var(--cream) 0%, transparent));
+  }
+  .story-text { grid-row: 2; padding-top: calc(var(--map-w) / 1.0323 + 116px); }
+  .story-steps { margin-top: 0; }
+  .story-step { min-height: 46svh; }
+  .story-step + .story-step { margin-top: 0; }
+  .story-step:last-child { min-height: 0; padding-bottom: 8px; }
+}
+
+.map-view { position: relative; aspect-ratio: 640 / 620; overflow: hidden; overflow: clip; border-radius: 28px; background: var(--sand); }
+.story-img { width: 100%; height: auto; }
+
+/* Step a (5247, 5249, 5250, 5256): the café pins, as the app's map draws them (CafePin.tsx, pinLayout.ts
+   and Avatar.tsx in the app), at 1 px = 1 pt: they keep that size on a narrower map, where only their places
+   scale. tools/draw_map.py writes them in index.html, each at its café's point (--x, --y on the 640 x 620
+   map: the pointer's tip), and runs the app's rule for which are drawn and which are counted in another's
+   "+N" badge (--more), here for the full map and below (the container queries between the pins comments)
+   for narrower ones. All hidden from screen readers. No names (Z5). */
+.pin-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.pins { position: absolute; inset: 0; }
+.pin { position: absolute; left: calc(var(--x) * 100% / 640); top: calc(var(--y) * 100% / 620); width: 0; height: 0; }
+.pin-mark { display: block; }
+.pin-mark[hidden] { display: none; }
+.pin-cup { display: block; flex: none; width: 16px; height: 16px; }
+/* A busy café: the orange pill, 36 high, 9 before the cup and 5 after the faces, its width from the count
+   (pinLayout's pillWidth, written on it), with the app's drop shadow (shadows.floating); the 12 x 7 pointer
+   reaches 1 pt into it and its tip is the café's point. A drawing, not a control. */
+.pin-pill {
+  position: absolute; left: 0; top: -42px; translate: -50% 0;
+  display: flex; align-items: center; gap: 6px; height: 36px; padding: 0 5px 0 9px;
+  border-radius: 999px; background: var(--orange); color: var(--white);
+  box-shadow: 0 6px 14px color-mix(in srgb, var(--ink) 20%, transparent);
+}
+.pin-pill::after {
+  content: ""; position: absolute; left: 50%; top: 35px; margin-left: -6px;
+  border-style: solid; border-width: 7px 6px 0; border-color: var(--orange) transparent transparent;
+}
+/* The faces: 26, each covering 6 of the one before, ringed 1.5 in the pill's orange; up to three, then
+   "+N" for the rest (AvatarStack: a white pill with 8 sides, initialsSm). */
+.pin-faces { display: flex; align-items: center; }
+.pin-faces > * + * { margin-left: -6px; }
+.pin-faces img {
+  flex: none; width: 26px; height: 26px; max-width: none; border-radius: 50%;
+  background: var(--white); box-shadow: 0 0 0 1.5px var(--orange);
+}
+.pin-more {
+  flex: none; display: flex; align-items: center; justify-content: center; height: 26px; min-width: 26px; padding: 0 8px;
+  border-radius: 999px; background: var(--white); box-shadow: 0 0 0 1.5px var(--orange);
+  font: 700 10px/13px var(--font-body); color: var(--ink);
+}
+/* A quiet café (nobody here): the 34 white circle with a 1 pt ink edge and an ink cup, the small shadow
+   (shadows.small), and the 10 x 6 ink pointer under it. */
+.pin-quiet {
+  position: absolute; left: -17px; top: -40px;
+  display: flex; align-items: center; justify-content: center; width: 34px; height: 34px;
+  border: 1px solid var(--ink); border-radius: 50%; background: var(--white); color: var(--ink);
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--ink) 12%, transparent);
+}
+.pin-quiet::after {
+  content: ""; position: absolute; left: 50%; top: 33px; margin-left: -5px;
+  border-style: solid; border-width: 6px 5px 0; border-color: var(--ink) transparent transparent;
+}
+/* The "+N" for the cafés this pin hides: a 20 ink circle with a 1.5 cream ring, over the body's top right
+   corner by 6. */
+.pin-badge {
+  position: absolute; left: calc(100% - 6px); top: -14px;
+  display: flex; align-items: center; justify-content: center; width: 20px; height: 20px;
+  border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 1.5px var(--cream);
+  font: 700 10px/13px var(--font-body); color: var(--cream);
+}
+.pin-quiet .pin-badge { left: calc(100% - 5px); top: -15px; }
+.pin-badge[hidden] { display: none; }
+.pin-badge::before { content: var(--more); }
+/* pins: start */
+@container (width < 541.07px) {
+  .pin[data-pin="1"] { --more: '+2'; }
+}
+@container (width < 425.31px) {
+  .pin[data-pin="1"] { --more: '+3'; }
+  .pin[data-pin="3"] .pin-mark { display: none; }
+}
+@container (width < 291.88px) {
+  .pin[data-pin="1"] { --more: '+4'; }
+  .pin[data-pin="3"] .pin-mark { display: none; }
+}
+@container (width < 255.69px) {
+  .pin[data-pin="1"] { --more: '+5'; }
+  .pin[data-pin="3"] .pin-mark { display: none; }
+}
+/* pins: end */
+
+/* The session card, in the style of the app's Host a session sheet; not at any café. Its track (step 3):
+   quiet time, then the break at 10:30, halfway between 9:00 and 12:00. On a computer, on the map's right,
+   clear of the cafés with people (5256); on a phone, along the map's top, clear of the busiest café. */
+.story-card {
+  position: absolute; left: calc(3 * var(--u)); right: calc(3 * var(--u)); top: calc(3 * var(--u)); padding: calc(2.5 * var(--u));
+  border-radius: calc(3.75 * var(--u)); background: var(--white); box-shadow: inset 0 0 0 1px var(--hairline);
+}
+.sc-title { font: 800 calc(3.1 * var(--u))/1.1 var(--font-head); letter-spacing: -.03em; color: var(--ink); }
+.sc-chips { display: flex; gap: calc(1.1 * var(--u)); margin-top: calc(1.9 * var(--u)); }
+.sc-chip {
+  display: inline-flex; align-items: center; gap: calc(.6 * var(--u)); height: calc(4.7 * var(--u)); padding: 0 calc(1.8 * var(--u)) 0 calc(1.4 * var(--u));
+  border-radius: 999px; background: var(--lemon); box-shadow: inset 0 0 0 1.5px var(--ink);
+  font: 700 calc(1.95 * var(--u))/1 var(--font-body); color: var(--ink);
+}
+.sc-chip .i { width: calc(2.3 * var(--u)); height: calc(2.3 * var(--u)); }
+.sc-times { display: grid; grid-template-columns: 1fr 1fr; gap: calc(1.1 * var(--u)); margin-top: calc(1.6 * var(--u)); }
+.sc-field {
+  display: flex; align-items: baseline; justify-content: space-between; padding: calc(1.3 * var(--u)) calc(1.8 * var(--u));
+  border-radius: calc(2.2 * var(--u)); background: var(--sand); font: 500 calc(1.8 * var(--u))/1 var(--font-body); color: var(--ink-soft);
+}
+.sc-time { font: 700 calc(2.5 * var(--u))/1 var(--font-title); color: var(--ink); font-variant-numeric: tabular-nums; }
+.sc-track { position: relative; height: calc(1.1 * var(--u)); margin-top: calc(1.8 * var(--u)); border-radius: 999px; background: var(--sand); overflow: hidden; }
+.sc-fill { position: absolute; inset: 0; border-radius: inherit; background: var(--lagoon); transform-origin: 0 50%; }
+.sc-break { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--white); }
+.sc-track-t { display: flex; justify-content: space-between; margin-top: calc(.9 * var(--u)); font: 500 calc(1.7 * var(--u))/1.2 var(--font-body); color: var(--ink-2); }
+.sc-meta { margin-top: calc(1.4 * var(--u)); font: 500 calc(1.85 * var(--u))/1.3 var(--font-body); color: var(--ink-2); }
+.sc-open { color: var(--lagoon); font-weight: 700; }
+
+/* A chat with Nico: your short note, then "Sent", then "Delivered" (step 4), never with a time, never "Read",
+   no typing dots. Without the script, "Delivered" shows alone. */
+.story-chat {
+  position: absolute; right: calc(3 * var(--u)); bottom: calc(3 * var(--u)); width: calc(44 * var(--u)); max-width: calc(100% - 6 * var(--u));
+  padding: calc(2 * var(--u)) calc(2.2 * var(--u)) calc(1.8 * var(--u));
+  border-radius: calc(3.75 * var(--u)); background: var(--cream); box-shadow: inset 0 0 0 1px var(--hairline);
+}
+.chat-name { padding-bottom: calc(1.5 * var(--u)); border-bottom: 1px solid var(--hairline); font: 700 calc(2.5 * var(--u))/1.1 var(--font-title); letter-spacing: -.01em; color: var(--ink); }
+.chat-bubble {
+  margin: calc(1.9 * var(--u)) 0 0 calc(4 * var(--u)); padding: calc(1.5 * var(--u)) calc(2.1 * var(--u));
+  border-radius: calc(3.4 * var(--u)) calc(3.4 * var(--u)) calc(.95 * var(--u)) calc(3.4 * var(--u)); background: var(--white); box-shadow: inset 0 0 0 1px var(--hairline);
+  font: 400 calc(2.05 * var(--u))/1.4 var(--font-body); color: var(--ink);
+}
+.chat-state { display: grid; justify-items: end; margin-top: calc(.8 * var(--u)); font: 500 calc(1.75 * var(--u))/1 var(--font-body); color: var(--ink-soft); }
+.chat-state > span { grid-area: 1 / 1; }
+.cs-sent { opacity: 0; }
+
+/* The disclaimer and the OpenStreetMap credit (5247, 5256), always on screen with the map. On a phone they
+   sit under the held map; on a computer, one of each is fully on screen whenever any of the map is (below). */
+.map-rail { display: none; }
+.map-foot {
+  display: flex; flex-wrap: wrap; column-gap: 8px; align-items: center; padding: 6px 4px 0;
+  font: 500 12px/16px var(--font-body); color: var(--ink-2);
+}
+.map-credit { display: inline-flex; align-items: center; min-height: 24px; font: 500 12px/16px var(--font-body); color: var(--ink-2); text-decoration: underline; text-underline-offset: 2px; }
+.map-credit:hover { color: var(--ink); }
+
+/* On a computer (1024 px and up), as before: the lines on the left, about half a screen apart, the map held
+   beside them. */
+@media (min-width: 1024px) {
   .story {
-    /* The map's width: 640 px, or less on a narrow or short screen (it keeps 640:620). */
     --map-w: min(640px, 54vw, (100svh - var(--bar-h) - 72px) * 1.0323);
-    display: grid; grid-template-columns: minmax(0, 1fr) var(--map-w); column-gap: clamp(48px, 6vw, 96px);
+    --u: 1cqw;
+    grid-template-columns: minmax(0, 1fr) var(--map-w); column-gap: clamp(48px, 6vw, 96px);
     margin-top: 140px;
     /* Between 1024 and 1079 px the page's column is 640 px wide: the story takes the desktop width. */
     margin-inline: calc(50% - min(50vw - 40px, 600px));
   }
-  .story-text { padding-top: 8px; }
-  /* The lines come about half a screen apart (5246), the first a little later, so the bare map
-     shows first. */
+  .story .h2, .story-text { grid-column: 1; }
+  .story .h2 { grid-row: 1; }
+  .story-text { grid-row: 2; padding-top: 8px; }
+  /* The lines come about half a screen apart (5246), the first a little later, so the bare map shows first. */
   .story-steps { margin-top: 40svh; }
   .story-step { min-height: 50svh; }
+  .story-step + .story-step { margin-top: 0; }
   .story-step:last-child { min-height: calc(var(--map-w) / 1.0323 - 40px); }
-  .story-line { max-width: 460px; font: 700 34px/41px var(--font-title); letter-spacing: -.02em; color: var(--ink); text-wrap: balance; }
+  .story-line { max-width: 460px; font-size: 34px; line-height: 41px; letter-spacing: -.02em; }
   .story-cta { margin-top: 32px; }
 
   .story-map {
+    grid-column: 2; grid-row: 1 / span 2; margin: 0;
     position: sticky; top: calc(var(--bar-h) + max(24px, (100svh - var(--bar-h) - var(--map-w) / 1.0323) / 2));
-    align-self: start; width: var(--map-w); aspect-ratio: 640 / 620;
-    container-type: inline-size;
+    align-self: start; aspect-ratio: 640 / 620;
   }
-  .map-view { position: absolute; inset: 0; overflow: hidden; overflow: clip; border-radius: 32px; background: var(--sand); }
-  .story-img { width: 100%; height: auto; }
+  .map-view { position: absolute; inset: 0; aspect-ratio: auto; border-radius: 32px; }
+  .story-card { left: auto; right: 2.5cqw; top: 41.5cqw; width: 41cqw; }
+  .story-chat { right: 2.5cqw; bottom: 3.2cqw; width: 39cqw; }
 
-  /* Step a (5247, 5249, 5250, 5256): the café pins, as the app's map draws them (CafePin.tsx,
-     pinLayout.ts and Avatar.tsx in the app), at 1 px = 1 pt: they keep that size on a narrower map,
-     where only their places scale. tools/draw_map.py writes them in index.html, each at its café's
-     point (--x, --y on the 640 x 620 map: the pointer's tip), and runs the app's rule for which are
-     drawn and which are counted in another's "+N" badge (--more), here for the full map and below
-     (the container queries between the pins comments) for narrower ones. All hidden from screen
-     readers; the names are an image (pin-names-2x/3x.webp, one 148 x 20 row each). */
-  .pin-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
-  .pins { position: absolute; inset: 0; }
-  .pin { position: absolute; left: calc(var(--x) * 100% / 640); top: calc(var(--y) * 100% / 620); width: 0; height: 0; }
-  .pin-mark { display: block; }
-  .pin-mark[hidden] { display: none; }
-  .pin-cup { display: block; flex: none; width: 16px; height: 16px; }
-  /* A busy café: the orange pill, 36 high, 9 before the cup and 5 after the faces, its width from
-     the count (pinLayout's pillWidth, written on it), with the app's drop shadow (shadows.floating);
-     the 12 x 7 pointer reaches 1 pt into it and its tip is the café's point. */
-  .pin-pill {
-    position: absolute; left: 0; top: -42px; translate: -50% 0;
-    display: flex; align-items: center; gap: 6px; height: 36px; padding: 0 5px 0 9px;
-    border-radius: 999px; background: var(--orange); color: var(--white);
-    box-shadow: 0 6px 14px color-mix(in srgb, var(--ink) 20%, transparent);
-  }
-  .pin-pill::after {
-    content: ""; position: absolute; left: 50%; top: 35px; margin-left: -6px;
-    border-style: solid; border-width: 7px 6px 0; border-color: var(--orange) transparent transparent;
-  }
-  /* The faces: 26, each covering 6 of the one before, ringed 1.5 in the pill's orange; up to three,
-     then "+N" for the rest (AvatarStack: a white pill with 8 sides, initialsSm). */
-  .pin-faces { display: flex; align-items: center; }
-  .pin-faces > * + * { margin-left: -6px; }
-  .pin-faces img {
-    flex: none; width: 26px; height: 26px; max-width: none; border-radius: 50%;
-    background: var(--white); box-shadow: 0 0 0 1.5px var(--orange);
-  }
-  .pin-more {
-    flex: none; display: flex; align-items: center; justify-content: center; height: 26px; min-width: 26px; padding: 0 8px;
-    border-radius: 999px; background: var(--white); box-shadow: 0 0 0 1.5px var(--orange);
-    font: 800 10px/13px var(--font-body); color: var(--ink);
-  }
-  /* A quiet café (nobody here): the 34 white circle with a 1 pt ink edge and an ink cup, the small
-     shadow (shadows.small), and the 10 x 6 ink pointer under it. */
-  .pin-quiet {
-    position: absolute; left: -17px; top: -40px;
-    display: flex; align-items: center; justify-content: center; width: 34px; height: 34px;
-    border: 1px solid var(--ink); border-radius: 50%; background: var(--white); color: var(--ink);
-    box-shadow: 0 2px 6px color-mix(in srgb, var(--ink) 12%, transparent);
-  }
-  .pin-quiet::after {
-    content: ""; position: absolute; left: 50%; top: 33px; margin-left: -5px;
-    border-style: solid; border-width: 6px 5px 0; border-color: var(--ink) transparent transparent;
-  }
-  /* The "+N" for the cafés this pin hides: a 20 ink circle with a 1.5 cream ring, over the body's
-     top right corner by 6. */
-  .pin-badge {
-    position: absolute; left: calc(100% - 6px); top: -14px;
-    display: flex; align-items: center; justify-content: center; width: 20px; height: 20px;
-    border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 1.5px var(--cream);
-    font: 800 10px/13px var(--font-body); color: var(--cream);
-  }
-  .pin-quiet .pin-badge { left: calc(100% - 5px); top: -15px; }
-  .pin-badge[hidden] { display: none; }
-  .pin-badge::before { content: var(--more); }
-  /* The name (an image): captionStrong, ink, one line of at most 140 under the pointer by 2, with
-     its halo; the image holds every name, one 148 x 20 row each, and is moved up to this pin's row. */
-  .pin-name { position: absolute; left: -74px; top: -1px; width: 148px; height: 20px; overflow: hidden; }
-  .pin-name img { position: absolute; left: 0; width: 148px; max-width: none; }
-  /* pins: start */
-  @container (width < 541.07px) {
-    .pin[data-pin="1"] { --more: '+2'; }
-  }
-  @container (width < 425.31px) {
-    .pin[data-pin="1"] { --more: '+3'; }
-    .pin[data-pin="3"] .pin-mark { display: none; }
-  }
-  @container (width < 291.88px) {
-    .pin[data-pin="1"] { --more: '+4'; }
-    .pin[data-pin="3"] .pin-mark { display: none; }
-  }
-  @container (width < 255.69px) {
-    .pin[data-pin="1"] { --more: '+5'; }
-    .pin[data-pin="3"] .pin-mark { display: none; }
-  }
-  /* pins: end */
-
-  /* The session card, in the style of the app's Host a session sheet; not at any café. On the
-     map's right, clear of the cafés with people (5256). */
-  .story-card {
-    position: absolute; right: 2.5cqw; top: 41.5cqw; width: 41cqw; padding: 2.5cqw;
-    border-radius: 3.75cqw; background: var(--white); box-shadow: inset 0 0 0 1px var(--hairline);
-  }
-  .sc-title { font: 800 3.1cqw/1.1 var(--font-head); letter-spacing: -.03em; color: var(--ink); }
-  .sc-chips { display: flex; gap: 1.1cqw; margin-top: 1.9cqw; }
-  .sc-chip {
-    display: inline-flex; align-items: center; gap: .6cqw; height: 4.7cqw; padding: 0 1.8cqw 0 1.4cqw;
-    border-radius: 999px; background: var(--lemon); box-shadow: inset 0 0 0 1.5px var(--ink);
-    font: 700 1.95cqw/1 var(--font-body); color: var(--ink);
-  }
-  .sc-chip .i { width: 2.3cqw; height: 2.3cqw; }
-  .sc-times { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1cqw; margin-top: 1.6cqw; }
-  .sc-field {
-    display: flex; align-items: baseline; justify-content: space-between; padding: 1.3cqw 1.8cqw;
-    border-radius: 2.2cqw; background: var(--sand); font: 500 1.8cqw/1 var(--font-body); color: var(--ink-soft);
-  }
-  .sc-time { font: 700 2.5cqw/1 var(--font-title); color: var(--ink); font-variant-numeric: tabular-nums; }
-  .sc-meta { margin-top: 1.5cqw; font: 500 1.85cqw/1.3 var(--font-body); color: var(--ink-2); }
-
-  /* A chat with Nico: your short note, "Delivered" under it, never with a time. */
-  .story-chat {
-    position: absolute; right: 2.5cqw; bottom: 3.2cqw; width: 39cqw; padding: 2cqw 2.2cqw 1.8cqw;
-    border-radius: 3.75cqw; background: var(--cream); box-shadow: inset 0 0 0 1px var(--hairline);
-  }
-  .chat-name { padding-bottom: 1.5cqw; border-bottom: 1px solid var(--hairline); font: 700 2.5cqw/1.1 var(--font-title); letter-spacing: -.01em; color: var(--ink); }
-  .chat-bubble {
-    margin: 1.9cqw 0 0 4cqw; padding: 1.5cqw 2.1cqw;
-    border-radius: 3.4cqw 3.4cqw .95cqw 3.4cqw; background: var(--white); box-shadow: inset 0 0 0 1px var(--hairline);
-    font: 400 2.05cqw/1.4 var(--font-body); color: var(--ink);
-  }
-  .chat-state { margin-top: .8cqw; text-align: right; font: 500 1.75cqw/1 var(--font-body); color: var(--ink-soft); }
-
-  /* The disclaimer and the OpenStreetMap credit (5247, 5256): one of each is fully on screen whenever
-     any of the map is. On the map's top left, above everything on it; its rail reaches 100 px above
-     the map, so while the map comes in from below, the note rides the screen's bottom edge, just
-     above the map (sticky). Again along the map's bottom edge, just under it, for when it leaves at
-     the top. */
-  .map-rail { position: absolute; left: 0; right: 0; top: -100px; bottom: 0; z-index: 3; pointer-events: none; }
-  /* The note's place in the rail: a spacer, not a margin, so the sticky note can move up over it. */
+  /* The disclaimer's rail reaches 100 px above the map, so while the map comes in from below, the note rides
+     the screen's bottom edge, just above the map (sticky). Again along the map's bottom edge, just under it,
+     for when it leaves at the top. */
+  .map-rail { display: block; position: absolute; left: 0; right: 0; top: -100px; bottom: 0; z-index: 3; pointer-events: none; }
   .map-rail::before { content: ""; display: block; height: calc(100px + 2.5cqw); }
   .map-note {
     position: sticky; bottom: 0;
@@ -332,29 +401,13 @@
     font: 500 13px/17px var(--font-body); color: var(--ink-2); pointer-events: auto;
   }
   .map-note .map-disclaimer { display: flex; flex-direction: column; }
-  .map-credit { display: inline-flex; align-items: center; min-height: 24px; font: 500 12px/16px var(--font-body); color: var(--ink-2); text-decoration: underline; text-underline-offset: 2px; }
-  .map-credit:hover { color: var(--ink); }
-  .map-foot {
-    position: absolute; left: 0; right: 0; top: 100%;
-    display: flex; flex-direction: column; align-items: flex-start; padding: 6px 2.5cqw 0;
-    font: 500 12px/16px var(--font-body); color: var(--ink-soft);
-  }
+  .map-foot { position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; align-items: flex-start; padding: 6px 2.5cqw 0; color: var(--ink-soft); }
   .map-foot .map-credit { color: var(--ink-soft); }
+}
 
-  /* The steps: hidden until their line comes up (only with JavaScript; "settle" sets the first
-     state without a transition). A pin grows from its tip. */
-  .pin, .story-card, .story-chat { transition: opacity .5s cubic-bezier(.2, .7, .2, 1), transform .5s cubic-bezier(.2, .7, .2, 1); }
-  .pin:nth-child(2) { transition-delay: 90ms; }
-  .pin:nth-child(3) { transition-delay: 180ms; }
-  .pin:nth-child(4) { transition-delay: 270ms; }
-  .pin:nth-child(n + 5) { transition-delay: 360ms; }
-  .story.live:not(.s1) .pin { opacity: 0; transform: translateY(10px) scale(.94); transition-delay: 0s; }
-  .story.live:not(.s2) .story-card { opacity: 0; transform: translateY(4cqw); }
-  .story.live:not(.s3) .story-chat { opacity: 0; transform: translateX(5cqw); }
-  .story.settle .pin, .story.settle .story-card, .story.settle .story-chat { transition: none; }
-
-  /* One orange pill on screen (47e-4): the bar pill also steps aside while the story's button is
-     on screen, as it does around the morning's. Later in the file, so it replaces the list above. */
+/* One orange pill on screen (47e-4): the bar pill also steps aside while the story's button is on screen, as
+   it does around the morning's. Later in the file, so it replaces the list above. */
+@media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     body { timeline-scope: --hero-cta, --story-cta, --morning-cta, --end-cta; }
     #story-cta { view-timeline: --story-cta block; view-timeline-inset: var(--bar-h) 0px; }

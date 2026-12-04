@@ -29,13 +29,13 @@ The pins (index.html and id/index.html, between the "pins" comments; welcome.css
 list whose point is inside the window, with the people the site places there (PEOPLE, cast v3
 only). Which pins are drawn, and which are counted into another's "+N" badge, is the app's own rule,
 ported below from pinLayout.ts (layoutPins, pinFootprint, faceSlots, pillWidth, labelWidth) and run,
-as the app runs it, on every café of the list. The pins are hidden from screen readers, and the
-cafés' names are never page text: they are drawn into assets/story/pin-names-2x.webp and -3x.webp
-(one 148 x 20 row per café, captionStrong with its halo, by headless Chrome). The map is shown
+as the app runs it, on every café of the list. The pins are hidden from screen readers. Since the rework
+(Z5) no café's name is drawn at all: real names appear only inside real app screenshots, with their captions
+(render_names() is kept, unused; the old pin-names images are gone from the site). The map is shown
 narrower than 640 px on narrow or short screens: the pins keep their size, the map's scale changes,
 and the rule runs again for that scale. It is run here for every width down to MIN_WIDTH; wherever
 what the window shows changes, welcome.css gets a container query (between the "pins" comments
-there) that hides or shows those pins and sets those badges. The names stay at every width.
+there) that hides or shows those pins and sets those badges.
 Colours are read from assets/site.css (:root), which takes them from the app's tokens."""
 import csv, html, json, math, os, re, sys, unicodedata
 
@@ -497,7 +497,9 @@ def pin_html(i, row, rows, pin, shown, badged):
         body = f'<span class="pin-pill" style="width: {pill_width(count):g}px">{CUP}<span class="pin-faces">{stack}</span>{badge}</span>'
     else:
         body = f'<span class="pin-quiet">{CUP}{badge}</span>'
-    name = f'<span class="pin-name">{img("assets/story/pin-names", 148, 20 * rows, f' style="top: -{20 * row}px"')}</span>'
+    # No names (the rework's Z5): real cafés' names are never in the site's own drawing, only inside real app
+    # screenshots with their captions. render_names() stays below, unused.
+    name = ""
     return (f'<li class="pin" data-pin="{i}" style="{style}"><span class="pin-mark"{"" if drawn else " hidden"}>'
             f"{body}{name}</span></li>")
 
@@ -522,7 +524,7 @@ def write_pins(csv_path):
     badged = {n for _, shown in steps for n, hid in shown.items() if hid and n in names}
     ids = {n: i + 1 for i, n in enumerate(names)}
 
-    render_names(names)
+    # render_names(names): not called since the rework (Z5); no names image is written.
     items = "".join("          " + pin_html(ids[p["name"]], ids[p["name"]] - 1, len(names), p, full, badged) + "\n" for p in pins)
     for rel, up in PAGES:
         path = os.path.join(ROOT, rel)

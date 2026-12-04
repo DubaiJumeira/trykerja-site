@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'sha256-ftlsA0RZH98RbIQI+AjVCQ3J902Of/2USl+6/hI5cNg='; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://gateway.umami.is/api/send; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
-<title>Kerja: work next to the right people in Canggu</title>
-<meta name="description" content="Host or join a work session at a café in Canggu. Work side by side, then say hi. Free to use on iPhone.">
+<title>Kerja app: work next to the right people in Canggu, Bali</title>
+<meta name="description" content="Kerja is a professional networking app for people who work from cafés in Canggu, Bali. Host or join a work session, work side by side, then say hi. Free on iPhone.">
 <link rel="canonical" href="https://trykerja.com/">
 <link rel="alternate" hreflang="en" href="https://trykerja.com/">
 <link rel="alternate" hreflang="id" href="https://trykerja.com/id/">
@@ -14,21 +14,27 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="id_ID">
-<meta property="og:title" content="Kerja: work next to the right people in Canggu">
-<meta property="og:description" content="Host or join a work session at a café in Canggu. Work side by side, then say hi. Free to use on iPhone.">
+<meta property="og:title" content="Kerja app: work next to the right people in Canggu, Bali">
+<meta property="og:description" content="Kerja is a professional networking app for people who work from cafés in Canggu, Bali. Host or join a work session, work side by side, then say hi. Free on iPhone.">
 <meta property="og:url" content="https://trykerja.com/">
 <meta property="og:image" content="https://trykerja.com/assets/og-canggu-bali.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FBF4E4">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="assets/site.css?v=972639a4">
-<link rel="stylesheet" href="assets/welcome.css?v=1ace0a58">
+<link rel="stylesheet" href="assets/site.css?v=2feff7ac">
+<link rel="stylesheet" href="assets/welcome.css?v=f5560d8c">
 <link rel="preload" href="assets/fonts/bricolage-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/jakarta-400.woff2" as="font" type="font/woff2" crossorigin>
-<script src="assets/site.js?v=cd7b44de" defer></script>
+<link rel="preload" href="assets/fonts/jakarta-700.woff2" as="font" type="font/woff2" crossorigin>
+<script src="assets/vendor/gsap.min.js?v=3d1bea37" defer></script>
+<script src="assets/vendor/ScrollTrigger.min.js?v=b5bb3606" defer></script>
+<script src="assets/story.js?v=20a6b873" defer></script>
+<script src="assets/site.js?v=cc63808e" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://trykerja.com/#org", "name": "Kerja", "url": "https://trykerja.com/", "logo": "https://trykerja.com/apple-touch-icon.png", "email": "hello@trykerja.com", "sameAs": ["https://www.instagram.com/trykerja/", "https://apps.apple.com/app/id6819042558"]}, {"@type": "MobileApplication", "name": "Kerja", "description": "Kerja is a professional networking app for people who work from cafés in Canggu, Bali.", "operatingSystem": "iOS", "applicationCategory": "BusinessApplication", "url": "https://apps.apple.com/app/id6819042558", "inLanguage": "en", "publisher": {"@id": "https://trykerja.com/#org"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}]}</script>
 <noscript><style>.menu-btn,.copy-btn{display:none!important}</style></noscript>
 </head>
 <body>
@@ -43,7 +49,7 @@
         <a href="roadmap/">Roadmap</a>
       </nav>
       <div class="lang bar-lang" role="group" aria-label="Language"><span class="lang-on" aria-current="page">EN<span class="vh"> English</span></span><span class="lang-sep" aria-hidden="true">/</span><a class="lang-to" data-count="lang-switch" data-count-lang="id" data-count-at="bar" href="id/" hreflang="id" lang="id">ID<span class="vh"> Bahasa Indonesia</span></a></div>
-      <a class="pill bar-pill" data-count="get-kerja" data-count-at="bar" href="download/">Get Kerja</a>
+      <a class="pill bar-pill" data-count="get-kerja" data-count-at="bar" href="download/">Get <span translate="no">Kerja</span></a>
       <button class="round menu-btn" type="button" data-umami-event="menu-open" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg class="i" width="20" height="20" viewBox="0 0 24 24" stroke-width="2.4" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
     </div>
   </div>
@@ -61,7 +67,7 @@
       <a href="roadmap/">Roadmap</a>
     </div>
     <div class="lang menu-lang" role="group" aria-label="Language"><span class="lang-on" aria-current="page">EN<span class="vh"> English</span></span><span class="lang-sep" aria-hidden="true">/</span><a class="lang-to" data-count="lang-switch" data-count-lang="id" data-count-at="menu" href="id/" hreflang="id" lang="id">ID<span class="vh"> Bahasa Indonesia</span></a></div>
-    <a class="pill pill-block" data-count="get-kerja" data-count-at="menu" href="download/">Get Kerja</a>
+    <a class="pill pill-block" data-count="get-kerja" data-count-at="menu" href="download/">Get <span translate="no">Kerja</span></a>
   </div>
 </dialog>
 <main id="main" tabindex="-1">
@@ -69,77 +75,58 @@
 
   <section class="hero">
     <div class="hero-text">
+      <p class="hero-is"><span translate="no">Kerja</span> is a professional networking app for people who work from cafés in Canggu, Bali.</p>
       <h1 class="h1">Work next to the <span class="hl">right</span> people.</h1>
       <p class="lede">Host or join a work session at a café in Canggu. Work side by side, then say hi to the people you sat with.</p>
       <div class="hero-actions">
-        <a class="pill pill-block hero-cta" data-count="get-kerja" data-count-at="hero" id="hero-cta" href="download/">Get Kerja for iPhone</a>
-        <p class="hero-small">Free to use · iPhone · Canggu</p>
-        <div class="hero-more"><a class="link" href="how-it-works/">See how it works →</a></div>
+        <a class="pill pill-block hero-cta" data-count="get-kerja" data-count-at="hero" id="hero-cta" href="https://apps.apple.com/app/id6819042558">Get <span translate="no">Kerja</span> for iPhone</a>
+        <p class="hero-small">Free on iPhone · <span translate="no">Kerja Plus</span> optional · Canggu, Bali</p>
+        <div class="hero-more"><a class="link" href="how-it-works/">See how it works →</a><a class="link" data-count="get-kerja" data-count-at="android" href="download/">On Android? Get <span translate="no">Kerja</span> →</a></div>
       </div>
     </div>
-    <figure class="hero-card">
-      <div class="card">
-        <div class="card-top">
-          <span class="icon-tile"><svg class="i" width="22" height="22" viewBox="0 0 24 24" stroke-width="2.2" aria-hidden="true"><path d="M4 16v-4a8 8 0 0 1 16 0v4"/><rect x="3" y="14" width="4.5" height="6.5" rx="1.8"/><rect x="16.5" y="14" width="4.5" height="6.5" rx="1.8"/></svg></span>
-          <div>
-            <p class="card-title">Focus in Batu Bolong</p>
-            <p class="card-meta">9:00–12:00 · break 10:30</p>
-          </div>
-        </div>
-        <div class="card-bottom">
-          <span class="seats">1 seat left</span>
-        </div>
-      </div>
-    </figure>
     <figure class="hero-phone shot">
-      <div class="device">
-        <picture>
-          <source media="(min-width: 600px)" srcset="assets/screens/welcome-map-1x.webp?v=67693a3d 1x, assets/screens/welcome-map-2x.webp?v=2c19e676 2x, assets/screens/welcome-map-3x.webp?v=36775630 3x" width="252" height="560">
-          <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="252" height="560" alt="Sample screen: the Kerja map of Canggu, with café pins, people around Canggu and Batu Bolong today, and Nico Albers in the Around Canggu today sheet" fetchpriority="high">
-        </picture>
-      </div>
+      <div class="device"><img src="assets/screens/welcome-map-2x.webp?v=2c19e676" srcset="assets/screens/welcome-map-1x.webp?v=67693a3d 1x, assets/screens/welcome-map-2x.webp?v=2c19e676 2x, assets/screens/welcome-map-3x.webp?v=36775630 3x" width="252" height="560" alt="Sample screen: the Kerja map of Canggu, with café pins, people around Canggu and Batu Bolong today, and Nico Albers in the Around Canggu today sheet" fetchpriority="high"></div>
       <figcaption class="caption">Sample profiles and sessions. © Mapbox © OpenStreetMap</figcaption>
     </figure>
   </section>
 
-  <!-- The map story (decisions 5226 to 5234): desktop only (1024 px and up), and only when motion
-       is allowed; otherwise it isn't shown and the page is as before. See welcome.css and site.js. -->
+  <!-- The map story (decisions 5226 to 5234; the rework): every width. The map is held by CSS (sticky);
+       assets/story.js (GSAP, Welcome only) ties each part to its line's scroll, transform and opacity only.
+       With reduced motion or without JavaScript, every part simply shows. See welcome.css. -->
   <section class="story" aria-labelledby="story-title">
+    <h2 class="h2" id="story-title">Canggu at work</h2>
     <div class="story-text">
-      <h2 class="h2" id="story-title">Canggu at work</h2>
       <ol class="story-steps">
-        <li class="story-step" data-step="1"><p class="story-line">Each morning, people check in at a café to work.</p></li>
-        <li class="story-step" data-step="2"><p class="story-line">Host a session: pick a time and a few seats.</p></li>
-        <li class="story-step" data-step="3"><p class="story-line">After the session, say hi with a short note.</p></li>
-        <li class="story-step" data-step="4">
+        <li class="story-step"><p class="story-line">Each morning, people check in at a café to work.</p></li>
+        <li class="story-step"><p class="story-line">Host a session: pick a time and a few seats.</p></li>
+        <li class="story-step"><p class="story-line">Quiet time first, then a coffee break at 10:30.</p></li>
+        <li class="story-step"><p class="story-line">After the session, say hi with a short note.</p></li>
+        <li class="story-step">
           <p class="story-line">Free to use on iPhone, in Canggu.</p>
-          <a class="pill story-cta" data-count="get-kerja" data-count-at="story" id="story-cta" href="download/">Get Kerja for iPhone</a>
+          <a class="pill story-cta" data-count="get-kerja" data-count-at="story" id="story-cta" href="https://apps.apple.com/app/id6819042558">Get <span translate="no">Kerja</span> for iPhone</a>
         </li>
       </ol>
     </div>
     <figure class="story-map">
       <div class="map-view">
-        <picture>
-          <source media="(min-width: 1024px) and (prefers-reduced-motion: no-preference)" srcset="assets/story/canggu-map.svg?v=06afc546" width="640" height="620">
-          <img class="story-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="640" height="620" alt="Illustration of sample profiles checked in at cafés in Canggu" loading="lazy" decoding="async">
-        </picture>
+        <img class="story-img" src="assets/story/canggu-map.svg?v=06afc546" width="640" height="620" alt="Illustration of sample profiles checked in at cafés in Canggu" loading="lazy" decoding="async">
         <!-- Step a (5247, 5249, 5250, 5256): sample people checked in at cafés of the app's list, drawn as the
              app's map draws its café pins when it opens (zoom 15). Written by tools/draw_map.py: the window, who
              is where, which pins are drawn and which are counted in a "+N". Don't edit between the pins comments
-             by hand. The pins, faces and names (an image) are hidden from screen readers; the map's alt says what
-             it shows. The cup is Phosphor's Coffee (bold), MIT licence, Copyright (c) Phosphor Icons, as the app
-             draws it. -->
+             by hand. The pins and faces are hidden from screen readers; the map's alt says what it shows. No
+             café names (the rework's Z5). The cup is Phosphor's Coffee (bold), MIT licence, Copyright (c)
+             Phosphor Icons, as the app draws it. -->
         <svg class="pin-defs" width="0" height="0" aria-hidden="true"><symbol id="pin-cup" viewBox="0 0 256 256"><path fill="currentColor" d="M212 76H32a12 12 0 0 0-12 12v48a100.24 100.24 0 0 0 26.73 68H32a12 12 0 0 0 0 24h176a12 12 0 0 0 0-24h-14.73a100.8 100.8 0 0 0 20-32A44 44 0 0 0 256 128v-8a44.05 44.05 0 0 0-44-44m-16 60a76.27 76.27 0 0 1-42 68H86a76.27 76.27 0 0 1-42-68v-36h152Zm36-8a20 20 0 0 1-12.57 18.55A97 97 0 0 0 220 136v-34.32A20 20 0 0 1 232 120ZM68 48V24a12 12 0 0 1 24 0v24a12 12 0 0 1-24 0m40 0V24a12 12 0 0 1 24 0v24a12 12 0 0 1-24 0m40 0V24a12 12 0 0 1 24 0v24a12 12 0 0 1-24 0"/></symbol></svg>
         <ul class="pins" aria-hidden="true">
           <!-- pins: start -->
-          <li class="pin" data-pin="1" style="--x: 224.8; --y: 587.1; --more: '+1'"><span class="pin-mark"><span class="pin-pill" style="width: 125px"><svg class="pin-cup" width="16" height="16" aria-hidden="true"><use href="#pin-cup"/></svg><span class="pin-faces"><img src="assets/story/face-amira-2x.webp?v=3eabc782" srcset="assets/story/face-amira-2x.webp?v=3eabc782 2x, assets/story/face-amira-3x.webp?v=5daa4919 3x" width="26" height="26" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="assets/story/face-daria-2x.webp?v=00703884" srcset="assets/story/face-daria-2x.webp?v=00703884 2x, assets/story/face-daria-3x.webp?v=8784fc88 3x" width="26" height="26" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="assets/story/face-freya-2x.webp?v=9e70784c" srcset="assets/story/face-freya-2x.webp?v=9e70784c 2x, assets/story/face-freya-3x.webp?v=ddda0d96 3x" width="26" height="26" alt="" aria-hidden="true" loading="lazy" decoding="async"><span class="pin-more">+1</span></span><span class="pin-badge"></span></span><span class="pin-name"><img src="assets/story/pin-names-2x.webp?v=904c7d33" srcset="assets/story/pin-names-2x.webp?v=904c7d33 2x, assets/story/pin-names-3x.webp?v=06196c9e 3x" width="148" height="100" alt="" aria-hidden="true" loading="lazy" decoding="async" style="top: -0px"></span></span></li>
-          <li class="pin" data-pin="2" style="--x: 120.0; --y: 239.6"><span class="pin-mark"><span class="pin-pill" style="width: 62px"><svg class="pin-cup" width="16" height="16" aria-hidden="true"><use href="#pin-cup"/></svg><span class="pin-faces"><img src="assets/story/face-imani-2x.webp?v=b043388f" srcset="assets/story/face-imani-2x.webp?v=b043388f 2x, assets/story/face-imani-3x.webp?v=cbc938de 3x" width="26" height="26" alt="" aria-hidden="true" loading="lazy" decoding="async"></span></span><span class="pin-name"><img src="assets/story/pin-names-2x.webp?v=904c7d33" srcset="assets/story/pin-names-2x.webp?v=904c7d33 2x, assets/story/pin-names-3x.webp?v=06196c9e 3x" width="148" height="100" alt="" aria-hidden="true" loading="lazy" decoding="async" style="top: -20px"></span></span></li>
-          <li class="pin" data-pin="3" style="--x: 84.1; --y: 577.7"><span class="pin-mark"><span class="pin-quiet"><svg class="pin-cup" width="16" height="16" aria-hidden="true"><use href="#pin-cup"/></svg></span><span class="pin-name"><img src="assets/story/pin-names-2x.webp?v=904c7d33" srcset="assets/story/pin-names-2x.webp?v=904c7d33 2x, assets/story/pin-names-3x.webp?v=06196c9e 3x" width="148" height="100" alt="" aria-hidden="true" loading="lazy" decoding="async" style="top: -40px"></span></span></li>
-          <li class="pin" data-pin="4" style="--x: 560.0; --y: 58.9"><span class="pin-mark"><span class="pin-quiet"><svg class="pin-cup" width="16" height="16" aria-hidden="true"><use href="#pin-cup"/></svg></span><span class="pin-name"><img src="assets/story/pin-names-2x.webp?v=904c7d33" srcset="assets/story/pin-names-2x.webp?v=904c7d33 2x, assets/story/pin-names-3x.webp?v=06196c9e 3x" width="148" height="100" alt="" aria-hidden="true" loading="lazy" decoding="async" style="top: -60px"></span></span></li>
-          <li class="pin" data-pin="5" style="--x: 240.3; --y: 551.8"><span class="pin-mark" hidden><span class="pin-quiet"><svg class="pin-cup" width="16" height="16" aria-hidden="true"><use href="#pin-cup"/></svg></span><span class="pin-name"><img src="assets/story/pin-names-2x.webp?v=904c7d33" srcset="assets/story/pin-names-2x.webp?v=904c7d33 2x, assets/story/pin-names-3x.webp?v=06196c9e 3x" width="148" height="100" alt="" aria-hidden="true" loading="lazy" decoding="async" style="top: -80px"></span></span></li>
+          <li class="pin" data-pin="1" style="--x: 224.8; --y: 587.1; --more: '+1'"><span class="pin-mark"><span class="pin-pill" style="width: 125px"><svg class="pin-cup" width="16" height="16" aria-hidden="true"><use href="#pin-cup"/></svg><span class="pin-faces"><img src="assets/story/face-amira-2x.webp?v=3eabc782" srcset="assets/story/face-amira-2x.webp?v=3eabc782 2x, assets/story/face-amira-3x.webp?v=5daa4919 3x" width="26" height="26" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="assets/story/face-daria-2x.webp?v=00703884" srcset="assets/story/face-daria-2x.webp?v=00703884 2x, assets/story/face-daria-3x.webp?v=8784fc88 3x" width="26" height="26" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="assets/story/face-freya-2x.webp?v=9e70784c" srcset="assets/story/face-freya-2x.webp?v=9e70784c 2x, assets/story/face-freya-3x.webp?v=ddda0d96 3x" width="26" height="26" alt="" aria-hidden="true" loading="lazy" decoding="async"><span class="pin-more">+1</span></span><span class="pin-badge"></span></span></span></li>
+          <li class="pin" data-pin="2" style="--x: 120.0; --y: 239.6"><span class="pin-mark"><span class="pin-pill" style="width: 62px"><svg class="pin-cup" width="16" height="16" aria-hidden="true"><use href="#pin-cup"/></svg><span class="pin-faces"><img src="assets/story/face-imani-2x.webp?v=b043388f" srcset="assets/story/face-imani-2x.webp?v=b043388f 2x, assets/story/face-imani-3x.webp?v=cbc938de 3x" width="26" height="26" alt="" aria-hidden="true" loading="lazy" decoding="async"></span></span></span></li>
+          <li class="pin" data-pin="3" style="--x: 84.1; --y: 577.7"><span class="pin-mark"><span class="pin-quiet"><svg class="pin-cup" width="16" height="16" aria-hidden="true"><use href="#pin-cup"/></svg></span></span></li>
+          <li class="pin" data-pin="4" style="--x: 560.0; --y: 58.9"><span class="pin-mark"><span class="pin-quiet"><svg class="pin-cup" width="16" height="16" aria-hidden="true"><use href="#pin-cup"/></svg></span></span></li>
+          <li class="pin" data-pin="5" style="--x: 240.3; --y: 551.8"><span class="pin-mark" hidden><span class="pin-quiet"><svg class="pin-cup" width="16" height="16" aria-hidden="true"><use href="#pin-cup"/></svg></span></span></li>
           <!-- pins: end -->
         </ul>
-        <div class="story-card">
+        <div class="story-card" translate="no">
           <p class="sc-title">Host a session</p>
           <div class="sc-chips">
             <span class="sc-chip"><svg class="i" width="14" height="14" viewBox="0 0 24 24" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Tomorrow</span>
@@ -149,24 +136,26 @@
             <p class="sc-field"><span>Start</span><span class="sc-time">9:00</span></p>
             <p class="sc-field"><span>End</span><span class="sc-time">12:00</span></p>
           </div>
-          <p class="sc-meta">Bali time · 4 seats · Open</p>
+          <div class="sc-track" aria-hidden="true"><span class="sc-fill"></span><span class="sc-break"></span></div>
+          <p class="sc-track-t"><span>Quiet time</span><span>break 10:30</span><span></span></p>
+          <p class="sc-meta">Bali time · 4 seats · <span class="sc-open">Open</span></p>
         </div>
-        <div class="story-chat">
+        <div class="story-chat" translate="no">
           <p class="chat-name">Nico Albers</p>
           <p class="chat-bubble">Hi Nico, great focus session this morning. Coffee on Thursday?</p>
-          <p class="chat-state">Delivered</p>
+          <p class="chat-state"><span class="cs-sent" aria-hidden="true">Sent</span><span class="cs-delivered">Delivered</span></p>
         </div>
       </div>
-      <!-- The disclaimer and the OpenStreetMap credit (5247, 5256): on the map's top left, where they ride
-           just above the map while it comes in (so one of each is always fully on screen), and again along
-           its bottom edge, just under the map, for when it leaves. -->
+      <!-- The disclaimer and the OpenStreetMap credit (5247, 5256): on a computer, on the map's top left, where
+           they ride just above the map while it comes in, and again along its bottom edge, just under it; on a
+           phone, under the held map. -->
       <div class="map-rail"><div class="map-note" aria-hidden="true"><p class="map-disclaimer"><span>Sample profiles and sessions.</span> <span>An illustration, not live activity at these cafés.</span></p><a class="map-credit" href="https://www.openstreetmap.org/copyright" tabindex="-1">© OpenStreetMap contributors</a></div></div>
       <figcaption class="map-foot"><span class="map-disclaimer">Sample profiles and sessions. An illustration, not live activity at these cafés.</span> <a class="map-credit" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></figcaption>
     </figure>
   </section>
 
   <section class="morning">
-    <h2 class="h2">A morning on Kerja</h2>
+    <h2 class="h2">A morning on <span translate="no">Kerja</span></h2>
     <ol class="steps">
       <li class="step">
         <span class="step-n" aria-hidden="true">1</span>
@@ -198,7 +187,23 @@
         </figure>
       </li>
     </ol>
-    <div class="morning-cta"><a class="pill pill-block" data-count="get-kerja" data-count-at="morning" id="morning-cta" href="download/">Get Kerja for iPhone</a></div>
+    <div class="morning-cta"><a class="pill pill-block" data-count="get-kerja" data-count-at="morning" id="morning-cta" href="https://apps.apple.com/app/id6819042558">Get <span translate="no">Kerja</span> for iPhone</a></div>
+  </section>
+
+  <section class="sessions rise" aria-labelledby="sessions-title">
+    <h2 class="h2" id="sessions-title">Work sessions</h2>
+    <p class="lede">A session is a table at a café, with a time, a few seats and simple rules.</p>
+    <ul class="kinds" translate="no">
+      <li>Focus</li>
+      <li>Create content</li>
+      <li>Brainstorm</li>
+      <li>Skill swap</li>
+      <li>Founders’ coffee</li>
+    </ul>
+    <div>
+      <p class="body">Host a work session at any café for free. Times are in Bali time.</p>
+      <p class="more"><a class="link" href="how-it-works/#sessions">How sessions work →</a></p>
+    </div>
   </section>
 
   <section class="who rise">
@@ -206,8 +211,9 @@
     <div>
       <ul class="groups">
         <li><h3 class="group-t">Founders</h3><p class="group-d">Find a co-founder over coffee.</p></li>
-        <li><h3 class="group-t">Creators</h3><p class="group-d">Plan shoots and create content together.</p></li>
+        <li><h3 class="group-t">Creators</h3><p class="group-d">Create content together.</p></li>
         <li><h3 class="group-t">Freelancers</h3><p class="group-d">Focus buddies and skill swaps.</p></li>
+        <li><h3 class="group-t">Remote workers</h3><p class="group-d">Focus sessions and good company, wherever your team is.</p></li>
       </ul>
       <p class="body">Making a video, a brand or a product? The person who can help might be at the next table.</p>
     </div>
@@ -225,7 +231,7 @@
       <li>No follower counts.</li>
       <li>One photo.</li>
     </ul>
-    <p class="after">Kerja is for work, and for the people you build with.</p>
+    <p class="after"><span translate="no">Kerja</span> is for work, and for the people you build with.</p>
   </section>
 
   <div class="promise3 rise">
@@ -241,7 +247,7 @@
 
   <section class="zayd rise">
     <h2 class="h2">Hi, I’m Zayd.</h2>
-    <p class="body">I’m building Kerja to help people build what they dream of, by meeting the right people and exchanging. I work from cafés in Canggu too. Come and say hi at a session.</p>
+    <p class="body">I’m building <span translate="no">Kerja</span> to help people build what they dream of, by meeting the right people and exchanging. I work from cafés in Canggu too. Come and say hi at a session.</p>
     <p class="contact"><a class="link" href="mailto:hello@trykerja.com">hello@trykerja.com</a><span class="sep" aria-hidden="true">·</span><a class="link" href="https://www.instagram.com/trykerja/" rel="noopener" data-count="instagram" data-count-at="zayd">Instagram @trykerja</a></p>
   </section>
 
@@ -256,9 +262,21 @@
     <p class="cs-more"><a class="link" href="roadmap/">See the roadmap →</a></p>
   </div>
 
+  <section class="qs rise" aria-labelledby="qs-title">
+    <h2 class="h2" id="qs-title">Questions</h2>
+    <div>
+      <div class="qs-list">
+        <div class="q"><h3 class="q-t">Is <span translate="no">Kerja</span> free?</h3><p class="q-a">Yes. <span translate="no">Kerja</span> is free on iPhone: host a work session at any café, join sessions, and say hi to the people you sat with. <span translate="no">Kerja Plus</span> is optional.</p></div>
+        <div class="q"><h3 class="q-t">Is <span translate="no">Kerja</span> a dating app?</h3><p class="q-a">No. <span translate="no">Kerja</span> is built for work, not dating: no swiping, no hearts on people, no ages, no feed, one photo, and never a distance to a person.</p></div>
+        <div class="q"><h3 class="q-t">Who can see where I am?</h3><p class="q-a">Your phone checks that you’re at the café, within about 300 metres. <span translate="no">Kerja</span> never stores or sends your position. <span translate="no">Kerja</span> only knows the café or public place where you work or check in, or the area you pick for the day.</p></div>
+      </div>
+      <p class="more"><a class="link" href="questions/">All questions →</a></p>
+    </div>
+  </section>
+
   <div class="last rise">
     <h2 class="h2">Better mornings, with the right people across the table.</h2>
-    <a class="pill pill-block" data-count="get-kerja" data-count-at="last" href="download/">Get Kerja for iPhone</a>
+    <a class="pill pill-block" data-count="get-kerja" data-count-at="last" href="https://apps.apple.com/app/id6819042558">Get <span translate="no">Kerja</span> for iPhone</a>
   </div>
 
 </div>
@@ -266,20 +284,21 @@
 <footer class="foot">
   <div class="wrap foot-in">
     <a class="logo" href="./" aria-label="Kerja home"><img src="assets/logo.svg?v=ccc4da28" alt="Kerja" width="102" height="40" loading="lazy" decoding="async"></a>
-    <p class="foot-tag">Kerja: work next to the right people. Canggu, Bali.</p>
+    <p class="foot-tag"><span translate="no">Kerja</span>: work next to the right people. Canggu, Bali.</p>
     <ul class="foot-links">
       <li><a class="link" href="how-it-works/">How it works</a></li>
       <li><a class="link" href="promise/">Our promise</a></li>
       <li><a class="link" href="roadmap/">Roadmap</a></li>
-      <li><a class="link" data-count="get-kerja" data-count-at="foot" href="download/">Get Kerja</a></li>
+      <li><a class="link" data-count="get-kerja" data-count-at="foot" href="download/">Get <span translate="no">Kerja</span></a></li>
+      <li><a class="link" href="questions/">Questions</a></li>
       <li><a class="link" href="support/">Support</a></li>
       <li><a class="link" href="https://legal.trykerja.com/privacy/">Privacy</a></li>
       <li><a class="link" href="https://legal.trykerja.com/terms/">Terms</a></li>
     </ul>
     <p class="contact"><a class="link" href="mailto:hello@trykerja.com">hello@trykerja.com</a><span class="sep" aria-hidden="true">·</span><a class="link" href="https://www.instagram.com/trykerja/" rel="noopener" data-count="instagram" data-count-at="foot">Instagram @trykerja</a></p>
     <div class="lang foot-lang" role="group" aria-label="Language"><span class="lang-on" aria-current="page">EN<span class="vh"> English</span></span><span class="lang-sep" aria-hidden="true">/</span><a class="lang-to" data-count="lang-switch" data-count-lang="id" data-count-at="foot" href="id/" hreflang="id" lang="id">ID<span class="vh"> Bahasa Indonesia</span></a></div>
-    <p class="foot-meaning">Kerja means “work” in Indonesian.</p>
-    <div class="foot-small"><p>Apple, iPhone and App Store are trademarks of Apple Inc., registered in the U.S. and other countries and regions.</p><p>© 2026 Kerja</p></div>
+    <p class="foot-meaning"><span translate="no">Kerja</span> means “work” in Indonesian.</p>
+    <div class="foot-small"><p>Apple, iPhone and App Store are trademarks of Apple Inc., registered in the U.S. and other countries and regions.</p><p>© 2026 <span translate="no">Kerja</span></p></div>
   </div>
 </footer>
 </body>

@@ -9,10 +9,10 @@
   --ink: #1D1A14;          /* ink */
   --ink-2: #3D372D;        /* ink2, body text under headlines */
   --ink-soft: #6E665A;     /* inkSoft, small grey text */
-  --orange: #FF5B14;       /* orange: pills only */
-  --orange-shadow: #C23F06;/* orangeShadow: pill shadows and text links */
+  --ink-muted: #8A8274;    /* inkMuted: a field's 1 px edge (3.8:1 on white) */
+  --orange: #FF5B14;       /* orange: tappable things only (pills, a link's underline) */
   --lemon: #FFE14D;        /* lemon: highlights */
-  --lagoon: #2F8C7E;       /* lagoon: dots only */
+  --lagoon: #2F8C7E;       /* lagoon: success, "open", "live", the promise dots */
   --hairline: #E3D9C6;     /* hairline */
   --dot: #E3D3B4;          /* quoteMark: the small sand dot of the lists */
   --handle: #D6CDBB;       /* handle: the menu sheet's handle */
@@ -28,19 +28,22 @@
 }
 
 /* Fonts: Latin subsets of the app's static files (see docs/specs/type-scale.md in the app).
-   Bricolage 800 = Display (opsz 96), 700 = Headline (opsz 48); "Bricolage Title" 700 = Title (opsz 24). */
+   Bricolage 800 = Display (opsz 96); "Bricolage Title" 700 = Title (opsz 24). Six files (the rework's A5):
+   Headline (700, one list) and Jakarta 800 (two badges) went; those words use Display and Jakarta 700. */
 @font-face { font-family: "Bricolage"; src: url("fonts/bricolage-display.woff2") format("woff2"); font-weight: 800; font-style: normal; font-display: swap; }
-@font-face { font-family: "Bricolage"; src: url("fonts/bricolage-headline.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
 @font-face { font-family: "Bricolage Title"; src: url("fonts/bricolage-title.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
 @font-face { font-family: "Jakarta"; src: url("fonts/jakarta-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: "Jakarta"; src: url("fonts/jakarta-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
 @font-face { font-family: "Jakarta"; src: url("fonts/jakarta-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
 @font-face { font-family: "Jakarta"; src: url("fonts/jakarta-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
-@font-face { font-family: "Jakarta"; src: url("fonts/jakarta-800.woff2") format("woff2"); font-weight: 800; font-style: normal; font-display: swap; }
 
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--cream); }
+html {
+  -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--cream); color-scheme: light;
+  /* An anchor (#support's sections, How it works' chapters) lands below the sticky bar, never under it. */
+  scroll-padding-top: calc(var(--bar-h) + 16px);
+}
 body {
   margin: 0;
   background: var(--cream);
@@ -48,6 +51,8 @@ body {
   font: 400 17px/26px var(--font-body);
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
+  /* viewport-fit=cover: in landscape, nothing sits under the camera's cut-out. */
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
 }
 img { display: block; max-width: 100%; height: auto; }
 h1, h2, h3, p, ul, ol, figure { margin: 0; }
@@ -80,29 +85,44 @@ main:focus { outline: none; }
 .body { font: 400 17px/26px var(--font-body); color: var(--ink-2); text-wrap: pretty; }
 .caption { margin-top: 10px; font: 500 12px/16px var(--font-body); color: var(--ink-soft); text-align: center; }
 
-/* Text links: orangeShadow (4.8:1 on cream, 5.2:1 on white). Pills keep orange. */
-.link {
-  display: inline-flex; align-items: center; min-height: 44px; min-width: 44px;
-  color: var(--orange-shadow); font: 700 16px/23px var(--font-body);
-  text-decoration: none; white-space: nowrap;
+/* Text links (the rework's A1): ink words with an orange underline, 2 px (orange still means tappable;
+   ink keeps 15:1 on cream). The app retired orangeShadow, so no text is orange. A long link wraps rather than
+   running off a phone's screen. Focus: the ink ring every control has. */
+.link, .ul {
+  color: var(--ink); text-decoration: underline; text-decoration-color: var(--orange);
+  text-decoration-thickness: 2px; text-underline-offset: 4px; text-decoration-skip-ink: auto;
 }
-.link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.link {
+  /* Inline-block, not flex: words and the brand's translate="no" span stay one line of text, spaces and all.
+     The padding makes the target 44 px tall around one line (1lh). */
+  display: inline-block; min-height: 44px; min-width: 44px; padding-block: calc((44px - 1lh) / 2);
+  font: 700 16px/23px var(--font-body); overflow-wrap: anywhere;
+}
+.link:hover, .ul:hover { text-decoration-thickness: 3px; }
 .plain { font: 700 16px/23px var(--font-body); color: var(--ink); white-space: nowrap; }
 .sep { color: var(--ink-soft); font: 500 15px/24px var(--font-body); }
 .contact { display: flex; flex-wrap: wrap; align-items: center; column-gap: 10px; }
 
-/* ---------- Pills ---------- */
+/* ---------- Pills ----------
+   The app's round pill since 1.5.0 (new-look.md, section 2): no shadow of any kind, and nothing moves when
+   pressed: the corners go from the full pill to a smaller radius (about 90 ms in, 150 ms out). White words on
+   orange only at 19 px bold or more (the rework's A9: 3.1:1, large text); a smaller orange control has ink
+   words. A pill grows taller rather than letting its words run off a narrow screen. */
 .pill {
-  display: inline-flex; align-items: center; justify-content: center;
-  height: 56px; padding: 0 28px; border-radius: 999px;
+  --pill-h: 56px; --pill-pressed: 16px;
+  /* Inline-block, centred by padding (not flex), so its words and the brand's span stay one run of text. */
+  display: inline-block; text-align: center; vertical-align: middle;
+  min-height: var(--pill-h); padding: calc((var(--pill-h) - 1lh) / 2) 28px; border-radius: calc(var(--pill-h) / 2);
   background: var(--orange); color: var(--white);
-  font: 700 19px/1 var(--font-body); white-space: nowrap; text-decoration: none;
-  box-shadow: 0 4px 0 var(--orange-shadow);
-  transition: background-color .15s, transform .1s, box-shadow .1s;
+  font: 700 19px/1.15 var(--font-body); text-decoration: none; text-wrap: balance;
+  transition: border-radius .15s ease-out, background-color .15s;
 }
-.pill:hover { background: var(--orange-shadow); }
-.pill:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--orange-shadow); }
-.pill-block { display: flex; width: 100%; }
+.pill:hover { background: color-mix(in srgb, var(--orange) 90%, var(--ink)); }
+.pill:active { border-radius: var(--pill-pressed); transition-duration: .09s; }
+.pill-block { display: block; width: 100%; }
+/* On lemon (the last call), the app's primary button is ink with cream words (CLAUDE.md, Design system). */
+.last .pill { background: var(--ink); color: var(--cream); }
+.last .pill:hover { background: color-mix(in srgb, var(--ink) 86%, var(--cream)); }
 
 /* ---------- Top bar ---------- */
 .bar { position: sticky; top: 0; z-index: 30; background: var(--cream); box-shadow: 0 1px 0 var(--hairline); }
@@ -111,7 +131,7 @@ main:focus { outline: none; }
 .logo img { height: 34px; width: auto; }
 .bar-end { display: flex; align-items: center; gap: 8px; }
 .nav { display: none; }
-.bar-pill { height: 44px; padding: 0 18px; box-shadow: 0 3px 0 var(--orange-shadow); }
+.bar-pill { --pill-h: 44px; --pill-pressed: 12px; padding-inline: 18px; white-space: nowrap; }
 .round {
   width: 44px; height: 44px; border-radius: 50%; flex: none;
   display: flex; align-items: center; justify-content: center;
@@ -119,7 +139,8 @@ main:focus { outline: none; }
 }
 @media (max-width: 339px) { .bar-pill { display: none; } }
 
-/* ---------- Menu (mobile) ---------- */
+/* ---------- Menu (mobile) ----------
+   site.js closes it when the window passes 1080 px (a tablet turned), so it can never stay open unseen. */
 html:has(.menu[open]) { overflow: hidden; }
 .menu {
   position: fixed; top: auto; bottom: 0; left: 0; right: 0; margin: 0;
@@ -134,37 +155,40 @@ html:has(.menu[open]) { overflow: hidden; }
 .menu-head { margin-top: 14px; display: flex; align-items: center; justify-content: space-between; }
 .menu-links { margin-top: 16px; }
 .menu-links a {
-  display: flex; align-items: center; height: 72px; border-bottom: 1px solid var(--hairline);
-  font: 800 30px/1 var(--font-head); letter-spacing: -.03em; color: var(--orange-shadow); text-decoration: none;
+  display: block; padding: 21px 0; border-bottom: 1px solid var(--hairline);
+  font: 800 30px/1 var(--font-head); letter-spacing: -.03em; color: var(--ink);
+  text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: 3px; text-underline-offset: 6px;
 }
-.menu-links a[aria-current="page"] { color: var(--ink); }
+.menu-links a[aria-current="page"] { text-decoration: none; }
 .menu .pill { margin-top: 28px; }
 
 /* ---------- The language switch, EN / ID (decisions 5273 to 5275) ----------
    In the bar (from 1080 px, where the nav shows), in the phone menu and in the footer of every page.
    Each language links to the same page in the other one; the current one is ink, isn't a link and
    carries aria-current="page". Nothing redirects and nothing is remembered: English is always the
-   first page anyone sees. The link is a text link (orangeShadow, as the nav's), with a 44 px target
+   first page anyone sees. The link is a text link (ink, orange underline, as the nav's), with a 44 px target
    whose sides overlap the gaps so the two codes sit evenly around the slash. */
 .lang { display: flex; align-items: center; gap: 8px; font: 700 15px/1 var(--font-body); color: var(--ink); white-space: nowrap; }
 .lang-sep { font-weight: 500; color: var(--ink-soft); }
 .lang-to {
   display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; margin: 0 -12px;
-  color: var(--orange-shadow); text-decoration: none;
+  color: var(--ink); text-decoration: underline; text-decoration-color: var(--orange);
+  text-decoration-thickness: 2px; text-underline-offset: 4px;
 }
-.lang-to:hover { text-decoration: underline; text-underline-offset: 3px; }
+.lang-to:hover { text-decoration-thickness: 3px; }
 .bar-lang { display: none; }
 .menu-lang { margin-top: 14px; font-size: 17px; }
 
 /* ---------- Shared blocks ---------- */
 .dots { display: flex; flex-direction: column; gap: 10px; }
-.dots li { display: flex; gap: 12px; align-items: flex-start; font: 400 16px/24px var(--font-body); color: var(--ink-2); text-wrap: pretty; }
-.dots li::before { content: ""; flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 50%; background: var(--dot); }
+/* The dot sits in the line's left padding (not a flex item), so a line's words and its spans stay one run. */
+.dots li { position: relative; padding-left: 20px; font: 400 16px/24px var(--font-body); color: var(--ink-2); text-wrap: pretty; }
+.dots li::before { content: ""; position: absolute; left: 0; top: 8px; width: 8px; height: 8px; border-radius: 50%; background: var(--dot); }
 
 .strip { padding: 22px 18px; border-radius: 24px; background: var(--white); box-shadow: inset 0 0 0 1px var(--hairline); }
 .strip ul { display: flex; flex-direction: column; gap: 12px; }
-.strip li { display: flex; gap: 12px; align-items: flex-start; font: 600 17px/26px var(--font-body); color: var(--ink); text-wrap: pretty; }
-.strip li::before { content: ""; flex: none; width: 10px; height: 10px; margin-top: 8px; border-radius: 50%; background: var(--lagoon); }
+.strip li { position: relative; padding-left: 22px; font: 600 17px/26px var(--font-body); color: var(--ink); text-wrap: pretty; }
+.strip li::before { content: ""; position: absolute; left: 0; top: 8px; width: 10px; height: 10px; border-radius: 50%; background: var(--lagoon); }
 .strip .link { margin-top: 6px; margin-bottom: -10px; }
 
 /* ---------- The phone outline (decisions 5211 and 5221) ----------
@@ -216,7 +240,7 @@ html:has(.menu[open]) { overflow: hidden; }
 }
 .badge {
   align-self: flex-start; display: inline-flex; align-items: center; height: 26px; padding: 0 10px;
-  border-radius: 999px; background: var(--lemon); color: var(--ink); font: 800 12px/1 var(--font-body); white-space: nowrap;
+  border-radius: 999px; background: var(--lemon); color: var(--ink); font: 700 12px/1 var(--font-body); white-space: nowrap;
 }
 /* Each card is a feature's name (5201): Bricolage, as names are. */
 .cs-row p { font: 700 21px/25px var(--font-title); letter-spacing: -.015em; color: var(--ink); text-wrap: balance; }
@@ -266,28 +290,32 @@ main:has(> .lost) + .foot { margin-top: 0; }
   .logo img { height: 40px; }
   .bar-end { gap: 32px; }
   .nav { display: flex; align-items: center; gap: 32px; }
-  .nav a { display: inline-flex; align-items: center; height: 44px; font: 700 16px/1 var(--font-body); color: var(--orange-shadow); text-decoration: none; }
-  .nav a:hover { text-decoration: underline; text-underline-offset: 3px; }
-  .nav a[aria-current="page"] { color: var(--ink); }
+  .nav a {
+    display: inline-block; padding-block: calc((44px - 1lh) / 2); font: 700 16px/20px var(--font-body); color: var(--ink);
+    text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: 2px; text-underline-offset: 5px;
+  }
+  .nav a:hover { text-decoration-thickness: 3px; }
+  .nav a[aria-current="page"] { text-decoration: none; }
   .bar-lang { display: flex; }
-  .bar-pill { padding: 0 20px; }
   .menu-btn, .menu { display: none !important; }
 
   .h1 { font-size: 84px; line-height: 88px; letter-spacing: -.04em; }
   .h2 { font-size: 56px; line-height: 60px; letter-spacing: -.035em; }
   .lede { margin-top: 20px; font-size: 22px; line-height: 34px; text-wrap: balance; }
   .body { font-size: 21px; line-height: 32px; }
-  .pill { height: 60px; padding: 0 32px; }
-  .pill-block { display: inline-flex; width: auto; }
+  .pill { --pill-h: 60px; --pill-pressed: 18px; padding-inline: 32px; }
+  /* The bar's pill stays 44 tall on a computer too (the design critique: it grew to 60). */
+  .bar-pill { --pill-h: 44px; --pill-pressed: 12px; padding-inline: 20px; }
+  .pill-block { display: inline-block; width: auto; }
   .link { font-size: 18px; line-height: 26px; }
   .plain { font-size: 18px; line-height: 26px; }
   .dots li { font-size: 18px; line-height: 28px; }
-  .dots li::before { margin-top: 10px; }
+  .dots li::before { top: 10px; }
 
   .strip { padding: 32px 40px; border-radius: 32px; }
   .strip ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 48px; }
   .strip li { font-size: 19px; line-height: 29px; }
-  .strip li::before { margin-top: 10px; }
+  .strip li::before { top: 10px; }
   .strip .link { margin-top: 10px; font-size: 17px; line-height: 25px; }
 
   .cs { margin-top: 150px; }

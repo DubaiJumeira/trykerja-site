@@ -1,5 +1,6 @@
 /* Kerja website: the statistics opt-out marker, the statistics tracker's loader, the link counter and
-   Our promise's visitor opt-out, the mobile menu and the steps of Welcome's map story.
+   Our promise's visitor opt-out, the mobile menu and How it works' chapter chips. Welcome's map story has its
+   own script, story.js (GSAP, Welcome only).
    Get Kerja's form has its own script, apply.js; the statistics tracker is umami.js, which only
    this file adds to a page. */
 (function () {
@@ -152,55 +153,40 @@
     if (close) close.addEventListener("click", function () { menu.close(); });
     // A tap on the scrim (outside the sheet) closes it too.
     menu.addEventListener("click", function (e) { if (e.target === menu) menu.close(); });
+    // From 1080 px the menu and its button are hidden (site.css). A menu left open as the window grows (a
+    // tablet turned) would keep the page inert with nothing to close it, so it closes itself.
+    var wide = window.matchMedia ? window.matchMedia("(min-width: 1080px)") : null;
+    var shut = function () { if (wide && wide.matches && menu.open) menu.close(); };
+    if (wide && wide.addEventListener) wide.addEventListener("change", shut);
+    else if (wide && wide.addListener) wide.addListener(shut);
   }
 
-  // The map story on Welcome (welcome.css): desktop only, with motion allowed. As each step's line
-  // passes 60% of the screen's height, the section gets s1 to s4 and that step's part of the map
-  // comes in. Normal scrolling: IntersectionObservers, no scroll handler, nothing but classes.
-  // Without IntersectionObserver (or without JavaScript), the section never goes "live" and every
-  // part simply shows.
-  var story = document.querySelector(".story");
-  if (story && "IntersectionObserver" in window && window.matchMedia) {
-    var mq = window.matchMedia("(min-width: 1024px) and (prefers-reduced-motion: no-preference)");
-    var steps = story.querySelectorAll("[data-step]");
-    var observers = [];
-    var at = -1;
-    var update = function () {
-      var line = window.innerHeight * 0.6, n = 0;
-      for (var i = 0; i < steps.length; i++) {
-        if (steps[i].getBoundingClientRect().top <= line) n = i + 1;
-      }
-      if (n === at) return;
-      at = n;
-      for (var k = 1; k <= steps.length; k++) story.classList.toggle("s" + k, k <= n);
+  // How it works: the chip of the chapter in view gets the heavier ink outline (never lemon: the chips are
+  // links, decision 5201 item 5), as a tapped chip does. A class on the chip, aria-current="location" for
+  // screen readers; no scroll handler (IntersectionObserver). Without it, the CSS's own :target rule shows
+  // the tapped chapter, as before.
+  var chips = document.querySelectorAll(".chips a[href^='#']");
+  if (chips.length && "IntersectionObserver" in window) {
+    var byId = {};
+    var chapters = [];
+    Array.prototype.forEach.call(chips, function (chip) {
+      var id = chip.getAttribute("href").slice(1);
+      var chapter = document.getElementById(id);
+      if (chapter) { byId[id] = chip; chapters.push(chapter); }
+    });
+    var show = function (id) {
+      Array.prototype.forEach.call(chips, function (chip) {
+        var here = byId[id] === chip;
+        chip.classList.toggle("is-here", here);
+        if (here) chip.setAttribute("aria-current", "location");
+        else chip.removeAttribute("aria-current");
+      });
     };
-    var start = function () {
-      if (!mq.matches) {
-        observers.forEach(function (o) { o.disconnect(); });
-        observers = [];
-        story.classList.remove("live");
-        return;
-      }
-      if (observers.length) return;
-      // The first state is set without a transition (one style flush, while "settle" turns them
-      // off), then the parts move only as the lines pass.
-      story.classList.add("settle");
-      at = -1;
-      update();
-      story.classList.add("live");
-      void story.offsetWidth;
-      story.classList.remove("settle");
-      // A thin band at 60% of the screen: a step's line crossing it changes the step. The second
-      // observer catches jumps (Home, End, a link) that skip the band, a screen before the story
-      // comes back into view, so its parts never visibly undo themselves.
-      var band = new IntersectionObserver(update, { rootMargin: "-58% 0px -40% 0px" });
-      Array.prototype.forEach.call(steps, function (s) { band.observe(s); });
-      var whole = new IntersectionObserver(update, { rootMargin: "100% 0px 100% 0px" });
-      whole.observe(story);
-      observers = [band, whole];
-    };
-    start();
-    if (mq.addEventListener) mq.addEventListener("change", start);
-    else if (mq.addListener) mq.addListener(start);
+    document.documentElement.classList.add("chips-live");
+    var seen = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) show(e.target.id); });
+    }, { rootMargin: "-30% 0px -60% 0px" });
+    chapters.forEach(function (c) { seen.observe(c); });
+    if (chapters.length) show(chapters[0].id);
   }
 })();
