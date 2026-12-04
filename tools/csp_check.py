@@ -15,7 +15,8 @@ Fails (exit 1) when a page:
   order, whitespace aside): the base policy, with the SHA-256 of each of the page's own inline
   <style> blocks in style-src (none listed when it has none); plus style-src-attr 'unsafe-inline'
   on Welcome (index.html, id/index.html) only; and on Get Kerja (download/index.html,
-  id/download/index.html) only, kerja-prod's function after connect-src 'self'; then, on every page,
+  id/download/index.html) only, kerja-prod's function after connect-src 'self' (and on the stop page, stop/index.html,
+  only, kerja-prod's card-reminder function: card-reminder); then, on every page,
   Umami's collector URL, https://gateway.umami.is/api/send, last in connect-src (5402, Q534). So any
   other source, keyword or directive fails (https:, data: or * in script-src, script-src-attr, style-src-elem, 'unsafe-eval',
   form-action *, a missing directive…);
@@ -100,6 +101,13 @@ DEV_REF = re.compile(r"oiyjmnsaqefrpfrbopjy", re.I)  # kerja-dev's project ref: 
 PROD_FUNCTION = "https://eppqufcgcwhoprwzfhxy.supabase.co/functions/v1/submit-application"  # kerja-prod's
 WELCOME = {"index.html", "id/index.html"}
 JOIN = {"download/index.html", "id/download/index.html"}
+# The stop page (card-reminder; the auditor's 16:31Z, decision 7528): https://trykerja.com/stop/#<token>, from the
+# reminder email. Its connect-src adds only kerja-prod's card-reminder function, its host copied from the JOIN set's
+# function (never typed); it loads stop/stop.js alone (no site.js, so no Umami); noindex; never in sitemap.xml; its
+# button's data-endpoint is that function.
+STOP = {"stop/index.html"}
+STOP_FUNCTION = PROD_FUNCTION.rsplit("/", 1)[0] + "/card-reminder"
+STOP_JS = "stop/stop.js"
 REFERRER = "no-referrer"
 RESOURCE_TAGS = ("link", "script", "style", "img", "picture", "source")
 TEXT_TYPES = (".html", ".htm", ".js", ".mjs", ".css", ".svg", ".xml", ".json", ".txt", ".webmanifest")
@@ -128,6 +136,7 @@ JS_PINS = {
     "assets/apply.js": "7fd353e331df5b4693bf92c1f1e9bfc4e1f60a61f08c55c0471c95a1a3588079",
     "assets/umami.js": UMAMI_SHA256,
     STORY_JS: "656ee3e9cc75c4394b8179e5611ff274bf0f57c78ceb4c0fffec35a96599ae65",
+    STOP_JS: "638e74872a1eb1e41d75d8be2b7e277a9fe0cf17a8fafcf8d0b7e53249235bb4",  # card-reminder: the stop page's one script
     **VENDOR_PINS,
 }
 SCRIPT_TYPES = (".js", ".mjs", ".cjs")
@@ -230,7 +239,8 @@ APP_REFRESH = "0; url=https://apps.apple.com/app/id6819042558"
 
 
 def expected_csp(page, style_hashes):
-    connect = "'self'" + (" " + PROD_FUNCTION if page in JOIN else "") + " " + COLLECTOR_URL
+    connect = ("'self'" + (" " + PROD_FUNCTION if page in JOIN else "")
+               + (" " + STOP_FUNCTION if page in STOP else "") + " " + COLLECTOR_URL)  # card-reminder: STOP's
     directives = [
         "default-src 'self'",
         "script-src 'self'",
@@ -490,7 +500,7 @@ for page in [f for f in FILES if f.lower().endswith(PAGE_TYPES)]:
         target = os.path.normpath(os.path.join(os.path.dirname(page), a["src"].split("?")[0].split("#")[0])).replace(os.sep, "/").lstrip("/")
         if a["src"].startswith("/"):
             target = a["src"].split("?")[0].lstrip("/")
-        allowed = WELCOME_SCRIPTS if page in WELCOME else PAGE_SCRIPTS
+        allowed = WELCOME_SCRIPTS if page in WELCOME else ({STOP_JS} if page in STOP else PAGE_SCRIPTS)  # card-reminder
         if target not in allowed:
             fail(page, f"loads a script it may not load: {a['src'].split('?')[0]} (Welcome alone may load the vendor files and story.js; every page site.js and apply.js)")
     # Structured data (A7): JSON, the allowed types, no numbers or ratings, every text value shown on the page.
@@ -540,6 +550,24 @@ for page in [f for f in FILES if f.lower().endswith(PAGE_TYPES)]:
                 fail(page, f"<{t}> carries data-count or data-umami-event: the session link page counts nothing")
             if t == "dialog" or {"menu", "menu-btn"} & set((a.get("class") or "").split()):
                 fail(page, f"a menu (<{t}>): the session link page has none")
+    # The stop page (card-reminder, decision 7528): stop.js alone, nothing counted, noindex, not in sitemap.xml, and its
+    # button posts to kerja-prod's card-reminder function only.
+    if page in STOP:
+        loads = [(a.get("src") or "inline").split("?")[0] for t, a in p.tags if t == "script"]
+        if loads != ["stop.js"]:
+            fail(page, f"scripts {loads}: the stop page loads stop.js alone (no site.js, so no Umami)")
+        for t, a in p.tags:
+            if {"data-count", "data-umami-event"} & set(a):
+                fail(page, f"<{t}> carries data-count or data-umami-event: the stop page counts nothing")
+            if "data-endpoint" in a and a["data-endpoint"] != STOP_FUNCTION:
+                fail(page, "a data-endpoint that isn't kerja-prod's card-reminder function")
+        if [a.get("data-endpoint") for t, a in p.tags if t == "button" and "data-endpoint" in a] != [STOP_FUNCTION]:
+            fail(page, "not exactly one button posting to kerja-prod's card-reminder function")
+        robots = [(a.get("content") or "").strip().lower() for _, a in metas if (a.get("name") or "").lower() == "robots"]
+        if robots != ["noindex"]:
+            fail(page, f"robots meta(s) {robots}, not exactly one 'noindex'")
+        if "/" + page[: -len("index.html")] in open(os.path.join(ROOT, "sitemap.xml"), encoding="utf-8").read():
+            fail(page, "listed in sitemap.xml")
     # The short link page (AAAAAAAAAAAAAAA 2): one refresh, to Kerja's App Store page; noindex; never in the sitemap.
     refreshes = [a for _, a in metas if (a.get("http-equiv") or "").lower() == "refresh"]
     if page in APP_LINK:
@@ -557,6 +585,7 @@ for page in [f for f in FILES if f.lower().endswith(PAGE_TYPES)]:
         print(f"ok    {page}: CSP exactly as allowed, referrer {REFERRER}, {len(blocks)} inline style block(s) hashed, {attrs} style attribute(s), no static tracker tag, {events} click event(s)"
               + (f", {lds} structured data block(s), each shown on the page" if lds else "")
               + (", no script, no menu (the session link page)" if page in SESSION_LINK else "")
+              + (", stop.js alone, nothing counted, noindex, not in sitemap.xml, posting to the card-reminder function (the stop page)" if page in STOP else "")
               + (", no script, no menu, one refresh to Kerja's App Store page, noindex, not in sitemap.xml (the short link page)" if page in APP_LINK else ""))
 for page in sorted(APP_LINK - set(FILES)):
     fail(page, "missing: https://trykerja.com/app would answer 404")
