@@ -1,0 +1,52 @@
+/* Direction A, "the poster": the first screen is a full-width ink field with the headline at poster size in
+   cream, "right" on lemon; the real app screen stands on the seam between the ink field and the lemon band
+   below it. The band runs the five session kinds across the screen as you scroll. Brand only: the app's colours,
+   Bricolage and Jakarta; orange only on what you tap. */
+.hero {
+  margin-inline: calc(50% - 50vw); padding: 36px max(20px, calc(50vw - 600px)) 0;
+  background: var(--ink); color: var(--cream);
+  display: grid; grid-template-columns: minmax(0, 1fr); position: relative; z-index: 1;
+}
+.hero-is { color: color-mix(in srgb, var(--cream) 78%, var(--ink)); font-size: 15px; }
+.hero .h1 {
+  color: var(--cream); font-size: clamp(60px, 17.5vw, 188px); line-height: .9; letter-spacing: -.055em;
+  text-wrap: balance; margin-top: 4px;
+}
+.hero .hl { color: var(--ink); padding: 0 .06em; }
+.hero .lede { color: color-mix(in srgb, var(--cream) 86%, var(--ink)); max-width: 34em; }
+.hero-small { color: color-mix(in srgb, var(--cream) 70%, var(--ink)); text-align: left; }
+.hero-more { justify-content: flex-start; }
+.hero .link { color: var(--cream); }
+.hero :focus-visible { outline-color: var(--cream); }
+.hero-phone { margin: 36px 0 -150px; position: relative; z-index: 2; }
+.hero-phone .caption { color: var(--ink-soft); }
+/* The band: lemon, edge to edge; the phone above overlaps its top. */
+.band {
+  margin-inline: calc(50% - 50vw); padding: 170px 0 56px; background: var(--lemon); color: var(--ink); overflow: hidden;
+}
+.band-run { overflow: hidden; }
+.band-track { display: flex; gap: .5em; width: max-content; font: 800 clamp(52px, 13vw, 150px)/1 var(--font-head); letter-spacing: -.05em; white-space: nowrap; }
+.band-track span::after { content: "·"; margin-left: .5em; }
+.band-in { width: min(100% - 40px, 1200px); margin: 36px auto 0; }
+.band .h2 { font-size: clamp(32px, 5vw, 64px); line-height: 1; }
+.band .lede { margin-top: 14px; color: var(--ink); font-weight: 600; }
+.band .body { margin-top: 12px; color: var(--ink); }
+.band .more { display: flex; margin: 6px 0 -10px; }
+.band .link { text-decoration-color: var(--ink); }
+.story { margin-top: 96px; }
+@media (min-width: 1080px) {
+  .hero { min-height: calc(100svh - var(--bar-h)); padding-top: 56px; grid-template-columns: minmax(0, 1fr) 300px; column-gap: 64px; align-items: start; }
+  .hero-text { padding-bottom: 72px; }
+  .hero-is { font-size: 18px; }
+  .hero .h1 { font-size: clamp(96px, 10.2vw, 172px); }
+  .hero-phone { margin: 40px 0 0; align-self: end; transform: translateY(150px); margin-bottom: 0; }
+  .band { padding: 72px 0 96px; }
+  .band-in { display: grid; grid-template-columns: 400px minmax(0, 1fr); column-gap: 96px; align-items: start; margin-top: 64px; padding-right: 380px; }
+}
+/* Fixes after the first look: the screen's caption reads on lemon (ink 2), and on a computer the band starts
+   lower so the screen and its caption sit above the run, never on it; the screen rises a little. */
+.hero-phone .caption { color: var(--ink-2); }
+@media (min-width: 1080px) {
+  .hero-phone { align-self: end; transform: translateY(170px); }
+  .band { padding-top: 250px; }
+}

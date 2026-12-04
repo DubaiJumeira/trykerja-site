@@ -59,3 +59,19 @@
       .fromTo(delivered, { opacity: 0 }, { opacity: 1, ease: "none", duration: 0.4 }, "<");
   });
 })();
+
+/* Direction A (site-bold-a, a proposal): the lemon band's run of session kinds follows the scroll (scrub) and
+   never moves on its own; with reduced motion it stands still. Transform only. */
+(function () {
+  "use strict";
+  var gsap = window.gsap;
+  var ScrollTrigger = window.ScrollTrigger;
+  var band = document.querySelector(".band");
+  var track = band && band.querySelector(".band-track");
+  if (!track || !gsap || !ScrollTrigger || !window.matchMedia) return;
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", function () {
+    gsap.fromTo(track, { xPercent: 0 }, { xPercent: -50, ease: "none",
+      scrollTrigger: { trigger: band, start: "top bottom", end: "bottom top", scrub: 0.5 } });
+  });
+})();
