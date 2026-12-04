@@ -1,0 +1,26 @@
+# The site's two checks on every pull request and every push (the rework's A6): tools/csp_check.py (the
+# Content-Security-Policy, the pinned scripts, the structured data, the AASA…) and tools/stamp.py --check
+# (every ?v= stamp current). Read-only: no secrets, no write permission, nothing deployed. GitHub Pages
+# publishes main on its own; this job only says whether the files pass.
+name: Site checks
+
+on:
+  pull_request:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # actions/checkout v7.0.1, pinned by its commit.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: CSP and published files (tools/csp_check.py)
+        run: python3 -I tools/csp_check.py
+      - name: Cache-busting stamps (tools/stamp.py --check)
+        run: python3 -I tools/stamp.py --check
