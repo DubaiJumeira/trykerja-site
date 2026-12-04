@@ -132,11 +132,12 @@ JS_PINS = {
 }
 SCRIPT_TYPES = (".js", ".mjs", ".cjs")
 # Apple's app-site-association (decision 5500): a session link, https://trykerja.com/s/#<13 characters>, and, since
-# 1.6 (Q1290), an invite link, https://trykerja.com/i/#<13 characters>, open Kerja (app.kerja and app.kerja.dev). Jekyll leaves out dot names, so _config.yml's include: publishes
+# 1.6 (Q1290), an invite link, https://trykerja.com/i/#<13 characters>, and, since card-reminder (decision 7528), the
+# reminder email's link, exactly https://trykerja.com/card/, open Kerja (app.kerja and app.kerja.dev). Jekyll leaves out dot names, so _config.yml's include: publishes
 # .well-known; this file must be published, be JSON, be the only published file under .well-known, and be
 # byte for byte its pin. Any change to it updates AASA_SHA256 in the same reviewed commit.
 AASA_FILE = ".well-known/apple-app-site-association"
-AASA_SHA256 = "9824f8e0eda0ff42a9c9a948c7477f1e2b9fafafd1bf1df797fd9b0f2c5ff933"  # /s/ and /i/ (RRRRRRRRRRRRR 4, Q1290)
+AASA_SHA256 = "e1363c24f2fc652d17b285d8642b4d81c9bc68753a47bc7d8e9a9d658da84944"  # /s/, /i/ and, since card-reminder, /card/ (decision 7528)
 # What each published file is (decision 5442). Pages: .html only, with every page check. Scripts: SCRIPT_TYPES,
 # pinned in JS_PINS. Other document types a browser would render with scripts may not be published at all.
 # Every other published file (SVG, XML, JSON, TXT, CSS, pictures, fonts, anything else) may contain no script
