@@ -136,7 +136,7 @@ JS_PINS = {
     "assets/apply.js": "7fd353e331df5b4693bf92c1f1e9bfc4e1f60a61f08c55c0471c95a1a3588079",
     "assets/umami.js": UMAMI_SHA256,
     STORY_JS: "656ee3e9cc75c4394b8179e5611ff274bf0f57c78ceb4c0fffec35a96599ae65",
-    STOP_JS: "638e74872a1eb1e41d75d8be2b7e277a9fe0cf17a8fafcf8d0b7e53249235bb4",  # card-reminder: the stop page's one script
+    STOP_JS: "2f521375482f6323c225b3ac3ca403dc9e734d68c9a69c63eacfa632226c8a58",  # card-reminder: the stop page's one script
     **VENDOR_PINS,
 }
 SCRIPT_TYPES = (".js", ".mjs", ".cjs")

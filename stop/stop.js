@@ -23,7 +23,7 @@
       body: JSON.stringify({ stop: token })
     }).then(function (response) {
       if (!response.ok) throw new Error('stop');
-      button.hidden = true;
+      button.remove();
       done.hidden = false;
     }).catch(function () {
       button.disabled = false;
