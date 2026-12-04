@@ -27,6 +27,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="assets/site.css?v=2feff7ac">
 <link rel="stylesheet" href="assets/welcome.css?v=f5560d8c">
+<link rel="stylesheet" href="assets/bold-b.css?v=64a4ae60">
 <link rel="preload" href="assets/fonts/bricolage-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/jakarta-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/jakarta-700.woff2" as="font" type="font/woff2" crossorigin>
@@ -84,10 +85,39 @@
         <div class="hero-more"><a class="link" href="how-it-works/">See how it works →</a><a class="link" data-count="get-kerja" data-count-at="android" href="download/">On Android? Get <span translate="no">Kerja</span> →</a></div>
       </div>
     </div>
-    <figure class="hero-phone shot">
-      <div class="device"><img src="assets/screens/welcome-map-2x.webp?v=2c19e676" srcset="assets/screens/welcome-map-1x.webp?v=67693a3d 1x, assets/screens/welcome-map-2x.webp?v=2c19e676 2x, assets/screens/welcome-map-3x.webp?v=36775630 3x" width="252" height="560" alt="Sample screen: the Kerja map of Canggu, with café pins, people around Canggu and Batu Bolong today, and Nico Albers in the Around Canggu today sheet" fetchpriority="high"></div>
+    <figure class="hero-panel">
+      <div class="hp-screens">
+        <img class="hp-a" src="assets/screens/welcome-map-2x.webp?v=2c19e676" srcset="assets/screens/welcome-map-1x.webp?v=67693a3d 1x, assets/screens/welcome-map-2x.webp?v=2c19e676 2x, assets/screens/welcome-map-3x.webp?v=36775630 3x" width="252" height="560" alt="Sample screen: the Kerja map of Canggu, with café pins, people around Canggu and Batu Bolong today, and Nico Albers in the Around Canggu today sheet" fetchpriority="high">
+        <img class="hp-b" src="assets/screens/say-hi-nico-2x.webp?v=833dce38" srcset="assets/screens/say-hi-nico-1x.webp?v=548e9a3b 1x, assets/screens/say-hi-nico-2x.webp?v=833dce38 2x, assets/screens/say-hi-nico-3x.webp?v=a61e6073 3x" width="252" height="560" alt="Sample screen: a chat with Nico Albers, connected via Coffee, with Nico’s reply and an answer marked Delivered" loading="lazy" decoding="async">
+      </div>
       <figcaption class="caption">Sample profiles and sessions. © Mapbox © OpenStreetMap</figcaption>
     </figure>
+  </section>
+
+  <section class="bento" aria-labelledby="bento-title">
+    <h2 class="h2 vh" id="bento-title">How <span translate="no">Kerja</span> works</h2>
+    <ul class="bento-grid">
+      <li class="b-tile b-session">
+        <h3 class="b-t">Host or join a session</h3>
+        <p class="b-d">A session is a table at a café, with a time, a few seats and simple rules.</p>
+        <ol class="b-times" translate="no">
+          <li><span>8:55</span>I’m here.</li>
+          <li><span>9:00</span>Quiet time.</li>
+          <li><span>10:30</span>Coffee break.</li>
+          <li><span>12:00</span>Check out.</li>
+        </ol>
+      </li>
+      <li class="b-tile b-people">
+        <h3 class="b-t">Meet the right people today</h3>
+        <p class="b-d">Every day, <span translate="no">Kerja</span> picks three people for you to meet, each with a reason.</p>
+        <p class="b-reason"><span>You both want focus buddies</span></p>
+      </li>
+      <li class="b-tile"><h3 class="b-t">Find a café that works</h3><p class="b-d">The map shows Canggu’s cafés and who’s working there now.</p></li>
+      <li class="b-tile"><h3 class="b-t">Show what you’re building</h3><p class="b-d">Your profile tells people what you do and what you need. It’s enough to start a good conversation.</p></li>
+      <li class="b-tile b-hi"><h3 class="b-t">Say hi and keep in touch</h3><p class="b-d">Liked working next to someone? Say hi.</p></li>
+      <li class="b-tile"><h3 class="b-t">You’re in control</h3><p class="b-d">You decide who sees you, and who can reach you.</p></li>
+    </ul>
+    <p class="more"><a class="link" href="how-it-works/">See how it works →</a></p>
   </section>
 
   <!-- The map story (decisions 5226 to 5234; the rework): every width. The map is held by CSS (sticky);
