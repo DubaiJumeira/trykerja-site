@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://eppqufcgcwhoprwzfhxy.supabase.co/functions/v1/card-reminder https://gateway.umami.is/api/send; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Kerja’s reminder emails · Kerja</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Kerja sends at most two. Stop them here for good, with no sign-in.">
+<link rel="canonical" href="https://trykerja.com/stop/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css?v=a15ed789">
+<link rel="stylesheet" href="../assets/session-link.css?v=b179d67d">
+<link rel="preload" href="../assets/fonts/bricolage-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/jakarta-400.woff2" as="font" type="font/woff2" crossorigin>
+<script src="stop.js" defer></script>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <a class="logo" href="../" aria-label="Kerja home"><img src="../assets/logo.svg?v=ccc4da28" alt="Kerja" width="102" height="40"></a>
+  </div>
+</header>
+<main>
+  <div class="wrap session-link">
+    <h1 class="h1">Kerja’s reminder emails</h1>
+    <p class="lede">Kerja sends at most two. Stop them here for good, with no sign-in.</p>
+    <button class="pill pill-block" id="stop" type="button" data-endpoint="https://eppqufcgcwhoprwzfhxy.supabase.co/functions/v1/card-reminder">Stop these emails</button>
+    <p class="lede" id="stop-done" hidden>Done. You won’t get these emails from Kerja again.</p>
+  </div>
+</main>
+</body>
+</html>
