@@ -1,0 +1,36 @@
+# Kerja
+
+> Kerja is a professional networking app for people who work from cafés in Canggu, Bali. Host or join a work session at a café, work side by side, then say hi to the people you sat with. Free on iPhone; Kerja Plus is optional.
+
+- Website: https://trykerja.com/ (English), https://trykerja.com/id/ (Bahasa Indonesia)
+- App Store: https://apps.apple.com/app/id6819042558
+- Price: free on iPhone. Kerja Plus is optional, paid through your Apple Account.
+- Where: Canggu, Bali, Indonesia (around Batu Bolong, Berawa, Canggu and Pererenan). Times are in Bali time.
+- For: founders, freelancers, creators and remote workers. 18+.
+- A session is a table at a café, with a time, a few seats and simple rules: Focus, Create content, Brainstorm, Skill swap or Founders' coffee.
+- Built for work, not dating: no swiping, no hearts on people, no ages, no feed, one photo, and never a distance to a person.
+- Where you are stays on your phone: your phone checks that you're at the café, within about 300 metres. Kerja never stores or sends your position.
+- Android: not yet. Kerja is on iPhone for now.
+- The app is in English. This website is in English and Bahasa Indonesia.
+- Made by Zayd Benhacine. Contact: hello@trykerja.com. Instagram: https://www.instagram.com/trykerja/
+- The name: "Kerja" means "work" in Indonesian.
+
+## Pages
+
+- [Questions](https://trykerja.com/questions/): short answers about Kerja
+- [How Kerja works](https://trykerja.com/how-it-works/): your profile, the people to meet today, the café map, work sessions, chat and privacy
+- [Our promise](https://trykerja.com/promise/): safety, privacy, and who can reach you
+- [Get Kerja](https://trykerja.com/download/): the App Store link, and the Android list
+- [Help and support](https://trykerja.com/support/): report, block, delete an account, sign in, notifications
+- [Roadmap](https://trykerja.com/roadmap/): what works today, and what comes next
+- [Privacy policy](https://legal.trykerja.com/privacy/) and [terms of use](https://legal.trykerja.com/terms/)
+
+## Bahasa Indonesia
+
+- [Kerja](https://trykerja.com/id/): aplikasi networking profesional untuk orang yang kerja dari kafe di Canggu, Bali. Gratis di iPhone.
+- [Pertanyaan](https://trykerja.com/id/questions/)
+- [Cara pakai Kerja](https://trykerja.com/id/how-it-works/)
+- [Janji kami](https://trykerja.com/id/promise/)
+- [Dapatkan Kerja](https://trykerja.com/id/download/)
+- [Bantuan](https://trykerja.com/id/support/)
+- [Apa selanjutnya untuk Kerja](https://trykerja.com/id/roadmap/)

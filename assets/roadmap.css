@@ -19,7 +19,10 @@
 /* What should we build next? One line; its email is a text link (no count). The padding brings the
    tap area to 44 px and the negative margin keeps the line where it is (as Our promise's opt-out). */
 .rm-ask { margin-top: 14px; }
-.rm-ask a { color: var(--orange-shadow); font-weight: 700; text-decoration: none; white-space: nowrap; padding: 10px 0; margin: -10px 0; }
+.rm-ask a {
+  color: var(--ink); font-weight: 700; padding: 10px 0; margin: -10px 0;
+  text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: 2px; text-underline-offset: 4px;
+}
 .rm-ask a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 @media (min-width: 600px) {

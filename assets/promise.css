@@ -63,5 +63,11 @@
    (orangeShadow, bold, underlined on hover), inline in the sentence; the padding brings the tap area to
    44 px and the negative margin keeps the line where it was. site.js shows them; [hidden] always wins. */
 .pr-optout [hidden] { display: none !important; }
-.pr-optout-btn { color: var(--orange-shadow); font-weight: 700; white-space: nowrap; padding: 10px 0; margin: -10px 0; }
+.pr-optout-btn {
+  color: var(--ink); font-weight: 700; padding: 10px 0; margin: -10px 0;
+  text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: 2px; text-underline-offset: 4px;
+}
 .pr-optout-btn:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Questions (the rework): the link under an answer, to the page that says more. */
+.q-more { display: flex; margin: 6px 0 -10px; }

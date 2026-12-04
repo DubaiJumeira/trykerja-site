@@ -17,7 +17,8 @@
 
 /* ---------- The list's form (decisions 5289, 5290) ----------
    Where the waitlist was. A white card, with the app's
-   fields (design system v4: sand, 56 tall, radius 20, no border; labels 16/22 600), choice chips for
+   fields (design system v4: sand, 56 tall, radius 20; labels 16/22 600) and, since the rework, a 1 px inkMuted
+   edge (3.8:1 on the white card: WCAG's 3:1 for a control's boundary), choice chips for
    the two radio groups (sand; the chosen one lemon with an ink outline, as the app's chips), ticks
    in an ink box, and the orange Send pill. --error only for a refused field's outline and its line.
    Inline links are underlined, so they never rely on colour alone. */
@@ -32,10 +33,10 @@
 .ap-note { margin-top: 8px; font: 400 15px/22px var(--font-body); color: var(--ink-soft); text-wrap: pretty; }
 .ap-nojs { margin-top: 16px; font: 400 16px/24px var(--font-body); color: var(--ink); text-wrap: pretty; }
 .ap-a {
-  color: var(--orange-shadow); font-weight: 700;
-  text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px;
+  color: var(--ink); font-weight: 700;
+  text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: 2px; text-underline-offset: 3px;
 }
-.ap-a:hover { text-decoration-thickness: 2.5px; }
+.ap-a:hover { text-decoration-thickness: 3px; }
 
 .apply-form { margin-top: 24px; display: flex; flex-direction: column; gap: 24px; }
 .ap-field { min-width: 0; margin: 0; padding: 0; border: 0; }
@@ -45,6 +46,7 @@
 .ap-input {
   display: block; width: 100%; height: 56px; margin: 8px 0 0; padding: 0 18px;
   border: 0; border-radius: 20px; background: var(--sand); color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink-muted);
   font: 400 16px/22px var(--font-body); -webkit-appearance: none; appearance: none;
 }
 .ap-input:focus-visible { outline-offset: 2px; }
@@ -59,6 +61,7 @@
 .ap-chip span {
   display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px;
   background: var(--sand); color: var(--ink); font: 600 15px/20px var(--font-body); white-space: nowrap;
+  box-shadow: inset 0 0 0 1px var(--ink-muted);
 }
 .ap-chip:hover span { background: color-mix(in srgb, var(--ink) 6%, var(--sand)); }
 .ap-chip input:checked + span { background: var(--lemon); box-shadow: inset 0 0 0 1.5px var(--ink); }
@@ -118,14 +121,22 @@
   .dl-strip { margin-top: 44px; }
 
   .dl-badge img { height: 60px; }
-  /* On a computer, the QR card to open this page on an iPhone, under the form. */
-  .dl-act { margin-top: 16px; }
+  /* On a computer (the rework): the top block and the QR card side by side, so the App Store badge and the
+     code to open this page on an iPhone come first, before the list's form. The page's HTML is unchanged
+     (the coordinator's A2): .dl-act's two children join this grid, and the QR card (a picture, not focusable)
+     moves up beside the badge; nothing a keyboard reaches changes order. */
+  #main > .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); column-gap: 56px; align-items: center; }
+  #main > .wrap > * { grid-column: 1 / -1; }
+  #main > .wrap > .dl-top { grid-column: 1; grid-row: 1; }
+  .dl-act { display: contents; }
+  #main > .wrap .dl-qr { grid-column: 2; grid-row: 1; align-self: end; }
+  #main > .wrap .apply { grid-column: 1 / -1; margin-top: 40px; }
   .dl-qr {
-    display: flex; align-items: center; gap: 48px; padding: 32px 40px; border-radius: 32px;
+    display: flex; align-items: center; gap: 32px; padding: 28px 32px; border-radius: 32px;
     background: var(--white); box-shadow: inset 0 0 0 1px var(--hairline);
   }
-  .dl-qr-img { flex: none; width: 200px; height: 200px; border: 1.5px solid var(--ink); border-radius: 18px; background: var(--white); }
-  .dl-qr-t { font: 800 40px/46px var(--font-head); letter-spacing: -.03em; color: var(--ink); text-wrap: balance; }
+  .dl-qr-img { flex: none; width: 176px; height: 176px; border: 1.5px solid var(--ink); border-radius: 18px; background: var(--white); }
+  .dl-qr-t { font: 800 32px/38px var(--font-head); letter-spacing: -.03em; color: var(--ink); text-wrap: balance; }
 
   /* The list's form: its heading and note on the left, the fields on the right; "You're on the list."
      across both. */
@@ -140,7 +151,7 @@
   .ap-done { grid-column: 1 / -1; }
   .ap-done-t { margin-top: 20px; font-size: 56px; line-height: 60px; letter-spacing: -.035em; }
   .ap-done-p { margin-top: 14px; max-width: 760px; font-size: 21px; line-height: 32px; }
-  .dl-qr-soon { margin-top: 32px; }
+  .dl-qr-soon { margin-top: 0; }
 
   .dl-more { margin-top: 130px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px; align-items: start; }
   .dl-col + .dl-col { margin-top: 0; }

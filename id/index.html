@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'sha256-ftlsA0RZH98RbIQI+AjVCQ3J902Of/2USl+6/hI5cNg='; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://gateway.umami.is/api/send; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
-<title>Kerja: kerja di sebelah orang yang tepat di Canggu</title>
-<meta name="description" content="Jadi host atau ikut sesi kerja di kafe di Canggu. Kerja berdampingan, lalu say hi. Gratis dipakai di iPhone.">
+<title>Aplikasi Kerja: kerja di sebelah orang yang tepat di Canggu, Bali</title>
+<meta name="description" content="Kerja adalah aplikasi networking profesional untuk orang yang kerja dari kafe di Canggu, Bali. Jadi host atau ikut sesi kerja, kerja berdampingan, lalu say hi. Gratis di iPhone.">
 <link rel="canonical" href="https://trykerja.com/id/">
 <link rel="alternate" hreflang="en" href="https://trykerja.com/">
 <link rel="alternate" hreflang="id" href="https://trykerja.com/id/">
@@ -14,21 +14,25 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="id_ID">
 <meta property="og:locale:alternate" content="en_US">
-<meta property="og:title" content="Kerja: kerja di sebelah orang yang tepat di Canggu">
-<meta property="og:description" content="Jadi host atau ikut sesi kerja di kafe di Canggu. Kerja berdampingan, lalu say hi. Gratis dipakai di iPhone.">
+<meta property="og:title" content="Aplikasi Kerja: kerja di sebelah orang yang tepat di Canggu, Bali">
+<meta property="og:description" content="Kerja adalah aplikasi networking profesional untuk orang yang kerja dari kafe di Canggu, Bali. Jadi host atau ikut sesi kerja, kerja berdampingan, lalu say hi. Gratis di iPhone.">
 <meta property="og:url" content="https://trykerja.com/id/">
 <meta property="og:image" content="https://trykerja.com/assets/og-canggu-bali.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FBF4E4">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/site.css?v=972639a4">
-<link rel="stylesheet" href="../assets/welcome.css?v=1ace0a58">
+<link rel="stylesheet" href="../assets/site.css?v=a15ed789">
+<link rel="stylesheet" href="../assets/home.css?v=30d467e9">
 <link rel="preload" href="../assets/fonts/bricolage-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/jakarta-400.woff2" as="font" type="font/woff2" crossorigin>
-<script src="../assets/site.js?v=cd7b44de" defer></script>
+<link rel="preload" href="../assets/fonts/jakarta-700.woff2" as="font" type="font/woff2" crossorigin>
+<script src="../assets/story.js?v=656ee3e9" defer></script>
+<script src="../assets/site.js?v=1bb78a65" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://trykerja.com/#org", "name": "Kerja", "url": "https://trykerja.com/", "logo": "https://trykerja.com/apple-touch-icon.png", "email": "hello@trykerja.com", "sameAs": ["https://www.instagram.com/trykerja/", "https://apps.apple.com/app/id6819042558"]}, {"@type": "MobileApplication", "name": "Kerja", "description": "Kerja adalah aplikasi networking profesional untuk orang yang kerja dari kafe di Canggu, Bali.", "operatingSystem": "iOS", "applicationCategory": "BusinessApplication", "url": "https://apps.apple.com/app/id6819042558", "inLanguage": "id", "publisher": {"@id": "https://trykerja.com/#org"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}]}</script>
 <noscript><style>.menu-btn,.copy-btn{display:none!important}</style></noscript>
 </head>
 <body>
@@ -42,8 +46,9 @@
         <a href="promise/">Janji kami</a>
         <a href="roadmap/">Peta jalan</a>
       </nav>
+      <span class="bali" title="Waktu Bali sekarang">Bali <b class="bali-t">9:00</b></span>
       <div class="lang bar-lang" role="group" aria-label="Bahasa"><a class="lang-to" data-count="lang-switch" data-count-lang="en" data-count-at="bar" href="../" hreflang="en" lang="en">EN<span class="vh"> English</span></a><span class="lang-sep" aria-hidden="true">/</span><span class="lang-on" aria-current="page">ID<span class="vh"> Bahasa Indonesia</span></span></div>
-      <a class="pill bar-pill" data-count="get-kerja" data-count-at="bar" href="download/">Dapatkan Kerja</a>
+      <a class="pill bar-pill" data-count="get-kerja" data-count-at="bar" href="download/">Dapatkan <span translate="no">Kerja</span></a>
       <button class="round menu-btn" type="button" data-umami-event="menu-open" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg class="i" width="20" height="20" viewBox="0 0 24 24" stroke-width="2.4" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
     </div>
   </div>
@@ -61,225 +66,170 @@
       <a href="roadmap/">Peta jalan</a>
     </div>
     <div class="lang menu-lang" role="group" aria-label="Bahasa"><a class="lang-to" data-count="lang-switch" data-count-lang="en" data-count-at="menu" href="../" hreflang="en" lang="en">EN<span class="vh"> English</span></a><span class="lang-sep" aria-hidden="true">/</span><span class="lang-on" aria-current="page">ID<span class="vh"> Bahasa Indonesia</span></span></div>
-    <a class="pill pill-block" data-count="get-kerja" data-count-at="menu" href="download/">Dapatkan Kerja</a>
+    <a class="pill pill-block" data-count="get-kerja" data-count-at="menu" href="download/">Dapatkan <span translate="no">Kerja</span></a>
   </div>
 </dialog>
-<main id="main" tabindex="-1">
-<div class="wrap">
+<main id="main" class="home" tabindex="-1">
 
+  <!-- Welcome, from YH Digital's design (December 2026) with the coordinator's and the auditor's fixes: Kerja's
+       colours and two fonts only, orange only on what you tap, real app screens only, café pins as the app
+       draws them, every sample marked. Styles: assets/home.css. Motion: assets/story.js, and CSS. -->
   <section class="hero">
-    <div class="hero-text">
-      <h1 class="h1">Kerja di sebelah orang yang <span class="hl">tepat</span>.</h1>
-      <p class="lede">Jadi host atau ikut sesi kerja di kafe di Canggu. Kerja berdampingan, lalu say hi ke orang-orang yang duduk bareng kamu.</p>
-      <div class="hero-actions">
-        <a class="pill pill-block hero-cta" data-count="get-kerja" data-count-at="hero" id="hero-cta" href="download/">Dapatkan Kerja untuk iPhone</a>
-        <p class="hero-small">Gratis dipakai · iPhone · Canggu</p>
-        <div class="hero-more"><a class="link" href="how-it-works/">Lihat cara kerjanya →</a></div>
-      </div>
-    </div>
-    <figure class="hero-card" lang="en">
-      <div class="card">
-        <div class="card-top">
-          <span class="icon-tile"><svg class="i" width="22" height="22" viewBox="0 0 24 24" stroke-width="2.2" aria-hidden="true"><path d="M4 16v-4a8 8 0 0 1 16 0v4"/><rect x="3" y="14" width="4.5" height="6.5" rx="1.8"/><rect x="16.5" y="14" width="4.5" height="6.5" rx="1.8"/></svg></span>
-          <div>
-            <p class="card-title">Focus in Batu Bolong</p>
-            <p class="card-meta">9:00–12:00 · break 10:30</p>
-          </div>
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <span class="chip-place"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></b>Canggu, Bali · Gratis di iPhone</span>
+        <p class="hero-is"><span translate="no">Kerja</span> adalah aplikasi networking profesional untuk orang yang kerja dari kafe di Canggu, Bali.</p>
+        <h1 aria-label="Kerja di sebelah orang yang tepat."><span class="w"><span style="--i: 0">Kerja</span></span> <span class="w"><span style="--i: 1">di</span></span> <span class="w"><span style="--i: 2">sebelah</span></span> <span class="w"><span style="--i: 3">orang</span></span> <span class="w"><span style="--i: 4">yang</span></span> <span class="w"><span style="--i: 5"><span class="hl">tepat</span>.</span></span></h1>
+        <p class="k-lead">Jadi host atau ikut sesi kerja di kafe di Canggu. Kerja berdampingan, lalu say hi ke orang-orang yang duduk bareng kamu.</p>
+        <div class="hero-cta">
+          <a class="pill hero-cta-pill" data-count="get-kerja" data-count-at="hero" id="hero-cta" href="https://apps.apple.com/app/id6819042558"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.5 18h3"/></svg><span>Dapatkan <span translate="no">Kerja</span> untuk iPhone</span></a>
+          <div class="hero-more"><a class="link" href="#morning">Lihat satu pagi di <span translate="no">Kerja</span> ↓</a><a class="link" data-count="get-kerja" data-count-at="android" href="download/">Pakai Android? Dapatkan <span translate="no">Kerja</span> →</a></div>
         </div>
-        <div class="card-bottom">
-          <span class="seats">1 seat left</span>
-        </div>
+        <div class="qr-hint"><img src="../assets/qr-download-id.svg?v=b845dbf5" width="76" height="76" alt="Kode QR ke https://trykerja.com/id/download" loading="lazy" decoding="async"><p><b>Pakai komputer?</b> Arahkan kamera iPhone-mu ke sini untuk mendapatkan <span translate="no">Kerja</span>.</p></div>
       </div>
-    </figure>
-    <figure class="hero-phone shot">
-      <div class="device">
-        <picture>
-          <source media="(min-width: 600px)" srcset="../assets/screens/welcome-map-1x.webp?v=67693a3d 1x, ../assets/screens/welcome-map-2x.webp?v=2c19e676 2x, ../assets/screens/welcome-map-3x.webp?v=36775630 3x" width="252" height="560">
-          <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="252" height="560" alt="Contoh layar: peta Kerja di Canggu, dengan pin kafe, orang-orang di sekitar Canggu dan Batu Bolong hari ini, dan Nico Albers di panel “Around Canggu today”" fetchpriority="high">
-        </picture>
-      </div>
-      <figcaption class="caption">Contoh profil dan sesi. © Mapbox © OpenStreetMap</figcaption>
-    </figure>
-  </section>
-
-  <!-- The map story (decisions 5226 to 5234): desktop only (1024 px and up), and only when motion
-       is allowed; otherwise it isn't shown and the page is as before. See welcome.css and site.js. -->
-  <section class="story" aria-labelledby="story-title">
-    <div class="story-text">
-      <h2 class="h2" id="story-title">Canggu lagi kerja</h2>
-      <ol class="story-steps">
-        <li class="story-step" data-step="1"><p class="story-line">Setiap pagi, orang-orang check in di kafe untuk kerja.</p></li>
-        <li class="story-step" data-step="2"><p class="story-line">Jadi host sesi: pilih waktu dan beberapa kursi.</p></li>
-        <li class="story-step" data-step="3"><p class="story-line">Setelah sesi, say hi dengan pesan singkat.</p></li>
-        <li class="story-step" data-step="4">
-          <p class="story-line">Gratis dipakai di iPhone, di Canggu.</p>
-          <a class="pill story-cta" data-count="get-kerja" data-count-at="story" id="story-cta" href="download/">Dapatkan Kerja untuk iPhone</a>
-        </li>
-      </ol>
-    </div>
-    <figure class="story-map">
-      <div class="map-view">
-        <picture>
-          <source media="(min-width: 1024px) and (prefers-reduced-motion: no-preference)" srcset="../assets/story/canggu-map.svg?v=06afc546" width="640" height="620">
-          <img class="story-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="640" height="620" alt="Ilustrasi contoh profil yang check in di kafe-kafe di Canggu" loading="lazy" decoding="async">
-        </picture>
-        <!-- Step a (5247, 5249, 5250, 5256): sample people checked in at cafés of the app's list, drawn as the
-             app's map draws its café pins when it opens (zoom 15). Written by tools/draw_map.py: the window, who
-             is where, which pins are drawn and which are counted in a "+N". Don't edit between the pins comments
-             by hand. The pins, faces and names (an image) are hidden from screen readers; the map's alt says what
-             it shows. The cup is Phosphor's Coffee (bold), MIT licence, Copyright (c) Phosphor Icons, as the app
-             draws it. -->
+      <figure class="scene-fig">
+        <div class="scene-wrap">
+          <div class="scene s1 s2 s3 s4 s5" id="scene">
+            <img class="story-img" src="../assets/story/canggu-map.svg?v=06afc546" width="640" height="620" alt="Ilustrasi contoh profil yang check in di kafe-kafe di Canggu" fetchpriority="high">
+            <!-- The cup is Phosphor's Coffee (bold), MIT licence, Copyright (c) Phosphor Icons, as the app draws it. -->
         <svg class="pin-defs" width="0" height="0" aria-hidden="true"><symbol id="pin-cup" viewBox="0 0 256 256"><path fill="currentColor" d="M212 76H32a12 12 0 0 0-12 12v48a100.24 100.24 0 0 0 26.73 68H32a12 12 0 0 0 0 24h176a12 12 0 0 0 0-24h-14.73a100.8 100.8 0 0 0 20-32A44 44 0 0 0 256 128v-8a44.05 44.05 0 0 0-44-44m-16 60a76.27 76.27 0 0 1-42 68H86a76.27 76.27 0 0 1-42-68v-36h152Zm36-8a20 20 0 0 1-12.57 18.55A97 97 0 0 0 220 136v-34.32A20 20 0 0 1 232 120ZM68 48V24a12 12 0 0 1 24 0v24a12 12 0 0 1-24 0m40 0V24a12 12 0 0 1 24 0v24a12 12 0 0 1-24 0m40 0V24a12 12 0 0 1 24 0v24a12 12 0 0 1-24 0"/></symbol></svg>
-        <ul class="pins" aria-hidden="true">
+            <ul class="pins" aria-hidden="true">
           <!-- pins: start -->
-          <li class="pin" data-pin="1" style="--x: 224.8; --y: 587.1; --more: '+1'"><span class="pin-mark"><span class="pin-pill" style="width: 125px"><svg class="pin-cup" width="16" height="16" aria-hidden="true"><use href="#pin-cup"/></svg><span class="pin-faces"><img src="../assets/story/face-amira-2x.webp?v=3eabc782" srcset="../assets/story/face-amira-2x.webp?v=3eabc782 2x, ../assets/story/face-amira-3x.webp?v=5daa4919 3x" width="26" height="26" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="../assets/story/face-daria-2x.webp?v=00703884" srcset="../assets/story/face-daria-2x.webp?v=00703884 2x, ../assets/story/face-daria-3x.webp?v=8784fc88 3x" width="26" height="26" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="../assets/story/face-freya-2x.webp?v=9e70784c" srcset="../assets/story/face-freya-2x.webp?v=9e70784c 2x, ../assets/story/face-freya-3x.webp?v=ddda0d96 3x" width="26" height="26" alt="" aria-hidden="true" loading="lazy" decoding="async"><span class="pin-more">+1</span></span><span class="pin-badge"></span></span><span class="pin-name"><img src="../assets/story/pin-names-2x.webp?v=904c7d33" srcset="../assets/story/pin-names-2x.webp?v=904c7d33 2x, ../assets/story/pin-names-3x.webp?v=06196c9e 3x" width="148" height="100" alt="" aria-hidden="true" loading="lazy" decoding="async" style="top: -0px"></span></span></li>
-          <li class="pin" data-pin="2" style="--x: 120.0; --y: 239.6"><span class="pin-mark"><span class="pin-pill" style="width: 62px"><svg class="pin-cup" width="16" height="16" aria-hidden="true"><use href="#pin-cup"/></svg><span class="pin-faces"><img src="../assets/story/face-imani-2x.webp?v=b043388f" srcset="../assets/story/face-imani-2x.webp?v=b043388f 2x, ../assets/story/face-imani-3x.webp?v=cbc938de 3x" width="26" height="26" alt="" aria-hidden="true" loading="lazy" decoding="async"></span></span><span class="pin-name"><img src="../assets/story/pin-names-2x.webp?v=904c7d33" srcset="../assets/story/pin-names-2x.webp?v=904c7d33 2x, ../assets/story/pin-names-3x.webp?v=06196c9e 3x" width="148" height="100" alt="" aria-hidden="true" loading="lazy" decoding="async" style="top: -20px"></span></span></li>
-          <li class="pin" data-pin="3" style="--x: 84.1; --y: 577.7"><span class="pin-mark"><span class="pin-quiet"><svg class="pin-cup" width="16" height="16" aria-hidden="true"><use href="#pin-cup"/></svg></span><span class="pin-name"><img src="../assets/story/pin-names-2x.webp?v=904c7d33" srcset="../assets/story/pin-names-2x.webp?v=904c7d33 2x, ../assets/story/pin-names-3x.webp?v=06196c9e 3x" width="148" height="100" alt="" aria-hidden="true" loading="lazy" decoding="async" style="top: -40px"></span></span></li>
-          <li class="pin" data-pin="4" style="--x: 560.0; --y: 58.9"><span class="pin-mark"><span class="pin-quiet"><svg class="pin-cup" width="16" height="16" aria-hidden="true"><use href="#pin-cup"/></svg></span><span class="pin-name"><img src="../assets/story/pin-names-2x.webp?v=904c7d33" srcset="../assets/story/pin-names-2x.webp?v=904c7d33 2x, ../assets/story/pin-names-3x.webp?v=06196c9e 3x" width="148" height="100" alt="" aria-hidden="true" loading="lazy" decoding="async" style="top: -60px"></span></span></li>
-          <li class="pin" data-pin="5" style="--x: 240.3; --y: 551.8"><span class="pin-mark" hidden><span class="pin-quiet"><svg class="pin-cup" width="16" height="16" aria-hidden="true"><use href="#pin-cup"/></svg></span><span class="pin-name"><img src="../assets/story/pin-names-2x.webp?v=904c7d33" srcset="../assets/story/pin-names-2x.webp?v=904c7d33 2x, ../assets/story/pin-names-3x.webp?v=06196c9e 3x" width="148" height="100" alt="" aria-hidden="true" loading="lazy" decoding="async" style="top: -80px"></span></span></li>
+          <li class="pin" data-pin="1" style="--x: 224.8; --y: 587.1; --more: '+1'"><span class="pin-mark"><span class="pin-pill" style="width: 125px"><svg class="pin-cup" width="16" height="16" aria-hidden="true"><use href="#pin-cup"/></svg><span class="pin-faces"><img src="../assets/story/face-amira-2x.webp?v=3eabc782" srcset="../assets/story/face-amira-2x.webp?v=3eabc782 2x, ../assets/story/face-amira-3x.webp?v=5daa4919 3x" width="26" height="26" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="../assets/story/face-daria-2x.webp?v=00703884" srcset="../assets/story/face-daria-2x.webp?v=00703884 2x, ../assets/story/face-daria-3x.webp?v=8784fc88 3x" width="26" height="26" alt="" aria-hidden="true" loading="lazy" decoding="async"><img src="../assets/story/face-freya-2x.webp?v=9e70784c" srcset="../assets/story/face-freya-2x.webp?v=9e70784c 2x, ../assets/story/face-freya-3x.webp?v=ddda0d96 3x" width="26" height="26" alt="" aria-hidden="true" loading="lazy" decoding="async" class="later n3"><span class="pin-more later n4">+1</span></span><span class="pin-badge"></span></span></span></li>
+          <li class="pin" data-pin="2" style="--x: 120.0; --y: 239.6"><span class="pin-mark"><span class="pin-pill" style="width: 62px"><svg class="pin-cup" width="16" height="16" aria-hidden="true"><use href="#pin-cup"/></svg><span class="pin-faces"><img src="../assets/story/face-imani-2x.webp?v=b043388f" srcset="../assets/story/face-imani-2x.webp?v=b043388f 2x, ../assets/story/face-imani-3x.webp?v=cbc938de 3x" width="26" height="26" alt="" aria-hidden="true" loading="lazy" decoding="async"></span></span></span></li>
+          <li class="pin" data-pin="3" style="--x: 84.1; --y: 577.7"><span class="pin-mark"><span class="pin-quiet"><svg class="pin-cup" width="16" height="16" aria-hidden="true"><use href="#pin-cup"/></svg></span></span></li>
+          <li class="pin" data-pin="4" style="--x: 560.0; --y: 58.9"><span class="pin-mark"><span class="pin-quiet"><svg class="pin-cup" width="16" height="16" aria-hidden="true"><use href="#pin-cup"/></svg></span></span></li>
+          <li class="pin" data-pin="5" style="--x: 240.3; --y: 551.8"><span class="pin-mark" hidden><span class="pin-quiet"><svg class="pin-cup" width="16" height="16" aria-hidden="true"><use href="#pin-cup"/></svg></span></span></li>
           <!-- pins: end -->
-        </ul>
-        <div class="story-card" lang="en">
-          <p class="sc-title">Host a session</p>
-          <div class="sc-chips">
-            <span class="sc-chip"><svg class="i" width="14" height="14" viewBox="0 0 24 24" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Tomorrow</span>
-            <span class="sc-chip"><svg class="i" width="14" height="14" viewBox="0 0 24 24" stroke-width="2.4" aria-hidden="true"><path d="M4 16v-4a8 8 0 0 1 16 0v4"/><rect x="3" y="14" width="4.5" height="6.5" rx="1.8"/><rect x="16.5" y="14" width="4.5" height="6.5" rx="1.8"/></svg>Focus</span>
+            </ul>
+            <div class="clock-chip" data-arrive="I’m here" lang="en" translate="no" aria-hidden="true"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><b class="chip-t">12:00</b><span class="chip-l">Check out</span></div>
+            <div class="sess" lang="en" translate="no" aria-hidden="true">
+              <div class="sess-top"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16v-4a8 8 0 0 1 16 0v4"/><rect x="3" y="14" width="4.5" height="6.5" rx="1.8"/><rect x="16.5" y="14" width="4.5" height="6.5" rx="1.8"/></svg></span><b>Focus in Batu Bolong</b><span class="sess-st"><span class="st-open">Open</span><span class="st-full">Full</span></span></div>
+              <p class="sess-meta">9:00–12:00 · Bali time · 4 seats</p>
+              <div class="seats"><i class="seat"><img src="../assets/story/face-amira-2x.webp?v=3eabc782" srcset="../assets/story/face-amira-2x.webp?v=3eabc782 2x, ../assets/story/face-amira-3x.webp?v=5daa4919 3x" width="26" height="26" alt="" loading="lazy" decoding="async"></i><i class="seat"><img src="../assets/story/face-daria-2x.webp?v=00703884" srcset="../assets/story/face-daria-2x.webp?v=00703884 2x, ../assets/story/face-daria-3x.webp?v=8784fc88 3x" width="26" height="26" alt="" loading="lazy" decoding="async"></i><i class="seat later k3"><img src="../assets/story/face-freya-2x.webp?v=9e70784c" srcset="../assets/story/face-freya-2x.webp?v=9e70784c 2x, ../assets/story/face-freya-3x.webp?v=ddda0d96 3x" width="26" height="26" alt="" loading="lazy" decoding="async"></i><i class="seat later k4"><img src="../assets/story/face-imani-2x.webp?v=b043388f" srcset="../assets/story/face-imani-2x.webp?v=b043388f 2x, ../assets/story/face-imani-3x.webp?v=cbc938de 3x" width="26" height="26" alt="" loading="lazy" decoding="async"></i><span class="seats-txt"><span class="st0">2 seats left</span><span class="st1">1 seat left</span><span class="st2">Full · 4 of 4</span></span></div>
+              <div class="sess-plan"><span class="q"><b>9:00</b>Quiet time</span><span class="c"><b>10:30</b>Coffee break</span><span class="o"><b>12:00</b>Check out</span></div>
+            </div>
+            <div class="note" lang="en" translate="no" aria-hidden="true"><p class="note-name">Nico Albers</p><p>Hi Nico, great focus session this morning. Coffee on Thursday?</p><small>Delivered</small></div>
           </div>
-          <div class="sc-times">
-            <p class="sc-field"><span>Start</span><span class="sc-time">9:00</span></p>
-            <p class="sc-field"><span>End</span><span class="sc-time">12:00</span></p>
-          </div>
-          <p class="sc-meta">Bali time · 4 seats · Open</p>
+          <button class="scene-ctl" type="button" aria-pressed="false" data-pause="Jeda" data-play="Putar" aria-label="Jeda ilustrasi"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg><span>Jeda</span></button>
         </div>
-        <div class="story-chat" lang="en">
-          <p class="chat-name">Nico Albers</p>
-          <p class="chat-bubble">Hi Nico, great focus session this morning. Coffee on Thursday?</p>
-          <p class="chat-state">Delivered</p>
+        <figcaption class="scene-cap">Contoh profil dan sesi. Sebuah ilustrasi, bukan aktivitas langsung di kafe-kafe ini. <a class="map-credit" lang="en" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="run" aria-hidden="true"><div class="run-band"><ul class="run-track"><li>Founder</li><li>Kreator</li><li>Freelancer</li><li>Pekerja remote</li><li>Fotografer</li><li>Videografer</li><li>Model</li><li>Editor</li><li>Desainer</li><li>Developer</li><li>Penulis</li><li>Founder</li><li>Kreator</li><li>Freelancer</li><li>Pekerja remote</li><li>Fotografer</li><li>Videografer</li><li>Model</li><li>Editor</li><li>Desainer</li><li>Developer</li><li>Penulis</li></ul></div></div>
+
+  <section class="morning" id="morning" aria-labelledby="m-title">
+    <span class="m-anchor" id="m-0"></span><span class="m-anchor" id="m-1"></span><span class="m-anchor" id="m-2"></span><span class="m-anchor" id="m-3"></span><span class="m-anchor" id="m-4"></span>
+    <div class="m-stick">
+      <div class="m-grid">
+        <div class="m-left">
+          <h2 class="k-h2" id="m-title">Satu pagi di <span translate="no">Kerja</span></h2>
+          <div class="m-clock" aria-hidden="true"><span class="m-time">8:40</span><span class="m-tz">Waktu Bali<b class="m-label">Sebelum</b></span></div>
+          <div class="m-texts"><div class="m-text on" data-time="8:40" data-label="Sebelum"><h3><span lang="en" translate="no">Running late?</span> Kabari saja.</h3><p>“<span lang="en" translate="no">Running late</span>” atau “<span lang="en" translate="no">Can’t make it</span>”: host diberi tahu, itu saja.</p></div><div class="m-text" data-time="8:55" data-label="Tiba"><h3><span lang="en" translate="no">I’m here.</span></h3><p>Tap “<span lang="en" translate="no">I’m here</span>” saat kamu tiba. Pengecekan bahwa kamu ada di kafe dilakukan di ponselmu, dalam jarak sekitar 300 meter.</p></div><div class="m-text" data-time="9:00" data-label="Fokus"><h3>Waktu hening.</h3><p>Waktu hening dulu, lalu rehat ngopi jam 10:30. Kursimu di Lock Screen dan di Dynamic Island, sebagai Live Activity.</p></div><div class="m-text" data-time="10:30" data-label="Rehat"><h3>Rehat ngopi.</h3><p>Chat meja untuk host dan semua yang punya kursi. Ditutup tengah malam setelah sesi.</p></div><div class="m-text" data-time="12:00" data-label="Sesudah"><h3>Check out.</h3><p>Senang kerja di sebelah seseorang? Say hi. Say hi setelah sesi bareng selalu gratis.</p></div></div>
+          <ol class="m-rail" aria-label="Lompat ke satu momen"><li><a href="#m-0" aria-current="step">8:40<i></i></a></li><li><a href="#m-1">8:55<i></i></a></li><li><a href="#m-2">9:00<i></i></a></li><li><a href="#m-3">10:30<i></i></a></li><li><a href="#m-4">12:00<i></i></a></li></ol>
+        </div>
+        <div class="m-right">
+          <div class="m-plan"><ol><li class="on"><span>8:40</span><span><span lang="en" translate="no">Running late?</span> Kabari saja.</span></li><li><span>8:55</span><span lang="en" translate="no">I’m here.</span></li><li><span>9:00</span>Waktu hening.</li><li><span>10:30</span>Rehat ngopi.</li><li><span>12:00</span>Check out.</li></ol><p class="cap">Pagi sebuah sesi, dalam waktu Bali.</p></div>
+          <figure class="m-shot shot">
+            <div class="device m-chat"><img src="../assets/screens/table-chat-2x.webp?v=06979593" srcset="../assets/screens/table-chat-1x.webp?v=1055cc0f 1x, ../assets/screens/table-chat-2x.webp?v=06979593 2x, ../assets/screens/table-chat-3x.webp?v=df4fe480 3x" width="252" height="560" alt="Contoh layar: chat meja untuk meja besok jam 9:00, dengan sambutan Kerja dan pesan dari host serta dari setiap orang yang punya kursi" loading="lazy" decoding="async"></div>
+            <div class="device m-hi"><img src="../assets/screens/say-hi-nico-2x.webp?v=833dce38" srcset="../assets/screens/say-hi-nico-1x.webp?v=548e9a3b 1x, ../assets/screens/say-hi-nico-2x.webp?v=833dce38 2x, ../assets/screens/say-hi-nico-3x.webp?v=a61e6073 3x" width="252" height="560" alt="Contoh layar: chat dengan Nico Albers, terhubung lewat “Coffee”, dengan balasan Nico dan jawaban bertanda “Delivered”" loading="lazy" decoding="async"></div>
+            <figcaption class="caption">Contoh profil dan sesi</figcaption>
+          </figure>
         </div>
       </div>
-      <!-- The disclaimer and the OpenStreetMap credit (5247, 5256): on the map's top left, where they ride
-           just above the map while it comes in (so one of each is always fully on screen), and again along
-           its bottom edge, just under the map, for when it leaves. -->
-      <div class="map-rail"><div class="map-note" aria-hidden="true"><p class="map-disclaimer"><span>Contoh profil dan sesi.</span> <span>Sebuah ilustrasi, bukan aktivitas langsung di kafe-kafe ini.</span></p><a class="map-credit" lang="en" href="https://www.openstreetmap.org/copyright" tabindex="-1">© OpenStreetMap contributors</a></div></div>
-      <figcaption class="map-foot"><span class="map-disclaimer">Contoh profil dan sesi. Sebuah ilustrasi, bukan aktivitas langsung di kafe-kafe ini.</span> <a class="map-credit" lang="en" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></figcaption>
-    </figure>
-  </section>
-
-  <section class="morning">
-    <h2 class="h2">Satu pagi di Kerja</h2>
-    <ol class="steps">
-      <li class="step">
-        <span class="step-n" aria-hidden="true">1</span>
-        <div>
-          <h3 class="step-t">Pilih sesi.</h3>
-          <p class="body step-d">Cari meja di kafe, atau mulai kerja dan buka mejamu untuk orang lain.</p>
-        </div>
-        <figure class="step-shot shot">
-          <div class="device"><img src="../assets/screens/morning-map-2x.webp?v=ae850a83" srcset="../assets/screens/morning-map-1x.webp?v=6127ba20 1x, ../assets/screens/morning-map-2x.webp?v=ae850a83 2x, ../assets/screens/morning-map-3x.webp?v=2a673522 3x" width="252" height="560" alt="Contoh layar: peta Kerja, dengan pin kafe, orang-orang di sekitar Berawa hari ini, dan Freya Halden di panel “Around Berawa today”" loading="lazy" decoding="async"></div>
-          <figcaption class="caption">Contoh profil dan sesi. © Mapbox © OpenStreetMap</figcaption>
-        </figure>
-      </li>
-      <li class="step">
-        <span class="step-n" aria-hidden="true">2</span>
-        <div>
-          <h3 class="step-t">Kerja.</h3>
-          <p class="body step-d">Waktu hening dulu, lalu rehat ngopi jam 10:30.</p>
-        </div>
-      </li>
-      <li class="step">
-        <span class="step-n" aria-hidden="true">3</span>
-        <div>
-          <h3 class="step-t">Say hi.</h3>
-          <p class="body step-d">Setelah check out, kirim pesan singkat ke orang-orang yang duduk bareng kamu. Itu selalu gratis.</p>
-        </div>
-        <figure class="step-shot shot">
-          <div class="device"><img src="../assets/screens/say-hi-nico-2x.webp?v=833dce38" srcset="../assets/screens/say-hi-nico-1x.webp?v=548e9a3b 1x, ../assets/screens/say-hi-nico-2x.webp?v=833dce38 2x, ../assets/screens/say-hi-nico-3x.webp?v=a61e6073 3x" width="252" height="560" alt="Contoh layar: chat dengan Nico Albers, terhubung lewat “Coffee”, dengan balasan Nico dan jawaban bertanda “Delivered”" loading="lazy" decoding="async"></div>
-          <figcaption class="caption">Contoh profil</figcaption>
-        </figure>
-      </li>
-    </ol>
-    <div class="morning-cta"><a class="pill pill-block" data-count="get-kerja" data-count-at="morning" id="morning-cta" href="download/">Dapatkan Kerja untuk iPhone</a></div>
-  </section>
-
-  <section class="who rise">
-    <h2 class="h2">Untuk orang yang membangun sesuatu</h2>
-    <div>
-      <ul class="groups">
-        <li><h3 class="group-t">Founder</h3><p class="group-d">Cari co-founder sambil ngopi.</p></li>
-        <li><h3 class="group-t">Kreator</h3><p class="group-d">Rencanakan sesi foto dan bikin konten bareng.</p></li>
-        <li><h3 class="group-t">Freelancer</h3><p class="group-d">Teman fokus dan tukar skill.</p></li>
-      </ul>
-      <p class="body">Lagi bikin video, brand, atau produk? Orang yang bisa bantu mungkin ada di meja sebelah.</p>
     </div>
   </section>
 
-  <section class="no-block rise">
-    <h2 class="h2">Ini aplikasi networking profesional.</h2>
-    <ul class="nos">
-      <li>Tanpa swipe.</li>
-      <li>Tanpa tanda hati untuk orang.</li>
-      <li>Tanpa saling suka.</li>
-      <li>Tanpa umur.</li>
-      <li>Tanpa status online.</li>
-      <li>Tanpa feed.</li>
-      <li>Tanpa angka popularitas.</li>
-      <li>Satu foto.</li>
-    </ul>
-    <p class="after">Kerja itu untuk kerja, dan untuk orang-orang yang membangun bareng kamu.</p>
-  </section>
+  <div class="wrap">
+    <section class="facts" aria-labelledby="f-title">
+      <div class="facts-head"><h2 class="k-h2" id="f-title">Dibuat untuk pagi yang nyata.</h2><p class="k-lead">Tanpa feed untuk di-scroll dan tanpa skor untuk dikejar. Beberapa aturan sederhana yang menjaga meja tetap nyaman.</p></div>
+      <ul class="fact-row"><li class="fact"><b>3</b><span>orang sehari, dipilih untukmu, masing-masing dengan alasan</span></li><li class="fact"><b>7</b><span>intro seminggu untuk say hi ke orang baru, kembali setiap Senin</span></li><li class="fact"><b>15<small>mnt</small></b><span>kalau ada kursi kosong, kursi itu ditahan untukmu</span></li><li class="fact"><b>300<small>m</small></b><span>kira-kira sedekat itu kamu harus berada dari kafe, dicek di ponselmu</span></li><li class="fact"><b>24<small>jam</small></b><span>bagi manusia untuk meninjau setiap laporan</span></li></ul>
+    </section>
 
-  <div class="promise3 rise">
-    <div class="strip">
-      <ul>
-        <li>Lokasimu tetap di ponselmu.</li>
-        <li>Kamu yang pilih siapa yang bisa kirim permintaan ke kamu.</li>
-        <li>Setiap laporan ditinjau oleh manusia dalam 24 jam.</li>
-      </ul>
-      <a class="link" href="promise/">Baca janji kami →</a>
+    <section class="who" aria-labelledby="w-title">
+      <div class="who-head"><h2 class="k-h2" id="w-title">Untuk orang yang membangun sesuatu</h2><p class="k-lead">Lagi bikin video, brand, atau produk? Orang yang bisa bantu mungkin ada di meja sebelah.</p></div>
+      <ul class="who-grid"><li class="wcard c1"><h3>Founder</h3><p>Cari co-founder sambil ngopi.</p><div class="ask"><small>Contoh ask</small><span>Cari co-founder teknis untuk aplikasi travel.</span></div></li><li class="wcard c2"><h3>Kreator</h3><p>Bikin konten bareng.</p><div class="ask"><small>Contoh ask</small><span>Butuh kamera kedua untuk syuting di kafe hari Jumat.</span></div></li><li class="wcard c3"><h3>Freelancer</h3><p>Teman fokus dan tukar skill.</p><div class="ask"><small>Contoh ask</small><span>Aku desain logomu kalau kamu review pitch deck-ku.</span></div></li><li class="wcard c4"><h3>Pekerja remote</h3><p>Sesi fokus dan teman kerja yang asyik, di mana pun timmu berada.</p><div class="ask"><small>Contoh ask</small><span>Cari teman fokus untuk Selasa pagi.</span></div></li></ul>
+      <p class="who-line"><span translate="no">Kerja</span> itu untuk kerja, dan untuk orang-orang yang membangun bareng kamu.</p>
+    </section>
+  </div>
+
+  <section class="manifesto" aria-labelledby="no-title">
+    <div class="wrap">
+      <h2 class="k-h2" id="no-title">Ini aplikasi networking profesional.</h2>
+      <ul class="nolist"><li>Tanpa swipe.</li><li>Tanpa tanda hati untuk orang.</li><li>Tanpa saling suka.</li><li>Tanpa umur.</li><li>Tanpa status online.</li><li>Tanpa feed.</li><li>Tanpa angka popularitas.</li><li class="yes"><span>Satu foto.</span></li></ul>
     </div>
-  </div>
-
-  <section class="zayd rise">
-    <h2 class="h2">Hai, aku Zayd.</h2>
-    <p class="body">Aku membangun Kerja untuk membantu orang mewujudkan apa yang mereka impikan, dengan bertemu orang yang tepat dan saling bertukar. Aku juga kerja dari kafe-kafe di Canggu. Yuk, say hi di salah satu sesi.</p>
-    <p class="contact"><a class="link" href="mailto:hello@trykerja.com">hello@trykerja.com</a><span class="sep" aria-hidden="true">·</span><a class="link" href="https://www.instagram.com/trykerja/" rel="noopener" data-count="instagram" data-count-at="zayd">Instagram @trykerja</a></p>
   </section>
 
-  <div class="cs rise">
-    <ul class="cs-row" tabindex="0">
-      <li><span class="badge">Baru</span><p>Minta bantuan</p></li>
-      <li><span class="badge">Baru</span><p>Chat meja</p></li>
-      <li><span class="badge">Baru</span><p>Hati untuk kafe</p></li>
-      <li><span class="badge">Baru</span><p>Cek profil</p></li>
-      <li><span class="badge">Baru</span><p>Ajak teman</p></li>
-    </ul>
-    <p class="cs-more"><a class="link" href="roadmap/">Lihat peta jalan →</a></p>
-  </div>
+  <div class="wrap">
+    <section class="promise" aria-labelledby="p-title">
+      <div class="promise-grid">
+        <div>
+          <p class="k-label">Janji kami</p>
+          <h2 class="k-h2" id="p-title">Kamu yang pegang kendali.</h2>
+          <p class="k-lead">Kamu yang menentukan siapa yang bisa melihatmu, dan siapa yang bisa menghubungimu.</p>
+          <p class="more"><a class="link" href="promise/">Baca janji kami →</a></p>
+        </div>
+        <ul class="promise-list"><li class="pcard"><div><h3>Lokasimu tetap di ponselmu.</h3><p>Ponselmu yang mengecek bahwa kamu ada di kafe. Sembunyikan kafe tempat kamu berada, atau sembunyi dari “<span lang="en" translate="no">Who’s here</span>”: kamu dihitung, tapi tidak pernah disebut namanya.</p></div></li><li class="pcard"><div><h3>Kamu yang pilih siapa yang bisa kirim permintaan ke kamu.</h3><p>Semua orang, orang yang pernah kerja bareng kamu, atau tidak ada orang baru. “<span lang="en" translate="no">Not now</span>” itu privat. Pengirimnya tidak pernah diberi tahu.</p></div></li><li class="pcard"><div><h3>Setiap laporan ditinjau oleh manusia dalam 24 jam.</h3><p>“<span lang="en" translate="no">Report</span>” dan “<span lang="en" translate="no">Block</span>” ada di setiap profil dan di chat. Hapus akunmu kapan saja, di aplikasi.</p></div></li></ul>
+      </div>
+    </section>
 
-  <div class="last rise">
-    <h2 class="h2">Pagi yang lebih baik, bareng orang yang tepat di seberang meja.</h2>
-    <a class="pill pill-block" data-count="get-kerja" data-count-at="last" href="download/">Dapatkan Kerja untuk iPhone</a>
-  </div>
+    <section class="founder" aria-labelledby="z-title">
+      <article class="postcard">
+        <div class="pc-msg"><h2 class="k-h2" id="z-title">Hai, aku Zayd.</h2><p>Aku membangun <span translate="no">Kerja</span> untuk membantu orang mewujudkan apa yang mereka impikan, dengan bertemu orang yang tepat dan saling bertukar. Aku juga kerja dari kafe-kafe di Canggu. Yuk, say hi di salah satu sesi.</p></div>
+        <div class="pc-side">
+          <div class="stamp" aria-hidden="true"><div>k.<small>Canggu, Bali</small></div></div>
+          <svg class="postmark" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="pm" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs><circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="60" cy="60" r="34" fill="none" stroke="currentColor" stroke-width="1.5"/><text font-family="Jakarta, sans-serif" font-weight="600" font-size="10" fill="currentColor"><textPath href="#pm">Canggu · Bali · Kerja · pagi ·</textPath></text><text x="60" y="66" text-anchor="middle" font-family="Bricolage, sans-serif" font-weight="800" font-size="17" fill="currentColor">9:00</text></svg>
+          <div class="pc-lines">
+            <p class="contact-line"><a class="link" href="mailto:hello@trykerja.com">hello@trykerja.com</a></p>
+            <p class="contact-line"><a class="link" href="https://www.instagram.com/trykerja/" rel="noopener" data-count="instagram" data-count-at="zayd">Instagram @trykerja</a></p>
+          </div>
+        </div>
+      </article>
+    </section>
 
-</div>
+    <section class="news" aria-labelledby="n-title">
+      <div class="news-head"><h2 class="k-h2" id="n-title">Baru di <span translate="no">Kerja</span></h2><a class="link" href="roadmap/">Lihat peta jalan →</a></div>
+      <ul class="news-grid"><li class="ncard"><span class="badge">Baru</span><h3>Minta bantuan</h3><p>Bilang apa yang butuh dibantu minggu ini. Satu per satu, tanpa harga atau jualan.</p></li><li class="ncard"><span class="badge">Baru</span><h3>Chat meja</h3><p>Chat meja untuk host dan semua yang punya kursi. Ditutup tengah malam setelah sesi.</p></li><li class="ncard"><span class="badge">Baru</span><h3>Hati untuk kafe</h3><p>Beri tanda hati untuk kafe tempat kamu suka kerja. Setiap kafe menampilkan berapa anggota yang suka kerja di sana.</p></li><li class="ncard"><span class="badge">Baru</span><h3>Cek profil</h3><p>“<span lang="en" translate="no">LinkedIn linked</span>” dan “<span lang="en" translate="no">Work email checked</span>”, kalau kamu mau.</p></li><li class="ncard"><span class="badge">Baru</span><h3>Ajak teman</h3><p>Saat teman undanganmu yang paling dulu check in di sesi yang host-nya bukan kamu, kalian berdua dapat sebulan <span translate="no">Kerja Plus</span>.</p></li></ul>
+    </section>
+
+    <section class="qs" aria-labelledby="qs-title">
+      <h2 class="k-h2" id="qs-title">Pertanyaan</h2>
+      <ul class="qs-list"><li class="q"><h3 class="q-t">Apakah <span translate="no">Kerja</span> gratis?</h3><p class="q-a">Ya. <span translate="no">Kerja</span> gratis di iPhone: jadi host sesi kerja di kafe mana pun, ikut sesi, dan say hi ke orang-orang yang duduk bareng kamu. <span translate="no">Kerja Plus</span> opsional.</p></li><li class="q"><h3 class="q-t">Apakah <span translate="no">Kerja</span> aplikasi kencan?</h3><p class="q-a">Bukan. <span translate="no">Kerja</span> dibuat untuk kerja, bukan kencan: tanpa swipe, tanpa tanda hati untuk orang, tanpa umur, tanpa feed, satu foto, dan tidak pernah ada jarak ke seseorang.</p></li><li class="q"><h3 class="q-t">Siapa yang bisa melihat lokasiku?</h3><p class="q-a">Ponselmu yang mengecek bahwa kamu ada di kafe, dalam jarak sekitar 300 meter. <span translate="no">Kerja</span> tidak pernah menyimpan atau mengirim posisimu. <span translate="no">Kerja</span> hanya tahu kafe atau tempat umum tempat kamu kerja atau check in, atau area yang kamu pilih untuk hari itu.</p></li></ul>
+      <p class="more"><a class="link" href="questions/">Semua pertanyaan →</a></p>
+    </section>
+
+    <section class="final" aria-labelledby="c-title">
+      <div class="final-box">
+        <h2 class="k-h2" id="c-title">Pagi yang lebih baik, bareng orang yang tepat di seberang meja.</h2>
+        <div class="final-side">
+          <a class="dl-badge" data-count="get-kerja" data-count-at="last" href="https://apps.apple.com/app/id6819042558"><img src="../assets/app-store-badge-id.svg?v=0f506939" width="168" height="56" alt="Download di App Store"></a>
+          <div class="qr-hint"><img src="../assets/qr-download-id.svg?v=b845dbf5" width="76" height="76" alt="Kode QR ke https://trykerja.com/id/download" loading="lazy" decoding="async"><p><b>Pindai dengan iPhone-mu.</b> Gratis di iPhone. <span translate="no">Kerja Plus</span> opsional.</p></div>
+          <p class="android">Pakai Android? <a class="ul" data-count="get-kerja" data-count-at="form" href="download/#apply">Masuk daftar</a>, dan kami akan kabari kamu saat <span translate="no">Kerja</span> ada di Android.</p>
+        </div>
+      </div>
+    </section>
+  </div>
 </main>
 <footer class="foot">
   <div class="wrap foot-in">
     <a class="logo" href="./" aria-label="Beranda Kerja"><img src="../assets/logo.svg?v=ccc4da28" alt="Kerja" width="102" height="40" loading="lazy" decoding="async"></a>
-    <p class="foot-tag">Kerja: kerja di sebelah orang yang tepat. Canggu, Bali.</p>
+    <p class="foot-tag"><span translate="no">Kerja</span>: kerja di sebelah orang yang tepat. Canggu, Bali.</p>
     <ul class="foot-links">
       <li><a class="link" href="how-it-works/">Cara kerja</a></li>
       <li><a class="link" href="promise/">Janji kami</a></li>
       <li><a class="link" href="roadmap/">Peta jalan</a></li>
-      <li><a class="link" data-count="get-kerja" data-count-at="foot" href="download/">Dapatkan Kerja</a></li>
+      <li><a class="link" data-count="get-kerja" data-count-at="foot" href="download/">Dapatkan <span translate="no">Kerja</span></a></li>
+      <li><a class="link" href="questions/">Pertanyaan</a></li>
       <li><a class="link" href="support/">Bantuan</a></li>
       <li><a class="link" href="https://legal.trykerja.com/privacy/" hreflang="en">Privasi (dalam bahasa Inggris)</a></li>
       <li><a class="link" href="https://legal.trykerja.com/terms/" hreflang="en">Ketentuan (dalam bahasa Inggris)</a></li>
     </ul>
     <p class="contact"><a class="link" href="mailto:hello@trykerja.com">hello@trykerja.com</a><span class="sep" aria-hidden="true">·</span><a class="link" href="https://www.instagram.com/trykerja/" rel="noopener" data-count="instagram" data-count-at="foot">Instagram @trykerja</a></p>
     <div class="lang foot-lang" role="group" aria-label="Bahasa"><a class="lang-to" data-count="lang-switch" data-count-lang="en" data-count-at="foot" href="../" hreflang="en" lang="en">EN<span class="vh"> English</span></a><span class="lang-sep" aria-hidden="true">/</span><span class="lang-on" aria-current="page">ID<span class="vh"> Bahasa Indonesia</span></span></div>
-    <p class="foot-meaning">Nama Kerja berasal dari kata “kerja” dalam bahasa Indonesia.</p>
-    <div class="foot-small"><p>Apple, iPhone, dan App Store adalah merek dagang Apple Inc., yang terdaftar di AS serta negara dan wilayah lain.</p><p>© 2026 Kerja</p></div>
+    <p class="foot-meaning">Nama <span translate="no">Kerja</span> berasal dari kata “kerja” dalam bahasa Indonesia.</p>
+    <div class="foot-small"><p>Apple, iPhone, dan App Store adalah merek dagang Apple Inc., yang terdaftar di AS serta negara dan wilayah lain.</p><p>© 2026 <span translate="no">Kerja</span></p></div>
   </div>
 </footer>
 </body>
