@@ -124,10 +124,10 @@ VENDOR_PINS = {
 VENDOR_NOTICE = "assets/vendor/GSAP-LICENSE.txt"
 STORY_JS = "assets/story.js"  # Welcome's story (ours): pinned, and scanned by FORBIDDEN_JS like every script of ours
 JS_PINS = {
-    "assets/site.js": "cc63808ecb2c01f7196236c469e301cda1cf479702981db99e94a75cbef9fc35",
+    "assets/site.js": "6a4e346ff96e35324d7b1646474faba5b7c149c0d687d802391e5c34902a977e",
     "assets/apply.js": "7fd353e331df5b4693bf92c1f1e9bfc4e1f60a61f08c55c0471c95a1a3588079",
     "assets/umami.js": UMAMI_SHA256,
-    STORY_JS: "20a6b873149b739f214d74713ebfc48a592c8aa208e097e6832db273aec19301",
+    STORY_JS: "656ee3e9cc75c4394b8179e5611ff274bf0f57c78ceb4c0fffec35a96599ae65",
     **VENDOR_PINS,
 }
 SCRIPT_TYPES = (".js", ".mjs", ".cjs")

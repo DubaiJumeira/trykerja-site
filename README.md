@@ -4,6 +4,39 @@ The Kerja website: seven static pages (Welcome, How it works, Our promise, Roadm
 
 Ready for GitHub Pages: deploy from branch `main`, folder `/ (root)`. Pages builds it with Jekyll, which copies the pages as they are (none has front matter) and, by `_config.yml`, leaves this README and `tools/` off the site (see Security, below).
 
+## Welcome from YH Digital's design (branch site-yh, December 2026)
+
+Zayd's pick (through the coordinator): Welcome rebuilt from YH Digital's redesign (`~/Downloads/Kerja-refonte/maquette/index.html`), with the coordinator's and the auditor's fixes. It sits on the rework (site-rework), so Questions, `llms.txt`, the structured data, the CSP and the fixes stay.
+
+- **Files:** `index.html` and `id/index.html` (the page), `assets/home.css` (its styles; `welcome.css` is no longer loaded), `assets/story.js` (its script, plain JavaScript, pinned in `csp_check.py`). GSAP is no longer loaded: YH's own vanilla script is lighter. The vendor files stay in `assets/vendor/`, allowed on Welcome, unused. Fonts from `assets/fonts/` only; nothing from Google.
+- **Sections:**
+  - the hero, with the map of Canggu (our OpenStreetMap drawing, café pins as the app draws them, sample faces, no names);
+  - the lemon run of who Kerja is for;
+  - a morning on Kerja (8:40 to 12:00, Bali time);
+  - built for real mornings (the product's rules as numbers);
+  - for people who build things (four groups, each with a "Sample ask");
+  - the "No …" list on ink;
+  - our promise;
+  - "Hi, I’m Zayd." as a postcard;
+  - new in Kerja;
+  - three questions;
+  - the last call with Apple's own App Store badge and the QR code.
+- **The fixes, kept by the code:**
+  - **Colours:** Kerja's colours only, orange only on what you tap, no red, rust, peach or mint, no gradients, stripes or grain; lagoon only for "Open".
+  - **Type:** two fonts, no handwriting, sentence case.
+  - **App screens:** only the real ones the site already has (the table chat, the chat with Nico), in the plain phone frame; moments without a real screen show the session's plan instead.
+  - **The map:** no line between people and nobody away from a café; "Sample profiles and sessions. An illustration, not live activity at these cafés." under it; the morning loop plays only on screen, has a Pause control and stays still with reduced motion; "Delivered" as a word, no ticks, no time.
+  - **No count-up numbers.** The header gets YH's Bali clock (`site.js`, hidden until set, no dot) on every page I may change.
+- **Motion:**
+  - the headline's words and the lemon sweep: CSS, on load;
+  - the map's loop;
+  - the run, which moves with the scroll, never on its own;
+  - the morning's moments, which follow the scroll;
+  - the "No …" lines, struck as they come in.
+
+  Reduced motion stops all of it. Without the script, every part shows in its end state.
+- The map's pins are still written by `tools/draw_map.py`. The session café's later face (`later n3`), its "+1" (`later n4`) and its steam were added by hand, so re-add them after a redraw.
+
 ## The rework (December 2026; the coordinator's rulings Z1 to Z10 and A1 to A9)
 
 The site in the app's look since 1.5.0, a map story on every screen, answers for search engines and AI assistants, and the audit's fixes. The audits and the plan are in `kerja-artifacts/site-rework/phase-a/`; the list of new and changed words, English and Indonesian, is in `kerja-artifacts/site-rework/phase-b/`.

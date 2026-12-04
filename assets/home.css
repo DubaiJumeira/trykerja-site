@@ -1,0 +1,404 @@
+/* Welcome, from YH Digital's design (December 2026), with the coordinator's and the auditor's fixes.
+   Loaded after site.css (which holds the colours, fonts, header, footer and buttons); Welcome only.
+   Kerja's colours only (cream, sand, white, lemon, ink, inkSoft; lagoon only for "open"); Bricolage and Plus
+   Jakarta Sans only; orange only on what you tap; sentence case; no gradients, stripes or grain. Motion only
+   with prefers-reduced-motion: no-preference, transform and opacity only. */
+
+.home { overflow-x: clip; }
+.home .wrap { width: min(100% - 40px, 1240px); }
+.k-h2 { font: 800 clamp(38px, 6vw, 82px)/.98 var(--font-head); letter-spacing: -.035em; color: var(--ink); text-wrap: balance; margin: 0; }
+.k-lead { font: 400 clamp(17px, 1.5vw, 21px)/1.55 var(--font-body); color: var(--ink-2); max-width: 40ch; margin: 0; text-wrap: pretty; }
+.k-label { font: 600 14px/1.3 var(--font-body); color: var(--ink-soft); margin: 0; }
+
+/* ---------- Hero ---------- */
+.hero { padding: 36px 0 56px; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 36px; align-items: center; }
+.chip-place {
+  display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px 6px 6px; border-radius: 999px;
+  background: var(--white); box-shadow: inset 0 0 0 1px var(--hairline); font: 600 14px/1 var(--font-body); color: var(--ink-2);
+}
+.chip-place b { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--lemon); color: var(--ink); }
+.chip-place svg { width: 15px; height: 15px; }
+.hero-is { margin: 18px 0 0; font: 600 15px/22px var(--font-body); color: var(--ink-2); max-width: 36em; text-wrap: pretty; }
+.hero h1 { margin: 14px 0 20px; font: 800 clamp(54px, 15vw, 104px)/.92 var(--font-head); letter-spacing: -.04em; color: var(--ink); text-wrap: balance; }
+.hero h1 .w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 .02em .12em; margin: 0 -.02em -.12em; }
+.hero h1 .w > span { display: inline-block; }
+.hl { position: relative; z-index: 0; white-space: nowrap; padding: 0 .06em; margin: 0 -.06em; }
+.hl::before {
+  content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: .12em; bottom: .02em; background: var(--lemon);
+  border-radius: .08em .14em .1em .16em; transform: skewX(-6deg); transform-origin: left;
+}
+.hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 28px; }
+.hero-cta .pill { display: inline-flex; align-items: center; gap: 12px; }
+.hero-cta .pill svg { width: 22px; height: 22px; flex: none; stroke: currentColor; }
+.hero-more { display: flex; flex-direction: column; align-items: flex-start; }
+.qr-hint { display: none; align-items: center; gap: 14px; margin-top: 22px; max-width: 360px; }
+.qr-hint img { flex: none; width: 76px; height: 76px; padding: 6px; border-radius: 12px; background: var(--white); box-shadow: inset 0 0 0 1px var(--hairline); }
+.qr-hint p { margin: 0; font: 400 14px/1.45 var(--font-body); color: var(--ink-2); }
+.qr-hint b { color: var(--ink); }
+
+/* ---------- The map (hero picture): Canggu at the app's opening zoom, café pins as the app draws them ---------- */
+.scene-fig { margin: 0; }
+.scene {
+  --u: 1.6cqw;
+  position: relative; width: 100%; aspect-ratio: 640 / 620; border-radius: 32px; overflow: hidden; overflow: clip;
+  background: var(--sand); box-shadow: inset 0 0 0 1px var(--hairline); container-type: inline-size;
+}
+.scene .story-img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.scene.s2:not(.s4) .story-img { opacity: .72; }
+.pin-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.pins { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; }
+.pin { position: absolute; left: calc(var(--x) * 100% / 640); top: calc(var(--y) * 100% / 620); width: 0; height: 0; }
+.pin-mark { display: block; }
+.pin-mark[hidden] { display: none; }
+.pin-cup { display: block; flex: none; width: 16px; height: 16px; }
+.pin-pill {
+  position: absolute; left: 0; top: -42px; translate: -50% 0;
+  display: flex; align-items: center; gap: 6px; height: 36px; padding: 0 5px 0 9px;
+  border-radius: 999px; background: var(--orange); color: var(--white);
+  box-shadow: 0 6px 14px color-mix(in srgb, var(--ink) 20%, transparent);
+}
+.pin-pill::after { content: ""; position: absolute; left: 50%; top: 35px; margin-left: -6px; border-style: solid; border-width: 7px 6px 0; border-color: var(--orange) transparent transparent; }
+.pin-faces { display: flex; align-items: center; }
+.pin-faces > * + * { margin-left: -6px; }
+.pin-faces img { flex: none; width: 26px; height: 26px; max-width: none; border-radius: 50%; background: var(--white); box-shadow: 0 0 0 1.5px var(--orange); }
+.pin-more {
+  flex: none; display: flex; align-items: center; justify-content: center; height: 26px; min-width: 26px; padding: 0 8px;
+  border-radius: 999px; background: var(--white); box-shadow: 0 0 0 1.5px var(--orange); font: 700 10px/13px var(--font-body); color: var(--ink);
+}
+.pin-quiet {
+  position: absolute; left: -17px; top: -40px; display: flex; align-items: center; justify-content: center; width: 34px; height: 34px;
+  border: 1px solid var(--ink); border-radius: 50%; background: var(--white); color: var(--ink);
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--ink) 12%, transparent);
+}
+.pin-quiet::after { content: ""; position: absolute; left: 50%; top: 33px; margin-left: -5px; border-style: solid; border-width: 6px 5px 0; border-color: var(--ink) transparent transparent; }
+.pin-badge {
+  position: absolute; left: calc(100% - 6px); top: -14px; display: flex; align-items: center; justify-content: center; width: 20px; height: 20px;
+  border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 1.5px var(--cream); font: 700 10px/13px var(--font-body); color: var(--cream);
+}
+.pin-badge[hidden] { display: none; }
+.pin-badge::before { content: var(--more); }
+/* pins: start */
+@container (width < 541.07px) { .pin[data-pin="1"] { --more: '+2'; } }
+@container (width < 425.31px) { .pin[data-pin="1"] { --more: '+3'; } .pin[data-pin="3"] .pin-mark { display: none; } }
+@container (width < 291.88px) { .pin[data-pin="1"] { --more: '+4'; } .pin[data-pin="3"] .pin-mark { display: none; } }
+@container (width < 255.69px) { .pin[data-pin="1"] { --more: '+5'; } .pin[data-pin="3"] .pin-mark { display: none; } }
+/* pins: end */
+/* The session's café: its later faces come in as the table fills (opacity and scale only, so nothing moves). */
+.scene.play .later { opacity: 0; transform: scale(.4); transition: opacity .4s, transform .5s cubic-bezier(.34, 1.56, .64, 1); }
+.scene.play.s1 .later.n3, .scene.play.s3 .later.n4 { opacity: 1; transform: none; }
+.steam { position: absolute; left: 12px; top: -18px; width: 14px; height: 18px; opacity: 0; transition: opacity .4s; }
+.steam i { position: absolute; bottom: 0; width: 3px; height: 12px; border-radius: 3px; background: var(--white); }
+.steam i:nth-child(1) { left: 1px; } .steam i:nth-child(2) { left: 6px; } .steam i:nth-child(3) { left: 11px; }
+.scene.s4:not(.s5) .steam { opacity: 1; }
+
+/* The clock: white; ink during quiet time; lemon at the coffee break. Never orange: it isn't a button. */
+.clock-chip {
+  position: absolute; left: 4%; top: 4%; display: flex; align-items: center; gap: calc(1.4 * var(--u)); padding: calc(1.2 * var(--u)) calc(2 * var(--u)) calc(1.2 * var(--u)) calc(1.3 * var(--u));
+  border-radius: 999px; background: var(--white); box-shadow: 0 0 0 1px var(--hairline); font: 600 calc(1.9 * var(--u))/1 var(--font-body); color: var(--ink-2);
+}
+.clock-chip .ic { display: grid; place-items: center; width: calc(3.8 * var(--u)); height: calc(3.8 * var(--u)); border-radius: 50%; background: var(--lemon); color: var(--ink); }
+.clock-chip .ic svg { width: 55%; height: 55%; }
+.clock-chip b { font: 700 calc(2.7 * var(--u))/1 var(--font-title); color: var(--ink); font-variant-numeric: tabular-nums; }
+.scene.s2:not(.s4) .clock-chip { background: var(--ink); color: color-mix(in srgb, var(--cream) 80%, var(--ink)); }
+.scene.s2:not(.s4) .clock-chip b { color: var(--cream); }
+.scene.s4:not(.s5) .clock-chip { background: var(--lemon); }
+.scene.s4:not(.s5) .clock-chip .ic { background: var(--white); }
+
+/* The session card, as the app's session cards: white, hairline, the type on lemon, "Open" in lagoon. */
+.sess {
+  position: absolute; right: 4%; top: 13%; width: 56%; padding: calc(2.4 * var(--u)) calc(2.4 * var(--u)) calc(2 * var(--u));
+  border-radius: calc(3.2 * var(--u)); background: var(--white); box-shadow: 0 0 0 1px var(--hairline);
+}
+.sess-top { display: flex; align-items: center; gap: calc(1.4 * var(--u)); }
+.sess-top .ic { display: grid; place-items: center; width: calc(4.6 * var(--u)); height: calc(4.6 * var(--u)); border-radius: calc(1.4 * var(--u)); background: var(--lemon); color: var(--ink); flex: none; }
+.sess-top .ic svg { width: 55%; height: 55%; }
+.sess-top b { font: 700 calc(2.4 * var(--u))/1.1 var(--font-title); color: var(--ink); }
+.sess-st { margin-left: auto; display: grid; justify-items: end; font: 700 calc(1.6 * var(--u))/1 var(--font-body); }
+.sess-st > span { grid-area: 1 / 1; padding: calc(.8 * var(--u)) calc(1.2 * var(--u)); border-radius: 999px; }
+.st-open { color: var(--lagoon); box-shadow: inset 0 0 0 1px var(--lagoon); }
+.st-full { color: var(--ink); background: var(--sand); opacity: 0; }
+.scene.s3 .st-open { opacity: 0; } .scene.s3 .st-full { opacity: 1; }
+.sess-meta { margin: calc(1.2 * var(--u)) 0 calc(1.6 * var(--u)); font: 500 calc(1.8 * var(--u))/1.4 var(--font-body); color: var(--ink-2); }
+.seats { display: flex; align-items: center; gap: calc(.9 * var(--u)); }
+.seat { width: calc(3.4 * var(--u)); height: calc(3.4 * var(--u)); border-radius: 50%; box-shadow: 0 0 0 1px var(--hairline); background: var(--white); position: relative; }
+.seat img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; }
+.scene.play .seat.later img { opacity: 0; transition: opacity .4s; }
+.scene.play.s1 .seat.k3 img, .scene.play.s3 .seat.k4 img { opacity: 1; }
+.seats-txt { position: relative; flex: 1; height: calc(2.2 * var(--u)); margin-left: calc(.8 * var(--u)); font: 600 calc(1.8 * var(--u))/calc(2.2 * var(--u)) var(--font-body); color: var(--ink-2); }
+.seats-txt span { position: absolute; left: 0; top: 0; white-space: nowrap; opacity: 0; }
+.scene:not(.play) .st2, .scene.play:not(.s1) .st0, .scene.play.s1:not(.s3) .st1, .scene.play.s3 .st2 { opacity: 1; }
+.sess-plan { display: flex; justify-content: space-between; margin-top: calc(1.6 * var(--u)); padding-top: calc(1.4 * var(--u)); border-top: 1px dashed var(--hairline); font: 500 calc(1.6 * var(--u))/1.3 var(--font-body); color: var(--ink-soft); }
+.sess-plan b { display: block; font: 700 calc(1.9 * var(--u))/1.2 var(--font-title); color: var(--ink); font-variant-numeric: tabular-nums; }
+.sess-plan span { padding-bottom: calc(.4 * var(--u)); border-bottom: 2px solid transparent; }
+.scene.s2:not(.s4) .sess-plan .q, .scene.s4:not(.s5) .sess-plan .c, .scene.s5 .sess-plan .o { color: var(--ink); border-bottom-color: var(--lemon); }
+
+/* The note after the session: "Delivered", a word, never ticks or a time. */
+.note {
+  position: absolute; left: 4%; bottom: 4%; width: 62%; padding: calc(1.9 * var(--u)) calc(2 * var(--u)) calc(1.6 * var(--u));
+  border-radius: calc(3 * var(--u)); background: var(--cream); box-shadow: 0 0 0 1px var(--hairline);
+}
+.scene.play:not(.s5) .note { opacity: 0; transform: translateY(12px); }
+.scene.play .note { transition: opacity .5s .4s, transform .6s cubic-bezier(.34, 1.56, .64, 1) .4s; }
+.note-name { padding-bottom: calc(1.2 * var(--u)); border-bottom: 1px solid var(--hairline); font: 700 calc(2.2 * var(--u))/1.1 var(--font-title); color: var(--ink); }
+.note p { margin: calc(1.4 * var(--u)) 0 calc(.8 * var(--u)) calc(3 * var(--u)); padding: calc(1.3 * var(--u)) calc(1.8 * var(--u)); border-radius: calc(3 * var(--u)) calc(3 * var(--u)) calc(.9 * var(--u)) calc(3 * var(--u)); background: var(--white); box-shadow: inset 0 0 0 1px var(--hairline); font: 400 calc(1.9 * var(--u))/1.4 var(--font-body); color: var(--ink); }
+.note small { display: block; text-align: right; font: 500 calc(1.6 * var(--u))/1 var(--font-body); color: var(--ink-soft); }
+
+/* The pause control (the loop runs only on screen, and stops for good with one tap). */
+.scene-ctl {
+  position: absolute; right: 3%; bottom: 3%; z-index: 2; display: none; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 12px;
+  border-radius: 999px; background: var(--white); color: var(--ink); box-shadow: 0 0 0 1px var(--hairline); font: 700 14px/1 var(--font-body);
+}
+.scene-ctl svg { width: 16px; height: 16px; fill: currentColor; stroke: none; }
+.scene.play ~ .scene-ctl, .scene-wrap.can-play .scene-ctl { display: inline-flex; }
+.scene-wrap { position: relative; }
+.scene-cap { margin-top: 10px; font: 500 12.5px/1.45 var(--font-body); color: var(--ink-2); }
+.scene-cap .map-credit { color: var(--ink-2); text-decoration: underline; text-underline-offset: 2px; display: inline-flex; min-height: 24px; align-items: center; }
+
+/* ---------- The run of who it's for (moves with the scroll, never on its own) ---------- */
+.run { position: relative; z-index: 2; margin: 8px 0; overflow: hidden; overflow: clip; padding: 22px 0; }
+.run-band { background: var(--lemon); transform: rotate(-1.6deg); margin: 0 -3vw; padding: 16px 0; }
+.run-track { display: flex; width: max-content; gap: 0; margin: 0; padding: 0; list-style: none; }
+.run-track li { display: inline-flex; align-items: center; gap: 26px; padding-right: 26px; font: 800 clamp(24px, 2.8vw, 36px)/1 var(--font-head); letter-spacing: -.02em; color: var(--ink); white-space: nowrap; }
+.run-track li::after { content: ""; width: 11px; height: 11px; border-radius: 3px; background: var(--ink); transform: rotate(45deg); }
+
+/* ---------- A morning on Kerja: the clock moves with the scroll ---------- */
+.morning { position: relative; height: 420vh; }
+.m-stick { position: sticky; top: var(--bar-h); height: calc(100svh - var(--bar-h)); display: flex; align-items: center; overflow: hidden; overflow: clip; }
+.m-grid { width: min(100% - 40px, 1240px); margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-content: center; }
+.m-left .k-h2 { font-size: clamp(30px, 4vw, 44px); }
+.m-clock { display: flex; align-items: flex-end; gap: 14px; margin: 10px 0 2px; }
+.m-time { font: 800 clamp(72px, 21vw, 200px)/.82 var(--font-head); letter-spacing: -.05em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.m-tz { padding-bottom: .6em; font: 600 14px/1.3 var(--font-body); color: var(--ink-soft); }
+.m-tz b { display: block; color: var(--ink); font-weight: 700; }
+.m-texts { display: grid; margin-top: 12px; max-width: 32rem; }
+.m-text { grid-area: 1 / 1; }
+.m-text h3 { margin: 0 0 8px; font: 800 clamp(26px, 3.4vw, 46px)/1.02 var(--font-head); letter-spacing: -.03em; color: var(--ink); }
+.m-text p { margin: 0; font: 400 clamp(15.5px, 1.4vw, 19px)/1.5 var(--font-body); color: var(--ink-2); }
+.m-rail { display: flex; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; max-width: 32rem; }
+.m-rail li { flex: 1; }
+.m-rail a { display: flex; flex-direction: column; gap: 9px; min-height: 44px; padding-top: 4px; color: var(--ink-soft); font: 700 13px/1 var(--font-body); text-decoration: none; font-variant-numeric: tabular-nums; }
+.m-rail a i { display: block; height: 4px; border-radius: 4px; background: color-mix(in srgb, var(--ink) 12%, transparent); overflow: hidden; }
+.m-rail a i::after { content: ""; display: block; height: 100%; width: 100%; background: var(--ink); border-radius: 4px; transform: scaleX(var(--f, 0)); transform-origin: left; }
+.m-rail a[aria-current="step"] { color: var(--ink); }
+.m-right { display: grid; justify-items: center; align-items: center; }
+.m-right > * { grid-area: 1 / 1; }
+.m-right .device { --screen: clamp(120px, (100svh - var(--bar-h) - 470px) * .45, 252px); }
+.m-plan {
+  width: min(100%, 320px); padding: 22px 22px 16px; border-radius: 24px; background: var(--white); box-shadow: inset 0 0 0 1px var(--hairline);
+}
+.m-plan ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.m-plan li { display: flex; align-items: center; gap: 14px; font: 600 16px/1.3 var(--font-body); color: var(--ink-2); }
+.m-plan li span { flex: none; min-width: 68px; padding: 3px 8px; border-radius: 6px; font: 700 18px/1.3 var(--font-title); color: var(--ink); text-align: center; font-variant-numeric: tabular-nums; box-shadow: inset 0 0 0 1px var(--hairline); }
+.m-plan .cap { margin-top: 12px; font: 500 12px/1.4 var(--font-body); color: var(--ink-soft); }
+/* Without the script, every moment shows, one under the other (no sticky stage). */
+.morning:not(.live) { height: auto; }
+.morning:not(.live) .m-stick { position: static; height: auto; padding: 48px 0; }
+.morning:not(.live) .m-texts { gap: 22px; }
+.morning:not(.live) .m-text { grid-area: auto; }
+.morning:not(.live) .m-clock, .morning:not(.live) .m-rail { display: none; }
+.morning.live .m-text { opacity: 0; transform: translateY(14px); pointer-events: none; }
+.morning.live .m-text.on { opacity: 1; transform: none; pointer-events: auto; }
+.morning.live .m-plan li.on span { background: var(--lemon); box-shadow: none; }
+.morning.live .m-plan, .morning.live .m-shot { transition: opacity .45s; }
+.morning.live:not(.with-phone) .m-shot { opacity: 0; visibility: hidden; }
+.morning.live.with-phone .m-plan { opacity: 0; visibility: hidden; }
+.morning:not(.live) .m-right { gap: 24px; }
+.morning:not(.live) .m-right > * { grid-area: auto; }
+.m-shot .caption { margin-top: 8px; }
+
+/* ---------- Built for real mornings: the product's own rules, as numbers ---------- */
+.facts { padding: 96px 0 72px; }
+.facts-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 40px; margin-bottom: 40px; }
+.facts-head .k-lead { max-width: 30rem; }
+.fact-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--ink); }
+.fact { padding: 22px 14px 8px 0; }
+.fact:nth-child(even) { padding-left: 14px; border-left: 1px solid var(--hairline); }
+.fact:nth-child(n+3) { border-top: 1px solid var(--hairline); }
+.fact b { display: block; font: 800 clamp(52px, 5.6vw, 84px)/.9 var(--font-head); letter-spacing: -.045em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.fact b small { font-size: .42em; letter-spacing: -.02em; color: var(--ink-soft); margin-left: 4px; }
+.fact span { display: block; margin-top: 12px; font: 400 15px/1.45 var(--font-body); color: var(--ink-2); }
+
+/* ---------- For people who build things ---------- */
+.who { padding: 72px 0; }
+.who-head { display: grid; gap: 18px; margin-bottom: 36px; }
+.who-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin: 0; padding: 0; list-style: none; }
+.wcard { --c: var(--lemon); position: relative; min-height: 320px; padding: 26px 24px 24px; border-radius: 28px; background: var(--c); display: flex; flex-direction: column; }
+.wcard.c2 { --c: var(--white); box-shadow: inset 0 0 0 1px var(--hairline); }
+.wcard.c3 { --c: var(--sand); }
+.wcard.c4 { --c: var(--ink); }
+.wcard .ic { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 18px; background: color-mix(in srgb, var(--white) 65%, transparent); color: var(--ink); }
+.wcard.c2 .ic { background: var(--sand); }
+.wcard.c4 .ic { background: color-mix(in srgb, var(--cream) 14%, var(--ink)); color: var(--cream); }
+.wcard .ic svg { width: 28px; height: 28px; }
+.wcard h3 { margin: auto 0 8px; padding-top: 40px; font: 800 clamp(34px, 3.2vw, 46px)/1 var(--font-head); letter-spacing: -.035em; color: var(--ink); }
+.wcard > p { margin: 0 0 18px; font: 400 17px/1.45 var(--font-body); color: var(--ink-2); max-width: 24ch; }
+.wcard.c4 h3 { color: var(--cream); }
+.wcard.c4 > p { color: color-mix(in srgb, var(--cream) 82%, var(--ink)); }
+.ask { display: flex; flex-direction: column; gap: 5px; padding: 13px 14px; border-radius: 16px; background: var(--white); box-shadow: inset 0 0 0 1px var(--hairline); }
+.ask small { font: 600 12.5px/1 var(--font-body); color: var(--ink-soft); }
+.ask span { font: 600 15px/1.4 var(--font-body); color: var(--ink); }
+.who-line { margin: 36px 0 0; font: 700 clamp(21px, 2.2vw, 28px)/1.3 var(--font-title); letter-spacing: -.02em; color: var(--ink); text-wrap: balance; max-width: 44rem; }
+
+/* ---------- The "No …" list, on ink; each refusal struck in cream as it comes in ---------- */
+.manifesto { margin-inline: calc(50% - 50vw); padding: 96px 0; background: var(--ink); color: var(--cream); }
+.manifesto .wrap { width: min(100% - 40px, 1240px); margin-inline: auto; }
+.manifesto .k-h2 { color: var(--cream); max-width: 14ch; margin-bottom: 44px; }
+.nolist { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px 60px; margin: 0; padding: 0; list-style: none; }
+.nolist li { position: relative; width: fit-content; font: 800 clamp(28px, 3.9vw, 60px)/1.14 var(--font-head); letter-spacing: -.035em; color: var(--cream); }
+.nolist li::after { content: ""; position: absolute; left: -.04em; right: -.06em; top: 54%; height: .08em; border-radius: .05em; background: var(--cream); transform: rotate(-1.5deg); transform-origin: left; }
+.nolist li.yes { color: var(--ink); }
+.nolist li.yes::after { display: none; }
+.nolist li.yes span { position: relative; z-index: 1; }
+.nolist li.yes::before { content: ""; position: absolute; z-index: 0; inset: .12em -.12em .02em; border-radius: .1em; background: var(--lemon); transform: skewX(-6deg); transform-origin: left; }
+.nolist li:not(.yes) { color: color-mix(in srgb, var(--cream) 46%, var(--ink)); }
+.manifesto .after { margin: 44px 0 0; font: 700 clamp(20px, 2vw, 26px)/1.35 var(--font-title); color: color-mix(in srgb, var(--cream) 88%, var(--ink)); max-width: 30ch; }
+
+/* ---------- Our promise ---------- */
+.promise { padding: 96px 0 64px; }
+.promise-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; align-items: start; }
+.promise .k-lead { margin-top: 20px; }
+.promise .more { margin-top: 14px; }
+.promise-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.pcard { display: flex; gap: 18px; align-items: flex-start; padding: 22px 22px; border-radius: 24px; background: var(--white); box-shadow: inset 0 0 0 1px var(--hairline); }
+.pcard .ic { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 15px; background: var(--sand); color: var(--ink); }
+.pcard .ic svg { width: 24px; height: 24px; }
+.pcard h3 { margin: 2px 0 6px; font: 700 21px/1.2 var(--font-title); letter-spacing: -.01em; color: var(--ink); }
+.pcard p { margin: 0; font: 400 16px/1.5 var(--font-body); color: var(--ink-2); }
+
+/* ---------- Hi, I'm Zayd: a postcard from Canggu, in Kerja's own type and colours ---------- */
+.founder { padding: 40px 0 96px; }
+.postcard { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); max-width: 1000px; margin: 0 auto; border-radius: 12px; background: var(--white); box-shadow: inset 0 0 0 1px var(--hairline); }
+.pc-msg { padding: 170px 26px 28px; border-bottom: 2px dashed var(--hairline); }
+.pc-msg .k-h2 { font-size: clamp(36px, 3.8vw, 52px); margin-bottom: 16px; }
+.pc-msg p { margin: 0 0 14px; font: 400 clamp(17px, 1.5vw, 19px)/1.55 var(--font-body); color: var(--ink-2); max-width: 36em; }
+.pc-side { position: static; padding: 24px 26px 28px; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; }
+.stamp { position: absolute; top: 24px; right: 24px; width: 104px; height: 124px; padding: 5px; background: var(--lemon); border: 6px dotted var(--white); transform: rotate(4deg); }
+.stamp div { height: 100%; border: 2px solid var(--ink); display: grid; place-content: center; text-align: center; font: 800 40px/1 var(--font-head); letter-spacing: -.05em; color: var(--ink); }
+.stamp small { display: block; margin-top: 6px; font: 600 11px/1.2 var(--font-body); letter-spacing: 0; }
+.postmark { position: absolute; top: 34px; left: 22px; width: 112px; height: 112px; color: color-mix(in srgb, var(--ink) 55%, transparent); transform: rotate(-14deg); }
+.pc-lines { display: grid; gap: 2px; }
+.pc-lines .contact-line { display: flex; align-items: center; gap: 10px; min-height: 46px; border-bottom: 1.5px solid var(--hairline); }
+.pc-lines svg { width: 18px; height: 18px; flex: none; }
+
+/* ---------- New in Kerja ---------- */
+.news { padding: 0 0 96px; }
+.news-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px 30px; margin-bottom: 28px; }
+.news-grid {
+  display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -20px; padding: 0 20px 10px; list-style: none; scrollbar-width: none;
+}
+.news-grid::-webkit-scrollbar { display: none; }
+.ncard { flex: 0 0 74%; scroll-snap-align: start; padding: 20px 18px 22px; border-radius: 24px; background: var(--sand); }
+.ncard .ic { display: grid; place-items: center; width: 44px; height: 44px; margin: 20px 0 14px; border-radius: 14px; background: var(--white); color: var(--ink); }
+.ncard .ic svg { width: 22px; height: 22px; }
+.ncard h3 { margin: 0 0 6px; font: 700 21px/1.1 var(--font-title); letter-spacing: -.01em; color: var(--ink); }
+.ncard p { margin: 0; font: 400 14.5px/1.45 var(--font-body); color: var(--ink-2); }
+
+/* ---------- Questions ---------- */
+.qs { padding: 0 0 96px; }
+.qs-list { margin: 28px 0 0; padding: 0; list-style: none; display: grid; gap: 22px; }
+.q-t { font: 700 21px/26px var(--font-title); letter-spacing: -.015em; color: var(--ink); text-wrap: balance; }
+.q-a { margin-top: 6px; font: 400 17px/26px var(--font-body); color: var(--ink-2); text-wrap: pretty; }
+.qs .more { display: flex; margin: 10px 0 -10px; }
+
+/* ---------- The last call: lemon, flat; Apple's own badge, the QR code, the Android list ---------- */
+.final { padding: 0 0 72px; }
+.final-box { border-radius: 36px; background: var(--lemon); padding: 44px 26px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 30px; align-items: end; }
+.final .k-h2 { font-size: clamp(42px, 6.4vw, 96px); }
+.final-side { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+.final-side .dl-badge img { width: auto; height: 56px; }
+.final-side .qr-hint { margin: 0; }
+.final-side .qr-hint p, .final-side .android { color: var(--ink); }
+.final-side .android { margin: 0; font: 400 15px/1.5 var(--font-body); }
+.final-side .android .ul { font-weight: 700; text-decoration-color: var(--ink); }
+
+/* ---------- Desktop ---------- */
+@media (min-width: 900px) {
+  .hero { padding: 56px 0 72px; min-height: calc(100svh - var(--bar-h)); display: flex; align-items: center; }
+  .hero-grid { grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr); gap: clamp(36px, 5vw, 80px); }
+  .hero h1 { font-size: clamp(64px, 6.5vw, 104px); }
+  .scene-wrap { max-width: 600px; justify-self: end; width: 100%; }
+  .scene { --u: 1cqw; }
+  .qr-hint { display: flex; }
+  .m-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(30px, 5vw, 80px); align-items: center; }
+  .m-right .device { --screen: clamp(160px, (100svh - var(--bar-h) - 170px) * .44, 252px); }
+  .fact-row { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .fact, .fact:nth-child(even) { padding: 26px 22px 8px 22px; border-left: 1px solid var(--hairline); border-top: 0; }
+  .fact:first-child { padding-left: 0; border-left: 0; }
+  .who-head { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; }
+  .who-head .k-lead { justify-self: end; max-width: 26rem; }
+  .who-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .wcard { min-height: 420px; }
+  .nolist { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(4, auto); grid-auto-flow: column; }
+  .promise-grid { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(30px, 6vw, 90px); }
+  .postcard { grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); transform: rotate(-1.2deg); }
+  .pc-msg { padding: clamp(30px, 4vw, 54px); border-bottom: 0; border-right: 2px dashed var(--hairline); }
+  .pc-side { position: relative; padding: clamp(26px, 3.5vw, 44px); min-height: 320px; }
+  .stamp { top: 26px; right: 26px; }
+  .postmark { top: 70px; left: auto; right: 96px; width: 120px; height: 120px; }
+  .news-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; overflow: visible; margin: 0; padding: 0; }
+  .qs-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+  .final-box { grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); gap: 40px; padding: clamp(48px, 7vw, 100px) clamp(28px, 6vw, 90px); border-radius: 44px; }
+  .final-side .dl-badge img { height: 60px; }
+}
+@media (min-width: 1080px) {
+  .home .wrap { width: min(100% - 80px, 1240px); }
+  .m-grid, .manifesto .wrap { width: min(100% - 80px, 1240px); }
+}
+
+/* ---------- Motion: only when the visitor allows it ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* The headline's words rise once, the lemon sweeps in behind "right" (CSS only: no script, no flash). */
+  .hero h1 .w > span { animation: k-rise .8s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i) * 60ms + .1s); }
+  @keyframes k-rise { from { transform: translateY(105%) rotate(5deg); } to { transform: none; } }
+  .hl::before { animation: k-sweep .8s cubic-bezier(.2, .8, .2, 1) .7s both; }
+  @keyframes k-sweep { from { transform: skewX(-6deg) scaleX(0); } to { transform: skewX(-6deg) scaleX(1); } }
+  .scene .story-img { transition: opacity .8s; }
+  .clock-chip, .clock-chip b, .sess-st > span { transition: background-color .5s, color .5s, opacity .4s; }
+  .morning.live .m-text { transition: opacity .45s, transform .55s cubic-bezier(.2, .8, .2, 1); }
+  /* The struck lines: drawn as each one comes into view (story.js adds .in). */
+  .manifesto.live .nolist li::after { transform: rotate(-1.5deg) scaleX(0); transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
+  .manifesto.live .nolist li.in::after { transform: rotate(-1.5deg) scaleX(1); }
+  .manifesto.live .nolist li.yes::before { transform: skewX(-6deg) scaleX(0); transition: transform .8s cubic-bezier(.2, .8, .2, 1) .4s; }
+  .manifesto.live .nolist li.yes.in::before { transform: skewX(-6deg) scaleX(1); }
+  .manifesto.live .nolist li:not(.yes) { transition: color .7s .25s; }
+  .manifesto.live .nolist li:not(.yes):not(.in) { color: var(--cream); }
+  .postcard { transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
+  .postcard:hover { transform: rotate(0); }
+  .ncard { transition: background-color .3s, transform .4s cubic-bezier(.2, .8, .2, 1); }
+  .ncard:hover { background: var(--white); transform: translateY(-6px); }
+}
+
+/* The morning's anchors (the rail's links work without the script) and its two app screens, one at a time. */
+.m-anchor { position: absolute; left: 0; width: 1px; height: 1px; display: none; }
+.morning.live .m-anchor { display: block; }
+.m-anchor:nth-of-type(1) { top: 0; }
+.m-anchor:nth-of-type(2) { top: 96vh; }
+.m-anchor:nth-of-type(3) { top: 160vh; }
+.m-anchor:nth-of-type(4) { top: 224vh; }
+.m-anchor:nth-of-type(5) { top: 288vh; }
+.m-shot { display: grid; justify-items: center; }
+.m-shot .device { grid-area: 1 / 1; }
+.m-shot .caption { grid-area: 2 / 1; }
+.morning.live .m-shot .device { transition: opacity .4s; }
+.morning.live .m-shot.hi .m-chat, .morning.live .m-shot:not(.hi) .m-hi { opacity: 0; }
+.morning:not(.live) .m-shot { gap: 16px; }
+.morning:not(.live) .m-shot .device, .morning:not(.live) .m-shot .caption { grid-area: auto; }
+
+/* The pause control shows one icon: pause while playing, play once paused. */
+.scene-ctl svg + svg { display: none; }
+.scene-ctl.is-paused svg:first-of-type { display: none; }
+.scene-ctl.is-paused svg + svg { display: block; }
+/* The postmark sits left of the stamp, never on it. */
+@media (min-width: 900px) { .postmark { right: 150px; top: 56px; } }
+
+/* One orange pill on screen (47e-4): the bar's small pill shows only once the hero's pill has scrolled under
+   the bar, and steps aside as the page's last call comes in (site.css). Without support, both show. */
+@supports (animation-timeline: view()) {
+  body { timeline-scope: --hero-cta, --end-cta; }
+  #hero-cta { view-timeline: --hero-cta block; view-timeline-inset: var(--bar-h) 0px; }
+  .final .dl-badge { view-timeline: --end-cta block; }
+  body:has(#hero-cta) .bar-pill { animation: bar-pill-show linear both, bar-pill-gone linear forwards; animation-timeline: --hero-cta, --end-cta; animation-range: exit 0% exit 100%, entry 0% entry 100%; }
+  @keyframes bar-pill-show { from { visibility: hidden; } to { visibility: visible; } }
+  @keyframes bar-pill-gone { from { visibility: visible; } to { visibility: hidden; } }
+}
