@@ -1,0 +1,38 @@
+/* The Christmas contest page, /win/ (the auditor's 67 A, 9 Dec): the QR code on the Canggu flyers opens it.
+   Loaded after site.css and promise.css, whose type, sections, pill and dots it uses; this file adds only what
+   this page alone has. Colours only from site.css's :root. Lemon is a highlight here, never a button. */
+
+/* "MacBook Air" in the title: a lemon marker stroke behind the words, never broken across two lines. */
+.win-mark {
+  white-space: nowrap; padding: 0 .08em; margin: 0 -.04em; border-radius: 6px;
+  background: linear-gradient(transparent 30%, var(--lemon) 30%, var(--lemon) 90%, transparent 90%);
+}
+
+/* The line under the button, as the session link page's (session-link.css, .sl-small). */
+.win-small { margin-top: 14px; text-align: center; font: 500 13px/18px var(--font-body); color: var(--ink-soft); }
+
+/* How to enter: a numbered list, each number in a small sand disc where .dots has its dot. */
+.win-steps { counter-reset: win-step; margin-top: 16px; display: flex; flex-direction: column; gap: 14px; }
+.win-steps li {
+  counter-increment: win-step; position: relative; padding-left: 40px;
+  font: 400 17px/27px var(--font-body); color: var(--ink-2); text-wrap: pretty;
+}
+.win-steps li::before {
+  content: counter(win-step); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%;
+  background: var(--sand); color: var(--ink); font: 700 15px/28px var(--font-title); text-align: center;
+}
+
+/* An address in a line wraps rather than running off a phone's screen. */
+.win .ul { overflow-wrap: anywhere; }
+
+/* "Run by Kerja.", the page's last line. */
+.win-end { margin-top: 76px; font: 600 16px/24px var(--font-body); color: var(--ink); }
+
+/* ---------- Desktop ---------- */
+@media (min-width: 1080px) {
+  .win-small { margin-top: 16px; text-align: left; font-size: 15px; line-height: 20px; }
+  .win-steps { margin-top: 20px; gap: 16px; }
+  .win-steps li { padding-left: 46px; font-size: 19px; line-height: 31px; }
+  .win-steps li::before { top: 1px; width: 30px; height: 30px; font-size: 16px; line-height: 30px; }
+  .win-end { margin-top: 110px; font-size: 18px; line-height: 27px; }
+}
