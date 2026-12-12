@@ -16,7 +16,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGES = ["index.html", "how-it-works/index.html", "promise/index.html", "roadmap/index.html", "download/index.html",
          "support/index.html", "questions/index.html", "s/index.html", "i/index.html", "app/index.html", "404.html", "id/index.html",
          "id/how-it-works/index.html", "id/promise/index.html", "id/roadmap/index.html", "id/download/index.html", "id/support/index.html",
-         "id/questions/index.html", "id/s/index.html", "id/i/index.html"]
+         "id/questions/index.html", "id/s/index.html", "id/i/index.html",
+         "win/index.html"]  # /win/, the Christmas contest page (the auditor's 67 A): it loads win.css, so its stamps are checked
 CHECK = "--check" in sys.argv
 
 def digest(path):
